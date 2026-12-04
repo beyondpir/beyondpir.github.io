@@ -107,6 +107,13 @@ td.mono{font-family:var(--mono)}
 .teamgrid a span{font-size:12.5px;color:var(--muted)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0;max-width:780px}
 details summary{cursor:pointer;font-weight:600}
+nav.top .modebtn{all:unset;cursor:pointer;display:inline-flex;border:1px solid #22324d;border-radius:999px;overflow:hidden;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;flex:none}nav.top .modebtn span{padding:6px 10px;color:#9fb0c6}nav.top .modebtn span.on{background:#f4f1ea;color:#0c1726}
+.sh-mode{display:flex;align-items:center;gap:8px;margin:12px 0 4px}.sh-mode span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-right:4px}.sh-mode button{all:unset;cursor:pointer;padding:7px 14px;border:1px solid #22324d;border-radius:999px;color:#9fb0c6;font-size:14px}.sh-mode button.on{background:#f4f1ea;color:#0c1726}
+@media (max-width:900px){nav.top .modebtn{display:none}}
+html[data-mode="simple"] .dcol{display:none}#f4-cl,#f4-up{overflow-x:auto;max-width:100%}.headline.sm{font-size:18px;margin:2px 0 10px}
+details.minfo{margin-top:10px;border:0;padding:0;background:none;max-width:none}details.minfo summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+.headline{font:600 22px/1.3 var(--display);letter-spacing:.01em;margin:4px 0 14px;color:var(--ink);max-width:760px}@media (max-width:600px){.headline{font-size:19px}}
+.takeaway{font-size:17px;font-weight:600;line-height:1.45;margin:2px 0 12px;color:var(--ink);max-width:760px}.takeaway .tk{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}.qcard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);margin:0}.qcard h3{margin:0 0 6px}.qcard .go{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600;font-size:14px}.qcard:hover{border-color:var(--accent)}nav.hubtabs{margin:18px 0 0}#app h2,#app h3{scroll-margin-top:84px}@media (max-width:620px){#p26tb th,#p26tb td{padding-left:6px;padding-right:6px}}
 .smap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:0 0 22px}.smap b{display:block;font:700 14px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin-bottom:6px}.smap a{display:block;color:var(--muted);text-decoration:none;padding:2px 0}.smap a:hover{color:var(--accent)}@media (max-width:1100px){.smap{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:600px){.smap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;margin-top:30px}
@@ -134,6 +141,7 @@ nav.top details.more{background:none;border:0;padding:0;margin:0;max-width:none}
 .digits{font:500 25px var(--mono);color:var(--digit);text-align:right;text-shadow:0 0 12px rgba(255,209,102,.3)}
 .brec{font:500 13px var(--mono);color:#9fb0c6;text-align:right}
 .btrack{height:8px;background:#16243a;border-radius:4px;overflow:hidden}.btrack i{display:block;height:100%;background:linear-gradient(90deg,#ff6a1a,#ffb15c)}
+.hmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}.hm{margin:0;display:flex;flex-direction:column}.hm h3{margin:0 0 6px}.hm h3 a{color:var(--ink);text-decoration:none}.hm h3 a:hover{color:var(--accent)}.hm .hl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:10px}.hm .hl a{font-size:14px;font-weight:600}@media (max-width:900px){.hmap{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.hmap{grid-template-columns:minmax(0,1fr)}}
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 0}
 .door{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:13px 16px;color:var(--ink)!important;text-decoration:none!important}
 .door b{font:700 19px var(--display);text-transform:uppercase;display:block;letter-spacing:.02em}.door span{color:var(--muted);font-size:13.5px}
@@ -157,15 +165,16 @@ nav.top details.more{background:none;border:0;padding:0;margin:0;max-width:none}
     <a class="l" data-hub="teams" href="#teams26">Teams</a>
     <a class="l" data-hub="games" href="#games">Games</a>
     <a class="l" data-hub="analysis" href="#analysis">Analysis</a>
-    <a class="l" data-hub="about" href="#start">About</a>
+    <a class="l" data-hub="about" href="#about">About</a>
     </div>
+    <button class="modebtn" id="modeBtn" type="button" title="Simple: short answers and simple charts. Detailed: every number and range."></button>
     <input id="navq" type="search" placeholder="Search…" title="Players, teams and pages" aria-label="Search players, teams and pages" list="plist">
     
     <datalist id="plist"></datalist>
   </div>
 </nav>
 <div class="tabbar" aria-label="Sections"><a href="#season" data-hub="season">Season</a><a href="#players26" data-hub="players">Players</a><a href="#teams26" data-hub="teams">Teams</a><a href="#games" data-hub="games">Games</a><button id="tbm" aria-expanded="false">More</button></div>
-<div class="sheet-bd" id="sheetbd"></div><div class="sheet" id="sheet"><input id="sheetq" type="search" placeholder="Search players, teams, pages" aria-label="Search players, teams and pages" list="plist"><div id="sheetlinks"></div></div>
+<div class="sheet-bd" id="sheetbd"></div><div class="sheet" id="sheet"><input id="sheetq" type="search" placeholder="Search players, teams, pages" aria-label="Search players, teams and pages" list="plist"><div class="sh-mode"><span>View</span><button type="button" data-m="simple">Simple</button><button type="button" data-m="detailed">Detailed</button></div><div id="sheetlinks"></div></div>
 <main class="wrap" id="app"><p class="kicker" style="padding:40px 0">Loading data…</p></main>
 <footer><div class="wrap">
   <div class="smap" id="smap"></div>
@@ -190,10 +199,11 @@ const cut=(n,k=24)=>n&&n.length>k?n.slice(0,k-1).trimEnd()+"…":n;
 const mlFor=(labels,px=6.6)=>Math.min(230,Math.round(16+px*Math.max(...labels.map(l=>String(l).length))));
 const sty=()=>({background:"transparent",color:css("--ink"),fontFamily:css("--mono"),fontSize:"12px"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const VIEW={};
+const VIEW={}; let MODE="simple"; try{MODE=localStorage.getItem("bp-mode")==="detailed"?"detailed":"simple";}catch(e){}
 function twoView(el,simple,detail,cap,capS,capD){const box=document.createElement("div"),b=document.createElement("button");b.className="more";
-  const draw=()=>{const on=VIEW[el.id]===1;box.replaceChildren(on?detail():simple());b.textContent=on?"← Back to the simple view":"Show details →";if(cap)cap.innerHTML=on?capD:capS;};
-  b.addEventListener("click",()=>{VIEW[el.id]=VIEW[el.id]===1?0:1;draw();});el.replaceChildren(box,b);draw();}
+  const isOn=()=>VIEW[el.id]!==undefined?VIEW[el.id]===1:MODE==="detailed";
+  const draw=()=>{const on=isOn();box.replaceChildren(on?detail():simple());b.textContent=on?"← Simple view":"Show details →";if(cap)cap.innerHTML=on?capD:capS;};
+  b.addEventListener("click",()=>{VIEW[el.id]=isOn()?0:1;draw();});el.replaceChildren(box,b);draw();}
 function tercPlot(el,pts,fa,fb,o){ // split by fa into thirds; show mean of fa (faded) and fb (solid, 95% range)
   const s=[...pts].sort((p,q)=>fa(p)-fa(q)),n=s.length,cut3=[0,Math.floor(n/3),Math.floor(2*n/3),n],G=["Bottom third","Middle third","Top third"],R=[];
   G.forEach((g,i)=>{const sl=s.slice(cut3[i],cut3[i+1]);[[o.la,fa],[o.lb,fb]].forEach(([k,f])=>{const v=sl.map(f),m=d3.mean(v),se=d3.deviation(v)/Math.sqrt(v.length);R.push({g,k,m,lo:m-1.96*se,hi:m+1.96*se,n:v.length});});});
@@ -228,20 +238,23 @@ function strip(p,w=120,h=14){ // shaded 50/80/95 strip, normal approx from 90% r
 }
 
 // ---------------- routing
-const routes={players26:viewPlayers26,analysis:viewAnalysis,home:viewHome,players:viewPlayers,teams:viewTeams,metrics:viewMetrics,how:viewHow,league:viewLeague,clutch:viewClutch,ft:viewFT,season:viewSeason,tried:viewTried,glossary:viewGlossary,build:viewBuild,explore:viewExplore,dist:viewDist,start:viewStart,awards:viewAwards,giants:viewGiants,games:viewGames26,teams26:viewTeams26,locked:viewLocked,mvp:viewMVP};
+const goAbout=sec=>()=>{history.replaceState(null,"","#about~sec:"+sec); QP=parseQP("sec:"+sec); return viewAbout();};
+const routes={"best-five":viewBestFive,"tavares-diamantidis":viewTavDia,about:viewAbout,start:goAbout("start"),metrics:goAbout("evidence"),how:goAbout("method"),players26:viewPlayers26,analysis:viewAnalysis,home:viewHome,players:viewPlayers,teams:viewTeams,league:viewLeague,clutch:viewClutch,ft:viewFT,season:viewSeason,tried:viewTried,glossary:viewGlossary,build:viewBuild,explore:viewExplore,dist:viewDist,awards:viewAwards,giants:viewGiants,games:viewGames26,teams26:viewTeams26,locked:viewLocked,mvp:viewMVP};
 
 const HUBS=[
  ["season","Season 2026–27",[["season","Standings & chances"],["mvp","MVP ladder"],["locked","The locked test"]],/^(season|mvp|locked)$/],
  ["players","Players",[["players26","This season"],["players","Career"],["vs","Compare"],["explore","Explore"],["dist","Distributions"]],/^(players26|players|p-.*|vs|vs-.*|explore|dist)$/],
  ["teams","Teams",[["teams26","This season"],["teams","Team seasons 2008–26"],["giants","Champions & contenders"],["awards","Awards vs ratings"]],/^(teams26|t26-.*|teams|t-\d.*|giants|awards)$/],
  ["games","Games",[["games","2026–27 games"]],/^(games|g26-.*)$/],
- ["analysis","Analysis",[["analysis","All questions"],["clutch","Clutch"],["ft","Free throws"],["league","League trends"]],/^(analysis|clutch|ft|league)$/],
- ["about","About",[["start","Start here"],["metrics","Why not PIR"],["build","Make your own PIR"],["how","The method"],["tried","What we tried"],["glossary","Glossary"]],/^(start|metrics|build|how|tried|glossary)$/]];
+ ["analysis","Analysis",[["analysis","All questions"],["tavares-diamantidis","Tavares or Diamantidis"],["best-five","Best five"],["clutch","Clutch"],["ft","Free throws"],["league","League trends"]],/^(analysis|tavares-diamantidis|best-five|clutch|ft|league)$/],
+ ["about","About",[["about","Guide"],["build","Make your own PIR"],["tried","What we tried"],["glossary","Glossary"]],/^(about|start|metrics|build|how|tried|glossary)$/]];
 const hubOf=h=>HUBS.find(H=>H[3].test(h));
 function hubPills(h){const H=hubOf(h); if(!H||H[2].length<2||!H[2].some(([r])=>r===h)) return "";
   return `<nav class="s26tabs hubtabs" aria-label="${H[1]}">${H[2].map(([r,l])=>`<a href="#${r}"${r===h?' aria-current="page"':''}>${l}</a>`).join("")}</nav>`;}
 function hubLinks(){return HUBS.map(([k,t,L])=>`<div><b>${t}</b>${L.map(([r,l])=>`<a href="#${r}">${l}</a>`).join("")}</div>`).join("");}
 const QA=[
+ ["Tavares or Diamantidis: who helped his team more?","The top two of our ratings since 2008, in two very different ways.","tavares-diamantidis"],
+ ["The best five that played together","The best five-man units since 2008–09, by our estimate.","best-five"],
  ["Is “clutch” a skill?","No sign that it repeats from one season to the next.","clutch"],
  ["Free throws: what is skill, what is luck?","Getting to the line repeats far more than shooting accuracy.","ft"],
  ["Is there momentum?","10–0 runs happen about as often as chance alone predicts.","league~sec:runs"],
@@ -249,7 +262,7 @@ const QA=[
  ["Can a lineup's raw result be trusted?","A few hundred possessions are too few to tell.","league~sec:trust"],
  ["Luck at the Final Four","Each team's title chance before every Final Four since 2009, against who won.","giants~sec:f4"],
  ["Do the awards follow PIR?","How closely All-EuroLeague picks follow PIR, the learned box score and on-court impact.","awards"],
- ["Why not PIR?","Which rating best predicts which lineups win.","metrics"],
+ ["Why not PIR?","Which rating best predicts which lineups win.","about~sec:evidence"],
  ["How the EuroLeague changed","Pace, scoring, threes and free throws since 2008–09.","league"],
  ["The locked test","Ratings frozen before round 14, judged once at the end of the season.","locked"],
  ["What we tried","Every idea we tested, including the ones that did not work.","tried"]];
@@ -257,11 +270,18 @@ function viewAnalysis(){
   app.innerHTML=`<section><div class="kicker">Questions, each with a test</div><h2>Analysis</h2>
    <p class="prose">Every answer here comes from a rule written down before the data was checked, and each page says what it does not show.</p>
    <div class="qgrid">${QA.map(([q,a,r])=>`<a class="card qcard" href="#${r}"><h3>${q}</h3><p class="cap">${a}</p><span class="go">Read →</span></a>`).join("")}</div></section>`;}
-const SECN={runs:"Runs, timeouts",home:"home court worth",trust:"raw result be trusted",f4:"Luck at the Final Four"};
-function hubDecorate(){const h=curRoute(); if(!app.querySelector("nav.hubtabs")){const x=hubPills(h); if(x){app.querySelector("nav.s26tabs")?.remove(); app.insertAdjacentHTML("afterbegin",x);}}
+const SECN={runs:"Runs, timeouts",home:"home court worth",trust:"raw result be trusted",f4:"Luck at the Final Four",start:"Start here",evidence:"Why not PIR",method:"How it works",claims:"What this does not claim",details:"For the details"};
+function hubDecorate(){if(MODE==="detailed") app.querySelectorAll("details.minfo:not([data-m])").forEach(d=>{d.open=true;d.dataset.m=1;}); const h=curRoute(); if(!app.querySelector("nav.hubtabs")){const x=hubPills(h); if(x){app.querySelector("nav.s26tabs:not(.toc)")?.remove(); app.insertAdjacentHTML("afterbegin",x);}}
   const sec=QP.get("sec"); if(sec&&SECN[sec]&&!app.dataset.scrolled){const el=[...app.querySelectorAll("h2,h3")].find(e=>e.textContent.includes(SECN[sec])); if(el){app.dataset.scrolled=1; setTimeout(()=>el.scrollIntoView({block:"start"}),60);}}}
 document.getElementById("sheetlinks").innerHTML=HUBS.map(([k,t,L])=>`<div class="sh-h">${t}</div>`+L.map(([r,l])=>`<a href="#${r}">${l}</a>`).join("")).join("");
 document.getElementById("smap").innerHTML=hubLinks();
+function setMode(m){MODE=m; try{localStorage.setItem("bp-mode",m);}catch(e){} for(const k in VIEW) delete VIEW[k]; paintMode(); rerender();}
+function paintMode(){const b=document.getElementById("modeBtn"); if(b){b.innerHTML=`<span class="${MODE==="simple"?"on":""}">Simple</span><span class="${MODE==="detailed"?"on":""}">Detailed</span>`; b.setAttribute("aria-label","View: "+MODE+". Click to switch.");}
+  document.querySelectorAll(".sh-mode button").forEach(x=>x.classList.toggle("on",x.dataset.m===MODE));
+  document.documentElement.dataset.mode=MODE;}
+document.getElementById("modeBtn").addEventListener("click",()=>setMode(MODE==="simple"?"detailed":"simple"));
+document.querySelectorAll(".sh-mode button").forEach(x=>x.addEventListener("click",()=>setMode(x.dataset.m)));
+paintMode();
 new MutationObserver(hubDecorate).observe(document.getElementById("app"),{childList:true});
 const J={}; const getJ=async f=>J[f]||(J[f]=await (await fetch("data/"+f)).json());
 let QP=new URLSearchParams();
@@ -296,9 +316,9 @@ function metricsChart(el,compact){
   const d=CORE.metrics.map(m=>({...m,col:m.ours?css("--accent"):css("--pir")}));
   const nw=W(el)<560, yl=m=>nw?m.replace(/\s*\(.*\)$/,""):m;
   el.replaceChildren(Plot.plot({width:W(el),height:compact?300:340,marginLeft:nw?130:(compact?200:215),marginRight:44,marginBottom:44,style:sty(),
-    x:{domain:[-1.2,2.8],grid:true,ticks:nw?[-1,0,1,2]:undefined,label:nw?"better at predicting →":"How much better lineups rated higher by this metric score →"},
+    x:{domain:[-1.2,2.8],grid:true,ticks:nw?[-1,0,1,2]:undefined,label:nw?"stronger link →":"How much more a higher-rated five outscores the opponent (points per 100 possessions) →"},
     y:{domain:d.map(m=>m.m),label:null,tickFormat:yl},
-    marks:[Plot.ruleX([0],{stroke:css("--muted")}),
+    marks:[Plot.ruleX([0],{stroke:css("--muted")}),Plot.text(["← no link"],{x:0,frameAnchor:"top",dy:-2,dx:-4,textAnchor:"end",fill:css("--muted"),fontSize:11}),
       Plot.ruleY(d,{y:"m",x1:"lo",x2:"hi",stroke:"col",strokeWidth:5,strokeOpacity:.35}),
       Plot.dot(d,{y:"m",x:"v",fill:"col",r:6.5,stroke:css("--surface"),strokeWidth:1.5}),
       Plot.text(d,{y:"m",x:"hi",text:m=>m.v.toFixed(2),dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:600}),
@@ -354,12 +374,17 @@ function viewHome(){
     <h1>PIR gets <em>the weights</em> wrong.</h1>
     <p class="lede">Same box score, different weights. When a coach puts a five on the floor that our learned box score rates higher, it outscores the opponent by more than PIR would predict, while simple point totals show no detectable link at all.</p><p class="cap" style="margin:12px 0 0;max-width:640px">One caveat up front: the learned weights are fitted to lineup scoring in earlier seasons, and the test also uses lineup scoring. So this is learned weights against a fixed formula, not two fixed formulas. Two numbers, two jobs: <b>on-court impact</b> (on player pages) is the player rating; the <b>learned box score</b> is a box-score formula, compared with PIR because both use the same events. The cleaner check is the <a href="#season">2026–27 test locked in advance</a>.</p><p style="margin:14px 0 0"><a href="#start" style="font-weight:600">New here? Start with the two-minute guide →</a></p></div>
     <a class="board" id="hb" href="#season" style="text-decoration:none"><h4>2026–27 · chance of a top-6 finish</h4><div class="cap">Loading…</div></a></div>
-    <div class="doors"><a class="door" href="#players"><b>Players</b><span>615 regulars, every rating with its range</span></a><a class="door" href="#season"><b>2026–27</b><span>Standings, chances and every game</span></a><a class="door" href="#build"><b>Make your own PIR</b><span>Set the weights, see who comes out on top</span></a><a class="door" href="#explore"><b>Explore</b><span>Any stat against any stat, 615 players</span></a></div>
+    <div class="hmap">
+     <div class="card hm"><h3><a href="#season">Season 2026–27</a></h3><p class="cap" id="hm-season">Standings, chances and the road to the title.</p><div class="hl"><a href="#season">Standings &amp; chances</a><a href="#mvp">MVP ladder</a><a href="#locked">The locked test</a></div></div>
+     <div class="card hm"><h3><a href="#games">Games</a></h3><p class="cap" id="hm-games">Every game this season, with the chances given before tip-off.</p><div class="hl"><a href="#games">All games</a></div></div>
+     <div class="card hm"><h3><a href="#players26">Players</a></h3><p class="cap" id="hm-players">This season by the learned box score; 615 regulars over their careers.</p><div class="hl"><a href="#players26">This season</a><a href="#players">Career</a><a href="#vs">Compare</a><a href="#explore">Explore</a></div></div>
+     <div class="card hm"><h3><a href="#teams26">Teams</a></h3><p class="cap">This season's teams, every team season since 2008–09, champions and awards.</p><div class="hl"><a href="#teams26">This season</a><a href="#teams">Team seasons 2008–26</a><a href="#giants">Champions &amp; contenders</a></div></div>
+     <div class="card hm"><h3><a href="#analysis">Analysis</a></h3><p class="cap">Questions answered with tests written down in advance.</p><div class="hl"><a href="#clutch">Is “clutch” a skill?</a><a href="#ft">Free throws: skill or luck?</a><a href="#league~sec:runs">Is there momentum?</a><a href="#analysis">All ${QA.length} questions</a></div></div>
+     <div class="card hm"><h3><a href="#about">About the rating</a></h3><p class="cap">What the numbers mean and how they are made.</p><div class="hl"><a href="#about">Start here (two minutes)</a><a href="#about~sec:evidence">Why not PIR</a><a href="#build">Make your own PIR</a></div></div>
+    </div>
     <div class="card"><h3>Which rating predicts which lineups win their minutes?</h3>
-      <div class="legend"><span><i style="background:var(--accent)"></i>Built in this project</span><span><i style="background:var(--pir)"></i>Existing formulas</span></div>
-      <div id="c-met" class="plot"></div>
-      <p class="cap">Each rating is built only from earlier seasons, then tested on lineups of the same team in the next season (2018–19 to 2025–26, 358,766 possessions). Dots are estimates, bars 95% intervals. <a href="#metrics">How the test works →</a></p>
-      <p class="cap htr"><b>How to read:</b> Each row is one way of rating players. The dot shows how much more a lineup outscores its opponents, per 100 possessions, for each step up in that rating, compared with other lineups of the same team in the same season. Further right is better. The bar is the 95% range; a bar that crosses zero means no clear link.</p>
+      <p class="headline">Our rating picks the winning lineups about twice as well as PIR.</p>
+      <div id="c-met" class="plot"></div><p class="cap" id="cap-met"></p>
     </div>
     <div class="grid3">
       <div class="card stat"><b>+0.99</b><span>Learned box score vs PIR: same box score, each pulled toward average by its own data-driven amount. 95% interval [0.39, 1.62]</span></div>
@@ -373,13 +398,21 @@ function viewHome(){
     <div class="controls"><input id="hq" type="search" placeholder="Type a name, e.g. Tavares" aria-label="Find a player" style="min-width:260px"></div>
     <div id="hres" class="grid3"></div>
   </section>
-  <section>
-    <h2>Teams ${season(latest)}</h2>
-    <div class="teamgrid">${tl.map(t=>`<a href="#t-${t.s}-${t.t}"><b>${esc(t.t)}</b><span>${esc(t.name)}<br>${t.w}–${t.gp-t.w} · net ${fmt(t.net)}</span></a>`).join("")}</div>
-    <p class="cap">Regular season (and Top 16 in older formats). Net = points scored minus allowed per 100 possessions.</p>
-    <p class="cap htr"><b>How to read:</b> Each box is one team in the latest season: wins–losses and net rating (points scored minus allowed per 100 possessions).</p>
-  </section>`;
-  metricsChart(document.getElementById("c-met"),true);
+`;
+  {const el=document.getElementById("c-met"), M=CORE.metrics, g=n=>M.find(m=>/^Learned box/.test(m.m)&&n==="b"||/^PIR/.test(m.m)&&n==="p"||/^Points/.test(m.m)&&n==="t");
+   const R=[{l:"Our rating",v:g("b").v,w:"best",c:css("--accent")},{l:"PIR",v:g("p").v,w:"about half",c:css("--pir")},{l:"Points scored",v:Math.max(0,g("t").v),w:"no link",c:css("--pir")}];
+   const simple=()=>Plot.plot({width:W(el),height:170,marginLeft:W(el)<500?110:130,marginRight:90,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,2.1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
+     marks:[Plot.barX(R,{y:"l",x:"v",fill:"c",insetTop:6,insetBottom:6}),Plot.text(R,{y:"l",x:"v",text:"w",dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:700,fontSize:14})]});
+   const detail=()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent)"></i>Built in this project</span><span><i style="background:var(--pir)"></i>Existing formulas</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";metricsChart(pe,true);pe.style.width="";return d;};
+   twoView(el,simple,detail,document.getElementById("cap-met"),`Longer bar = when a coach plays the five this rating likes, that five really wins its minutes by more.`,
+     `Each rating is built only from earlier seasons, then tested on lineups of the same team in the next season (2018–19 to 2025–26, 358,766 possessions). Dot = our best estimate; bar = how sure we are (95%). <a href="#metrics">How the test works →</a><br><b>How to read:</b> Each row is one way of rating players. The dot shows how much more a lineup outscores its opponents, per 100 possessions, for each step up in that rating, compared with other lineups of the same team in the same season. Further right is better. A bar that crosses zero means no clear link.`);}
+  const setT=(id,h)=>{const e=document.getElementById(id); if(e) e.innerHTML=h;}, tn=t=>SHORT[t]||t;
+  getJ("odds.json").then(B=>{const T=[...B.live.teams].sort((a,b)=>(b.w-a.w)||(a.g-b.g)); const top=T.filter(x=>x.w===T[0].w);
+    setT("hm-season",`After round ${B.live.rmax}: ${top.map(x=>`<b>${esc(tn(x.t))}</b>`).join(", ")} ${top.length>1?"lead":"leads"} at ${T[0].w}–${T[0].g-T[0].w}. Chances for every finishing place.`);}).catch(()=>{});
+  getJ("g26/index.json").then(G=>{if(G.next&&G.next.games&&G.next.games.length){const g=[...G.next.games].sort((a,b)=>Math.abs(a[3]-.5)-Math.abs(b[3]-.5))[0];
+    setT("hm-games",`Next: round ${G.next.r}, ${G.next.games.length} games. Closest call: <b>${esc(tn(g[0]))}–${esc(tn(g[1]))}</b>, ${Math.round(100*Math.max(g[3],1-g[3]))}–${Math.round(100*Math.min(g[3],1-g[3]))}.`);}}).catch(()=>{});
+  getJ("players2026.json").then(P=>{const r=P.rows[0];
+    setT("hm-players",`This season so far: <b>${esc(r[1])}</b> (${esc(tn(r[2]))}) has added the most, +${r[8].toFixed(1)} points. Plus 615 regulars over their careers.`);}).catch(()=>{});
   const hq=document.getElementById("hq"), hr=document.getElementById("hres");
   const show=()=>{const q=deacc(hq.value.trim());
     const list=(q?CORE.players.filter(p=>deacc(p.name).includes(q)):CORE.players.filter(p=>p.core&&p.net>0)).sort((a,b)=>b.poss-a.poss).slice(0,9);
@@ -392,14 +425,15 @@ function viewHome(){
 
 function viewPlayers(){
   app.innerHTML=`<section><div class="kicker">Career on-court impact · 2008–09 to 2025–26</div><h2>Players</h2>
-  <p class="prose">On-court impact: how many points per 100 possessions a player adds to his team's margin, compared with an average regular, after accounting for the other nine players on the floor. The shaded strip is the uncertainty: darker = more likely. Players are grouped by how sure we are, not ranked one by one.</p>
+  <p class="headline">${(()=>{const m=CORE.players.filter(p=>p.tier==="main"), c=m.filter(p=>p.core); return `${m.length} regulars since 2008–09. Only ${c.length} clearly stand out from average, ${c.filter(p=>p.net>0).length} of them above.`;})()}</p>
+  ${minfo("What the numbers mean",`<p class="prose">On-court impact: how many points per 100 possessions a player adds to his team's margin, compared with an average regular, after accounting for the other nine players on the floor. The shaded strip is the uncertainty: darker = more likely. Players are grouped by how sure we are, not ranked one by one.</p>`)}
   <div class="controls"><input id="q" type="search" placeholder="Search a player" aria-label="Search a player">
    <label>Group <select id="tf"><option value="">All</option><option value="0">Clearly above</option><option value="1">Probably above</option><option value="2">Can't tell</option><option value="3">Probably below</option><option value="4">Clearly below</option><option value="5">Too little data</option></select></label>
    <label>Honors <select id="hf"><option value="">All players</option><option value="any">Any title or award</option><option value="CHAMP">EuroLeague champions</option><option value="MVP">MVPs</option><option value="ALL">All-EuroLeague teams</option><option value="HON">All-Decade, All-25 or Legend</option></select></label>
    <label>Min. possessions <select id="mp"><option value="3000" selected>3,000 (regulars)</option><option value="1000">1,000</option><option value="10000">10,000</option></select></label></div>
   <div class="tablewrap"><table id="tb"><thead><tr>
    <th class="l" data-k="name"><button>Player</button></th><th class="l" data-k="team"><button>Main team</button></th><th data-k="poss"><button>Poss.</button></th>
-   <th data-k="net" aria-sort="descending"><button>Impact</button></th><th class="l">Range</th><th class="l" data-k="o"><button>Group</button></th><th data-k="pir100"><button>PIR/100</button></th><th class="l">Honors</th></tr></thead><tbody></tbody></table></div>
+   <th data-k="net" aria-sort="descending"><button>Impact</button></th><th class="l dcol">Range</th><th class="l" data-k="o"><button>Group</button></th><th class="dcol" data-k="pir100"><button>PIR/100</button></th><th class="l">Honors</th></tr></thead><tbody></tbody></table></div>
   <p class="cap htr"><b>How to read:</b> Impact = points per 100 possessions his team gains with him on the floor, compared with an average regular. In the range bar, the gray line is average (zero) and the colored band shows where his true impact most likely lies; darker = more likely. Group = how sure we are, based on that band. PIR/100 is shown for comparison.</p>
   <button class="more" id="more">Show more</button> <span class="kicker" id="cnt"></span></section>`;
   let sk="net",sd=-1,shown=60,AWD={};
@@ -410,7 +444,7 @@ function viewPlayers(){
     let rows=CORE.players.map(p=>({...p,o:tier(p).o})).filter(p=>p.poss>=mp&&(!q||deacc(p.name).includes(q))&&(tf===""||p.o==+tf)&&hon(p.k));
     rows.sort((a,b)=>{const A=a[sk],B=b[sk];return (typeof A==="string"?A.localeCompare(B):(A-B))*sd;});
     const total=rows.length; rows=rows.slice(0,shown);
-    tb.innerHTML=rows.map(p=>{const t=tier(p);return `<tr><td><a href="#p-${p.k}">${esc(p.name)}</a></td><td class="l">${esc(p.team)}</td><td class="mono">${p.poss.toLocaleString("en")}</td><td class="mono"><b>${fmt(p.net)}</b></td><td class="l">${strip(p)}</td><td class="l"><span class="tag ${t.c}">${t.t}</span></td><td class="mono">${p.pir100.toFixed(1)}</td><td class="l hon">${awardSummary(AWD[p.k],true)}</td></tr>`;}).join("");
+    tb.innerHTML=rows.map(p=>{const t=tier(p);return `<tr><td><a href="#p-${p.k}">${esc(p.name)}</a></td><td class="l">${esc(p.team)}</td><td class="mono">${p.poss.toLocaleString("en")}</td><td class="mono"><b>${fmt(p.net)}</b></td><td class="l dcol">${strip(p)}</td><td class="l"><span class="tag ${t.c}">${t.t}</span></td><td class="mono dcol">${p.pir100.toFixed(1)}</td><td class="l hon">${awardSummary(AWD[p.k],true)}</td></tr>`;}).join("");
     document.getElementById("cnt").textContent=`Showing ${rows.length} of ${total}`;
     document.getElementById("more").hidden=rows.length>=total;
     app.querySelectorAll("th[data-k]").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sk?(sd>0?"ascending":"descending"):"none"));
@@ -545,11 +579,11 @@ async function viewExplore(){
     ["Fouls",[["fd","Fouls drawn per 100",pv("fd")],["pf","Fouls committed per 100",pv("pf")]]]];
   const F=GR.flatMap(g=>g[1]), FI=Object.fromEntries(F.map(f=>[f[0],f]));
   const PRE=[
-    {id:"pir",q:"Where does PIR mislead?",x:"pir100",y:"net",c:"group",note:"Each player's PIR per 100 possessions against what his team actually did with him on the floor. Players well above the line helped their team more than their PIR says (often defenders, screeners, smart passers); players well below collect PIR that did not turn into winning."},
-    {id:"od",q:"Offense or defense?",x:"off",y:"def",c:"group",note:"Right = his team scored more with him on the floor; up = it allowed less. The two barely go together (correlation 0.08): only 4 of the 615 are above +2 at both ends, against 29 at offense and 43 at defense."},
-    {id:"eff",q:"Volume or efficiency?",x:"usg",y:"ts",c:"impact",note:"You might expect players who take more of the shots to shoot worse. Among these regulars the line is almost flat (−0.05): high-volume players shoot about as well as the rest. Color shows who also helped his team win."},
-    {id:"box",q:"What does the box score catch?",x:"box",y:"net",c:"group",note:"The learned box score against on-court impact. They agree far more than PIR does (correlation 0.59 against 0.24; try “Where does PIR mislead?”). What is left over is what the box score cannot see, such as spacing, screens and positioning on defense."},
-    {id:"role",q:"Bigs and playmakers",x:"ast",y:"dreb",c:"impact",note:"Up = rebounders, right = passers. The two roles rarely meet (correlation −0.46). Color shows on-court impact: the players who helped most are spread across both roles."}];
+    {id:"pir",h:"A high PIR does not always mean his team wins more with him.",q:"Where does PIR mislead?",x:"pir100",y:"net",c:"group",note:"Each player's PIR per 100 possessions against what his team actually did with him on the floor. Players well above the line helped their team more than their PIR says (often defenders, screeners, smart passers); players well below collect PIR that did not turn into winning."},
+    {id:"od",h:"Very few players are great at both ends of the floor.",q:"Offense or defense?",x:"off",y:"def",c:"group",note:"Right = his team scored more with him on the floor; up = it allowed less. The two barely go together (correlation 0.08): only 4 of the 615 are above +2 at both ends, against 29 at offense and 43 at defense."},
+    {id:"eff",h:"Players who shoot more do not shoot worse.",q:"Volume or efficiency?",x:"usg",y:"ts",c:"impact",note:"You might expect players who take more of the shots to shoot worse. Among these regulars the line is almost flat (−0.05): high-volume players shoot about as well as the rest. Color shows who also helped his team win."},
+    {id:"box",h:"The box score catches a lot, but not everything.",q:"What does the box score catch?",x:"box",y:"net",c:"group",note:"The learned box score against on-court impact. They agree far more than PIR does (correlation 0.59 against 0.24; try “Where does PIR mislead?”). What is left over is what the box score cannot see, such as spacing, screens and positioning on defense."},
+    {id:"role",h:"Rebounders and passers are different players, and both can help.",q:"Bigs and playmakers",x:"ast",y:"dreb",c:"impact",note:"Up = rebounders, right = passers. The two roles rarely meet (correlation −0.46). Color shows on-court impact: the players who helped most are spread across both roles."}];
   let st={x:"pir100",y:"net",c:"group",sel:[],pre:"pir"};
   {const pr=QP.get("q"); if(pr&&PRE.find(p=>p.id===pr)){const P=PRE.find(p=>p.id===pr); st={...st,x:P.x,y:P.y,c:P.c,pre:P.id};}
    else if(QP.get("x")&&FI[QP.get("x")]&&FI[QP.get("y")]){st={...st,x:QP.get("x"),y:QP.get("y"),c:QP.get("c")||"group",pre:null};}
@@ -562,7 +596,7 @@ async function viewExplore(){
     <div class="controls"><label>Across <select id="ex-x">${opt}</select></label><label>Up <select id="ex-y">${opt}</select></label>
     <label>Color <select id="ex-c"><option value="group">Group (on-court impact)</option><option value="impact">On-court impact (shade)</option><option value="era">First season</option><option value="none">None</option></select></label></div></details>
    <div class="controls"><label>Find <input id="ex-q" type="search" list="plist" placeholder="Highlight a player" style="width:190px"></label>${shareBtn("exshare")}</div>
-   <div class="card"><p class="prose" id="ex-note" style="margin:0 0 8px"></p><div id="c-ex" class="plot"></div><p class="cap" id="ex-cap"></p><p class="cap htr"><b>How to read:</b> Each dot = one regular. The gray line is the straight-line trend. A pattern describes these 615 careers; it does not show that one thing causes the other.</p></div>
+   <div class="card"><p class="headline" id="ex-h"></p><div id="c-ex" class="plot"></div><details class="minfo"><summary>More details</summary><p class="cap" id="ex-note"></p><p class="cap" id="ex-cap"></p><p class="cap htr"><b>How to read:</b> Each dot = one regular. The gray line is the straight-line trend. A pattern describes these 615 careers; it does not show that one thing causes the other.</p></details></div>
    <div class="controls" id="ex-sel"></div></section>`;
   const xs=document.getElementById("ex-x"), ys=document.getElementById("ex-y"), cs=document.getElementById("ex-c"), q=document.getElementById("ex-q");
   const mix=(a,b,t)=>d3.interpolateRgb(css(a),css(b))(t);
@@ -581,15 +615,20 @@ async function viewExplore(){
     const hl=pts.filter(d=>d.p.k===hk||st.sel.includes(d.p.k));
     const fill=st.c==="group"?(d=>G[d.g]):st.c==="era"?"era":st.c==="impact"?"net":(()=>css("--accent"));
     const color=st.c==="era"?{type:"linear",domain:[2008,2025],range:[css("--down"),css("--accent")],legend:true,label:"first season"}:st.c==="impact"?{type:"diverging",domain:[-6,6],pivot:0,range:[css("--down"),css("--pir"),css("--accent")],legend:true,label:"on-court impact"}:undefined;
+    const HINT={pir:["↖ helps more than his PIR shows","PIR overrates him ↘"],box:["↖ helps more than the box score shows","box score overrates him ↘"]}[st.pre];
+    let lab=[]; if(HINT){const n=pts.length,mx=d3.mean(pts,d=>d.x),my=d3.mean(pts,d=>d.y),bb=d3.sum(pts,d=>(d.x-mx)*(d.y-my))/d3.sum(pts,d=>(d.x-mx)**2);
+      const rs=pts.filter(d=>!hl.includes(d)).map(d=>({d,e:d.y-(my+bb*(d.x-mx))})).sort((a,b)=>b.e-a.e); lab=[...rs.slice(0,3),...rs.slice(-3)].map(o=>o.d);}
     const pl=Plot.plot({width:W(el),height:Math.min(560,Math.max(360,W(el)*0.6)),marginBottom:44,marginRight:16,style:sty(),
       x:{label:FI[st.x][1]+" →",grid:true},y:{label:"↑ "+FI[st.y][1],grid:true},color,
       marks:[Plot.dot(pts,{x:"x",y:"y",r:3.5,fill,fillOpacity:.6}),Plot.linearRegressionY(pts,{x:"x",y:"y",stroke:css("--muted"),ci:0}),
+        ...(HINT?[Plot.text([HINT[0]],{frameAnchor:"top-left",dx:6,dy:6,fill:css("--accent"),fontSize:12,fontWeight:600}),Plot.text([HINT[1]],{frameAnchor:"bottom-right",dx:-6,dy:-6,fill:css("--down"),fontSize:12,fontWeight:600}),
+          Plot.text(lab,{x:"x",y:"y",text:d=>d.p.name.split(" ").slice(-1)[0],dy:-9,fill:css("--muted"),fontSize:10.5})]:[]),
         Plot.dot(hl,{x:"x",y:"y",r:7,fill:"none",stroke:css("--ink"),strokeWidth:2}),Plot.text(hl,{x:"x",y:"y",text:d=>d.p.name,dy:-14,fill:css("--ink"),fontWeight:600}),
         Plot.tip(pts,Plot.pointer({x:"x",y:"y",title:d=>`${d.p.name} · ${d.p.team}\n${FI[st.x][1]}: ${d.x.toFixed(1)}\n${FI[st.y][1]}: ${d.y.toFixed(1)}\n${d.g}`}))]});
     pl.addEventListener("click",()=>{const v=pl.value; if(!v) return; const k=v.p.k; st.sel=st.sel.includes(k)?st.sel.filter(x=>x!==k):[...st.sel,k].slice(-10); draw();});
     el.replaceChildren(pl);
     setQP(st.pre?{q:st.pre,sel:st.sel.join(".")}:{x:st.x,y:st.y,c:st.c,sel:st.sel.join(".")});
-    document.getElementById("ex-note").textContent=note();
+    document.getElementById("ex-note").textContent=note(); {const P=PRE.find(x=>x.id===st.pre); document.getElementById("ex-h").textContent=P?P.h:`${FI[st.x][1]} against ${FI[st.y][1]}`;}
     document.getElementById("ex-cap").innerHTML=(st.c==="group"?`<div class="legend">${Object.entries(G).slice(0,5).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join("")}</div>`:"")+`Correlation ${r.toFixed(2)} across ${pts.length} regulars (1 = perfect line, 0 = no link).`;
     drawSel();}
   document.querySelectorAll("#ex-pre button").forEach(b=>b.addEventListener("click",()=>{const P=PRE.find(p=>p.id===b.dataset.v); st={...st,x:P.x,y:P.y,c:P.c,pre:P.id}; setUI(); draw();}));
@@ -632,6 +671,33 @@ async function viewDist(){
   app.querySelectorAll("a[data-try]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault(); const [m,w]=a.dataset.try.split("|"); ms.value=m; fill(); q.value=w; draw();}));
 }
 
+async function viewAbout(){
+  const take=async f=>{await f(); const fr=document.createDocumentFragment(); while(app.firstChild) fr.appendChild(app.firstChild); fr.querySelectorAll("nav.hubtabs").forEach(n=>n.remove()); return fr;};
+  const A=await take(viewStart), B=await take(viewMetrics), C=await take(viewHow);
+  [...A.querySelectorAll("section")].filter(x=>(x.querySelector("h2")||{}).textContent==="What this site does not claim").forEach(x=>x.remove());
+  const D=[...C.querySelectorAll("details")], by=t=>D.find(d=>(d.querySelector("summary")||{}).textContent===t);
+  (by("What this does not claim")||{remove(){}}).remove();
+  const det=["Details for statisticians","Ideas that did not help","Others doing similar work","Correction log"].map(by).filter(Boolean);
+  const CH=[["start","In two minutes"],["evidence","The evidence"],["method","The method"],["claims","What this does not claim"],["details","For the details"]];
+  app.innerHTML=`<section style="padding-bottom:0"><div class="kicker">About the rating</div><h2>How Beyond PIR works</h2>
+   <p class="prose">One page, five parts. Start with the first if you are new; the rest is for when you want the evidence and the details.</p>
+   <nav class="s26tabs toc" aria-label="On this page">${CH.map(([k,l],i)=>`<a href="#about~sec:${k}">${i+1}. ${l}</a>`).join("")}</nav></section>
+   <div id="ch-start" class="chapter"></div><div id="ch-evidence" class="chapter"></div><div id="ch-method" class="chapter"></div>
+   <section id="ch-claims" class="chapter"><h2>What this does not claim</h2><div class="prose"><ul>
+    <li>Ratings describe whole careers (2008–09 to 2025–26), not current form, and they are not forecasts. A player who changed late in his career is averaged over all of it.</li>
+    <li>It does not rank players one by one: only 32 of 615 regulars stand out clearly. Even a full season leaves a wide range for most players, and players with few possessions are pulled toward average on purpose.</li>
+    <li>A single game says very little.</li>
+    <li>The main test compares lineups of the same team, so it answers "which five does better", not "which player is better across the league". The locked 2026–27 test answers the cross-team question.</li>
+    <li>The 2018–2025 test seasons were also used to choose settings, so they are not a fully clean test. The clean checks are the locked 2026–27 test and, later, the NBA.</li>
+    <li>The learned box score gets its weights from lineup scoring, the same kind of outcome it is tested on. The comparison is learned weights against fixed formulas, not equal footing.</li>
+    <li>Our intervals were checked by simulation and proved slightly conservative (they contained the true value 99.5% of the time instead of 95%).</li>
+    <li>Nothing here is betting advice. All 2026–27 chances, for games and for the standings, are estimates.</li></ul></div></section>
+   <section id="ch-details" class="chapter"><h2>For the details</h2><div class="prose" id="ch-det"></div></section>`;
+  document.getElementById("ch-start").append(A); document.getElementById("ch-evidence").append(B); document.getElementById("ch-method").append(C);
+  det.forEach(d=>document.getElementById("ch-det").append(d));
+  app.querySelectorAll(".chapter").forEach((c,i)=>{if(i) c.style.cssText="border-top:1px solid var(--line);margin-top:28px";});
+}
+
 function viewStart(){
   const T=BYKEY["P005791"];
   app.innerHTML=`<section><div class="kicker">Two-minute guide</div><h2>Start here</h2>
@@ -657,6 +723,7 @@ async function viewGiants(){
   const Gd=await getJ("giants.json"), H=await getJ("history.json");
   const res=r=>r.champ?"🏆 Champion":r.final?"Final":r.f4?"Final Four":"—";
   app.innerHTML=`<section><div class="kicker">Titles, finals and Final Fours since 1958</div><h2>Champions and contenders</h2>
+   <p class="headline">${(()=>{const c=H.clubs.slice().sort((a,b)=>b.all-a.all), t=c.filter(x=>x.all===c[0].all); return `${t.map(x=>esc(x.name)).join(" and ")} ${t.length>1?"have":"has"} won the most EuroLeague titles: ${c[0].all}.`;})()}</p>
    <p class="prose">Which clubs have been the most successful? Titles in the two eras of the competition (run by FIBA until 2000, by Euroleague Basketball since), finals and Final Fours, then a second table with what our own data covers since 2008–09. There is no single "success score": how many Final Fours a title is worth is a matter of taste, so click a column to rank by it.</p>
    <h3 style="margin-top:18px">Titles by club</h3>
    <div class="legend"><span><i style="background:var(--accent);opacity:.4"></i>FIBA era, 1958 to 1999–2000</span><span><i style="background:var(--accent)"></i>Euroleague Basketball era, 2000–01 to 2025–26</span></div>
@@ -753,7 +820,7 @@ async function viewAwards(){
   const nm=k=>BYKEY[k]?`<a href="#p-${k}">${esc(BYKEY[k].name)}</a>`:k, rk=(s,k)=>R[s]&&R[s].rp[k]?`<br><span class="cap">PIR #${R[s].rp[k]} · box #${R[s].rb[k]}</span>`:"";
   app.innerHTML=`<section><div class="kicker">Titles, awards and what the numbers say</div><h2>Awards vs ratings</h2>
    <p class="prose">Who won the EuroLeague and its individual awards each season since 2008–09, next to how the same players ranked that season by PIR and by the learned box score (per 100 possessions, among players with at least 35% of the season's top playing time). Awards are voted by media, fans or coaches, who also weigh team success, so nobody should expect them to follow any single number.</p></section>
-  <section><h2>Do the All-EuroLeague teams follow PIR?</h2><div class="grid2">
+  <section><h2>Do the All-EuroLeague teams follow PIR?</h2><p class="headline sm">${AUC.pir>=Math.max(AUC.box,AUC.imp)?"Mostly yes: the players voted onto the All-EuroLeague teams look more like the PIR leaders than like the leaders of our ratings.":"Not mainly: the players voted onto the All-EuroLeague teams look more like the leaders of another rating than like the PIR leaders."}</p><div class="grid2">
    <div class="card"><div class="stat"><b>#${med(picks.map(d=>d.rp))}</b><span>median PIR rank of the ${picks.length} All-EuroLeague picks that season; ${Math.round(100*t10("rp"))}% were in the PIR top 10</span></div>
     <div class="stat" style="margin-top:14px"><b>#${med(picks.map(d=>d.rb))}</b><span>median rank by the learned box score; ${Math.round(100*t10("rb"))}% in its top 10</span></div>
     <div class="stat" style="margin-top:14px"><b>${AUC.pir.toFixed(2)} · ${AUC.box.toFixed(2)} · ${AUC.imp.toFixed(2)}</b><span>how often a pick out-ranks a non-pick of the same season (AUC; 0.5 = coin flip, 1 = always): PIR/100 · learned box/100 · career on-court impact</span></div>
@@ -792,19 +859,20 @@ async function viewTeam26(code){
    <div class="kicker" style="margin-top:10px">Season 2026–27 · regular season · data through round ${D.rmax} (${new Date(D.asof+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})})</div>
    <h1 style="font-size:clamp(38px,6vw,64px)">${esc(fixName(X.name))}</h1>
    ${last?`<p class="cap" style="margin-top:8px"><a href="#t-2025-${code}">Last season (2025–26) →</a></p>`:`<p class="cap" style="margin-top:8px">Did not play the 2025–26 EuroLeague season.</p>`}
-   <div class="grid3"><div class="card stat"><b>${nW}–${G-nW}</b><span>record${st.xw!=null?` · ${Math.round(st.xw)} expected wins from the points margin`:""}</span></div>
+   <p class="headline" style="margin-top:12px">${nW}–${G-nW} so far.${top6!=null?` Chance of a top-6 finish: ${chW(top6)}.`:""}${(()=>{const L5=X.games.slice(-5), w5=L5.filter(g=>g[3]>g[4]).length; return L5.length===5?` Last 5 games: ${w5}–${5-w5}.`:"";})()}</p>
+   <div class="grid3"><div class="card stat"><b>${nW}–${G-nW}</b><span>record${st.xw!=null?`<span class="dcol"> · ${Math.round(st.xw)} expected wins from the points margin</span>`:""}</span></div>
     <div class="card stat"><b>${st.mpg!=null?fmt(st.mpg):"—"}</b><span>average points margin per game</span></div>
-    <div class="card stat"><b>${top6!=null?Math.round(100*top6)+"%":"—"}</b><span>chance of a top-6 finish${top10!=null?` · ${Math.round(100*top10)}% top 10 · average finish ${ep.toFixed(1)}`:""} (<a href="#season">how this is estimated</a>)</span></div></div></section>
-  <section><h2>Results</h2><div class="card"><div id="c-res" class="plot"></div><p class="cap htr"><b>How to read:</b> One bar per game, in order: points scored minus points allowed. Above the line = win.</p></div>
+    <div class="card stat"><b>${top6!=null?chS(top6):"—"}</b><span>chance of a top-6 finish${top10!=null?`<span class="dcol"> · ${Math.round(100*top10)}% top 10 · average finish ${ep.toFixed(1)}</span>`:""} (<a href="#season">how this is estimated</a>)</span></div></div></section>
+  <section><h2>Results</h2><div class="card"><div id="c-res" class="plot"></div><p class="cap">One bar per game, in order. Orange, up = won by that many points; blue, down = lost.</p></div>
    <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Round</th><th class="l">Opponent</th><th class="l">Home / away</th><th>Score</th><th class="l">Result</th><th class="l">Game</th></tr></thead><tbody>
    ${X.games.slice().reverse().map(([r,op,h,pf,pa,gc])=>`<tr><td class="mono">${r}</td><td class="l"><a href="#t26-${op}">${esc(nm(op))}</a></td><td class="l">${h?"Home":"Away"}</td><td class="mono">${pf}–${pa}</td><td class="l"><b>${pf>pa?"W":"L"}</b> <span class="cap">${fmt(pf-pa,0)}</span></td><td class="l">${gc!=null?`<a href="#g26-${gc}">Game page →</a>`:""}</td></tr>`).join("")}
    </tbody></table></div></section>
-  <section><h2>Who has played</h2><p class="prose cap">Share of the team's playing time so far this season, with each player's on-court impact frozen before the season (from 2008–09 to 2025–26 only). Players new to the EuroLeague have no rating yet.</p>
-   <div class="tablewrap"><table><thead><tr><th class="l">Player</th><th>Games</th><th>Share of time</th><th>On-court impact</th><th class="l">Range</th><th class="l">Group</th></tr></thead><tbody>
-   ${ro.map(r=>{const P=r.p;if(!P){const nw=r.k.startsWith("NEW:");return `<tr><td>${esc(r.name)}</td><td class="mono">${r.gp}</td><td class="mono">${Math.round(100*r.sh)}%</td><td class="mono">—</td><td class="l cap">${nw?"no EuroLeague history":"very little history"}</td><td class="l"><span class="tag t-ld">${nw?"New":"Too little data"}</span></td></tr>`;}
-     const tt=tier(P);return `<tr><td><a href="#p-${P.k}">${esc(P.name)}</a></td><td class="mono">${r.gp}</td><td class="mono">${Math.round(100*r.sh)}%</td><td class="mono">${P.tier==="main"?fmt(P.net):"—"}</td><td class="l">${P.tier==="main"?strip(P):""}</td><td class="l"><span class="tag ${tt.c}">${tt.t}</span></td></tr>`;}).join("")}
+  <section><h2>Who has played</h2>${minfo("About this table",`<p class="prose cap">Share of the team's playing time so far this season, with each player's on-court impact frozen before the season (from 2008–09 to 2025–26 only). Players new to the EuroLeague have no rating yet.</p>`)}
+   <div class="tablewrap"><table><thead><tr><th class="l">Player</th><th>Games</th><th>Share of time</th><th class="dcol">On-court impact</th><th class="l dcol">Range</th><th class="l">Group</th></tr></thead><tbody>
+   ${ro.map(r=>{const P=r.p;if(!P){const nw=r.k.startsWith("NEW:");return `<tr><td>${esc(r.name)}</td><td class="mono">${r.gp}</td><td class="mono">${Math.round(100*r.sh)}%</td><td class="mono dcol">—</td><td class="l cap dcol">${nw?"no EuroLeague history":"very little history"}</td><td class="l"><span class="tag t-ld">${nw?"New":"Too little data"}</span></td></tr>`;}
+     const tt=tier(P);return `<tr><td><a href="#p-${P.k}">${esc(P.name)}</a></td><td class="mono">${r.gp}</td><td class="mono">${Math.round(100*r.sh)}%</td><td class="mono dcol">${P.tier==="main"?fmt(P.net):"—"}</td><td class="l dcol">${P.tier==="main"?strip(P):""}</td><td class="l"><span class="tag ${tt.c}">${tt.t}</span></td></tr>`;}).join("")}
    </tbody></table></div>
-   <p class="cap htr"><b>How to read:</b> Share of time = share of the team's play-by-play moments he was on the floor (100% = every minute). Impact = points per 100 possessions he added to his team's margin in earlier seasons, compared with an average regular. ${o?`Weighted by playing time, the players with a rating give this team a strength of ${fmt(o.S,1)} points per 100 possessions compared with an average team; ${Math.round(100*(o.u!=null?o.u:unk))}% of its time went to players new to the EuroLeague, who count as average.`:""}</p></section>`;
+   ${minfo("How to read",`<p class="cap htr"><b>How to read:</b> Share of time = share of the team's play-by-play moments he was on the floor (100% = every minute). Impact = points per 100 possessions he added to his team's margin in earlier seasons, compared with an average regular. ${o?`Weighted by playing time, the players with a rating give this team a strength of ${fmt(o.S,1)} points per 100 possessions compared with an average team; ${Math.round(100*(o.u!=null?o.u:unk))}% of its time went to players new to the EuroLeague, who count as average.`:""}</p>`)}</section>`;
   const el=document.getElementById("c-res"), g=X.games.map(([r,op,h,pf,pa],i)=>({i:i+1,r,op,h,m:pf-pa,s:`${pf}–${pa}`}));
   el.replaceChildren(Plot.plot({width:W(el),height:220,marginLeft:40,marginBottom:34,style:sty(),x:{label:"round →",tickFormat:i=>g[i-1]?g[i-1].r:"",ticks:g.map(d=>d.i).filter((_,j,a)=>a.length<16||j%2===0)},y:{grid:true,label:"↑ margin"},
     marks:[Plot.ruleY([0],{stroke:css("--muted")}),Plot.barY(g,{x:"i",y:"m",fill:d=>d.m>0?css("--accent"):css("--down"),title:d=>`Round ${d.r} · ${d.h?"vs":"at"} ${nm(d.op)} · ${d.s}`}),
@@ -825,7 +893,7 @@ async function viewPlayer(k){
     const isPct=["ts","p3","ft","tpr"].includes(c); const val=isPct?(100*v).toFixed(1)+"%":v.toFixed(1);
     return `<div class="row"><span>${lab}${good?"":" <span class='cap'>(lower is better)</span>"}</span><div class="track"><div class="mid"></div><div class="fill" style="width:${q}%;background:${good?"var(--accent)":"var(--pir)"}"></div></div><span class="val">${val} · ${ord(q)}</span></div>`;}).join("");
   const OO={}; (d.oo||[]).forEach(([s,tm,on,off,n])=>OO[s+"_"+tm]=[on,off]);
-  const ooHtml=d.st.map(([s,tm,n])=>{const o=OO[s+"_"+tm];return `<tr><td>${season(s)}</td><td class="l"><a href="#t-${s}-${tm}">${esc(tname(s,tm))}</a></td><td class="mono">${n.toLocaleString("en")}</td><td class="mono" data-pir="${s}">…</td><td class="mono">${(a=>a?fmt(a[1],2):"—")((d.arc||[]).find(a=>a[0]===s))}</td><td class="mono">${o?fmt(o[0]):"—"}</td><td class="mono">${o?fmt(o[1]):"—"}</td><td class="mono">${o?fmt(o[0]-o[1]):"—"}</td></tr>`;}).join("");
+  const ooHtml=d.st.map(([s,tm,n])=>{const o=OO[s+"_"+tm];return `<tr><td>${season(s)}</td><td class="l"><a href="#t-${s}-${tm}">${esc(tname(s,tm))}</a></td><td class="mono">${n.toLocaleString("en")}</td><td class="mono" data-pir="${s}">…</td><td class="mono">${(a=>a?fmt(a[1],2):"—")((d.arc||[]).find(a=>a[0]===s))}</td><td class="mono dcol">${o?fmt(o[0]):"—"}</td><td class="mono dcol">${o?fmt(o[1]):"—"}</td><td class="mono dcol">${o?fmt(o[0]-o[1]):"—"}</td></tr>`;}).join("");
   const repHtml=(d.rep&&d.rep.length)?`<section><h2>Who comes in for him</h2><p class="prose">When he is substituted out, these teammates most often come in (share of all his substitutions, career).</p><div class="sim">${d.rep.map(([k2,sh,n])=>BYKEY[k2]?`<a href="#p-${k2}"><b>${esc(BYKEY[k2].name)}</b><br><span class="cap">${(100*sh).toFixed(0)}% · ${n} times</span></a>`:"").join("")}</div><p class="cap htr"><b>How to read:</b> Teammates who most often replaced him when he was substituted out, and their share of his substitutions.</p></section>`:"";
   const simHtml=(d.sim&&d.sim.length)?`<section><h2>Plays like</h2><p class="prose">Closest box-score profiles among players with 1,500+ possessions (scoring, usage, shooting, passing, defense, fouls). Similar style, not similar value.</p><div class="sim">${d.sim.map(k2=>BYKEY[k2]?`<a href="#p-${k2}"><b>${esc(BYKEY[k2].name)}</b><br><span class="cap">${esc(BYKEY[k2].team)} · ${BYKEY[k2].seasons}</span><br><span class="tag ${tier(BYKEY[k2]).c}">${tier(BYKEY[k2]).t}</span></a>`:"").join("")}</div><p class="cap htr"><b>How to read:</b> Players with the most similar box-score profile per 100 possessions (13 stats). Similar style, not similar value.</p></section>`:"";
   const wfB=d.wf.reduce((a,x)=>a+x[0],0), wfP=d.wf.reduce((a,x)=>a+x[1],0);
@@ -838,27 +906,30 @@ async function viewPlayer(k){
    <p class="back" style="margin-top:14px"><a href="#vs-${k}">Compare with other players →</a></p></div></div>
   </section>
   <section><h2>On-court impact</h2>
-   <div class="card"><div id="c-imp" class="plot"></div>
-   <p class="cap">${p.tier==="main"?`Points per 100 possessions vs an average regular. Shading: 50%, 80% and 95% ranges. ${pab} in 10 chance of being above average. Somewhere between ${ord(p.r5)} and ${ord(p.r95)} of 615 regulars (90% range).`:"Too few possessions for a reliable range."} Offense ${fmt(p.off)} · Defense ${fmt(p.def)}.</p><p class="cap htr"><b>How to read:</b> Gray dots = all 615 regulars. The colored band = where his true impact most likely lies; darker = more likely. Right of zero = his team does better with him on the floor than with an average regular.</p></div>
+   <div class="card"><p class="headline">${esc(p.name)}: ${({"t-cu":"his team plays clearly better with him","t-pu":"his team probably plays a bit better with him","t-ct":"we can't tell if his team plays better or worse with him","t-pd":"his team probably plays a bit worse with him","t-cd":"his team plays clearly worse with him","t-ld":"too few games to tell"})[tier(p).c]}.</p>
+   <p class="headline sm" id="imp-ppg" style="font-size:16px"></p><div id="c-imp" class="plot"></div><p class="cap" id="cap-imp"></p>
+</div>
   </section>
-  <section><h2>Role</h2><p class="prose cap">Per 100 possessions on court, career. Bars show the percentile among the 615 regulars (50th = middle).</p>
-   <div class="card bars">${roleRows}</div><p class="cap htr"><b>How to read:</b> Each bar = his percentile among the 615 regulars for that stat, per 100 possessions; 50th = middle. Orange: more is usually better. Gray: less is better.</p></section>
+  <section><h2>Role</h2><p class="headline sm">${(()=>{const R=PROF.map(([c,lab,good])=>({c,lab,q:d.q[ix(c)],good})).filter(r=>r.q!=null&&!(r.c==="p3"&&(d.p[ix("tpr")]||0)<0.1)), sc=r=>r.good?r.q:100-r.q, top=R.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,2), low=R.slice().sort((a,b)=>sc(a)-sc(b))[0];
+     return `Stands out for: ${top.map(r=>r.lab.toLowerCase()).join(" and ")}.${low&&sc(low)<25?` Weakest: ${low.lab.toLowerCase()}.`:""}`;})()}</p>
+   <div class="card bars">${roleRows}</div>${minfo("How to read",`<p class="cap">Per 100 possessions on court, career. Each bar = his percentile among the 615 regulars for that stat; 50th = middle. Orange: more is usually better. Gray: less is better.</p>`)}</section>
   <section><h2>What PIR counts vs what it is worth</h2>
-   <p class="prose">For each box-score event: how much it adds to his rating compared with an average regular, using PIR's fixed weights (gray, rescaled) and the weights learned from the data (gold). Per 100 possessions.</p>
-   <div class="card"><div class="legend"><span><i style="background:var(--box)"></i>Learned weights · total ${fmt(wfB,2)}</span><span><i style="background:var(--pir)"></i>PIR weights, rescaled · total ${fmt(wfP,2)}</span></div><div id="c-wf" class="plot"></div><p class="cap htr"><b>How to read:</b> Each bar = how much this event moves his rating compared with an average regular: (his rate − average rate) × the value of the event. A negative bar does not mean the event is bad: it means he does it less often than average (or a bad thing more often). Gold = values learned from the data, gray = PIR's values.</p></div></section>
+   <p class="headline sm">${Math.abs(wfB-wfP)<0.3?"PIR and the learned values rate his box score about the same.":wfB>wfP?"PIR undervalues his box score: the learned values rate it higher.":"PIR overvalues his box score: the learned values rate it lower."}</p>
+   <div class="card"><div id="c-wf" class="plot"></div><p class="cap" id="cap-wf"></p>${minfo("How to read",`<p class="cap">For each box-score event: how much it adds to his rating compared with an average regular, using PIR's fixed weights (gray, rescaled) and the weights learned from the data (gold). Per 100 possessions.</p><p class="cap htr"><b>How to read:</b> Each bar = how much this event moves his rating compared with an average regular: (his rate − average rate) × the value of the event. A negative bar does not mean the event is bad: it means he does it less often than average (or a bad thing more often). Gold = values learned from the data, gray = PIR's values.</p>`)}</div></section>
   <section><h2>Season by season</h2>
-   <div class="card"><div class="legend"><span><i style="background:var(--box)"></i>Learned box score per season, with 90% range</span></div><div id="c-arc" class="plot"></div>
-   <p class="cap">Box-score value per 100 possessions in each season (seasons with 200+ possessions), pulled toward average when the season is short. Points per 100 possessions vs an average player of that season.</p><p class="cap htr"><b>How to read:</b> Each dot = one season: his box-score value per 100 possessions compared with an average player that season, using the learned values. The bar is the 90% range; short seasons are pulled toward zero. Above zero = better than average.</p></div>
-   <div class="tablewrap"><table><thead><tr><th class="l">Season</th><th class="l">Team</th><th>Possessions</th><th title="PIR per 100 possessions on court">PIR / 100</th><th title="Same numbers as the chart above">Learned box / 100</th><th>Team net with him</th><th>Team net without him</th><th>On − off</th></tr></thead><tbody>${ooHtml}</tbody></table></div>
-   <p class="cap">On/off is raw: it does not adjust for teammates or opponents, so a backup who plays behind a star often looks bad. The on-court impact above does that adjustment.</p><p class="cap htr"><b>How to read:</b> PIR / 100 = his PIR per 100 possessions on court that season (regular season and playoffs; for a season split between two clubs, the season total). Learned box / 100 = the dots in the chart above (seasons with 200+ possessions). On = team's point margin per 100 possessions with him on the floor; Off = without him. Raw numbers: they ignore who else was on the floor.</p></section>
-  <section id="sh-sec" hidden><h2>Shot chart</h2><p class="prose cap">Every shot from the field (regular season and playoffs), from the league's shot data. Pick one season or a range, and how to show it: every shot, a heat map of where he shoots from, or his shooting by zone against the league. Heaves from beyond about nine meters are left off the drawing but counted in the tables. The three-point line moved from 6.25 m to 6.75 m in 2011–12.</p>
+   ${(()=>{const A=(d.arc||[]); if(A.length<2) return ""; const b=A.reduce((x,y)=>y[1]>x[1]?y:x), l=A[A.length-1]; return `<p class="headline sm">Best season by the box score: ${season(b[0])}.${l[0]!==b[0]?` Last season on record: ${season(l[0])} (${l[1]>=0?"above":"below"} average).`:""}</p>`;})()}
+   <div class="card"><div class="legend"><span><i style="background:var(--box)"></i>Learned box score per season</span></div><div id="c-arc" class="plot"></div>
+   ${minfo("How to read",`<p class="cap">Box-score value per 100 possessions in each season (seasons with 200+ possessions), pulled toward average when the season is short. Points per 100 possessions vs an average player of that season.</p><p class="cap htr"><b>How to read:</b> Each dot = one season: his box-score value per 100 possessions compared with an average player that season, using the learned values. The bar (Detailed view) is the 90% range; short seasons are pulled toward zero. Above zero = better than average.</p>`)}</div>
+   <div class="tablewrap"><table><thead><tr><th class="l">Season</th><th class="l">Team</th><th>Possessions</th><th title="PIR per 100 possessions on court">PIR / 100</th><th title="Same numbers as the chart above">Learned box / 100</th><th class="dcol">Team net with him</th><th class="dcol">Team net without him</th><th class="dcol">On − off</th></tr></thead><tbody>${ooHtml}</tbody></table></div>
+   ${minfo("About this table",`<p class="cap">On/off (Detailed view) is raw: it does not adjust for teammates or opponents, so a backup who plays behind a star often looks bad. The on-court impact above does that adjustment.</p><p class="cap htr"><b>How to read:</b> PIR / 100 = his PIR per 100 possessions on court that season (regular season and playoffs; for a season split between two clubs, the season total). Learned box / 100 = the dots in the chart above (seasons with 200+ possessions). On = team's point margin per 100 possessions with him on the floor; Off = without him. Raw numbers: they ignore who else was on the floor.</p>`)}</section>
+  <section id="sh-sec" hidden><h2>Shot chart</h2><p class="headline sm">Where he shoots from. Orange dot = made, ring = missed.</p>${minfo("About the shot chart",`<p class="prose cap">Every shot from the field (regular season and playoffs), from the league's shot data. Pick one season or a range, and how to show it: every shot, a heat map of where he shoots from, or his shooting by zone against the league. Heaves from beyond about nine meters are left off the drawing but counted in the tables. The three-point line moved from 6.25 m to 6.75 m in 2011–12.</p>`)}
    <div class="controls"><div class="seg" id="sh-mode" role="group" aria-label="View"><button data-v="shots" aria-pressed="true">Shots</button><button data-v="heat" aria-pressed="false">Heat</button><button data-v="zones" aria-pressed="false">Zones</button></div>
     <label>From <select id="sh-a"></select></label><label>to <select id="sh-b"></select></label><button class="more" id="sh-all" style="margin:0">All seasons</button>
     <div class="seg" id="sh-filt" role="group" aria-label="Shots"><button data-v="all" aria-pressed="true">All</button><button data-v="made" aria-pressed="false">Made</button><button data-v="miss" aria-pressed="false">Missed</button></div>
     <label>Compare with <input id="sh-vs" type="search" list="plist" placeholder="Another player" style="width:170px"></label><button class="more" id="sh-vsx" style="margin:0" aria-label="Remove comparison">×</button>${shareBtn("shshare")}</div>
    <div class="grid2" id="sh-grid"></div><p class="cap htr"><b>How to read:</b> Shots: filled dot = made, ring = missed. Heat: darker = more of his shots came from there. Zones: big number = his percentage from that zone, small = number of shots; color compares him (orange = better than the league, blue = worse) with an average shooter from the same spot. Left and right as drawn, looking at the basket from midcourt.</p></section>
-  <section><h2>Game by game</h2><p class="prose cap">Each dot is one game. Learned box score: points added to the team margin compared with an average player given the same possessions. PIR: the official formula. The line is the average of the last 10 games. A single game says little (see "One honest limit" under Why not PIR).</p>
-   <div class="card"><div id="c-gm" class="plot"><p class="cap">Loading…</p></div><p class="cap" id="gm-cap"></p><p class="cap htr"><b>How to read:</b> Each dot = one game. Top: learned box score, points added compared with an average player given the same possessions. Bottom: PIR. The line is the average of his last 10 games. Single games are noisy; follow the line.</p></div></section>
+  <section><h2>Game by game</h2><p class="headline sm" id="gm-h"></p>
+   <div class="card"><div id="c-gm" class="plot"><p class="cap">Loading…</p></div>${minfo("How to read",`<p class="cap" id="gm-cap"></p><p class="cap">Each dot is one game. Learned box score: points added to the team margin compared with an average player given the same possessions. PIR (Detailed view): the official formula. The line is the average of the last 10 games. A single game says little (see "One honest limit" under Why not PIR).</p>`)}</div></section>
   ${repHtml}
   ${simHtml}`;
   // impact chart: all regulars as light dots, player as strip
@@ -866,27 +937,42 @@ async function viewPlayer(k){
   const main=CORE.players.filter(x=>x.tier==="main");
   const se=(p.hi-p.lo)/(2*1.645), c=p.net>=0?css("--accent"):css("--down");
   const bands=[[1.96,.15],[1.2816,.25],[0.6745,.4]].map(([z,o])=>({x1:p.net-z*se,x2:p.net+z*se,o}));
-  el.replaceChildren(Plot.plot({width:W(el),height:165,marginTop:26,marginRight:16,marginBottom:40,style:sty(),
+  const impSimple=()=>Plot.plot({width:W(el),height:120,marginTop:28,marginRight:16,marginLeft:16,marginBottom:30,style:{...sty(),fontSize:"13px"},
+    x:{domain:[-11,12],axis:null},y:{axis:null,domain:[0,1]},
+    marks:[Plot.ruleY([0.35],{x1:-11,x2:12,stroke:css("--line"),strokeWidth:2}),
+      Plot.text(["← worse"],{x:-11,y:0.05,textAnchor:"start",fill:css("--muted"),fontSize:13}),Plot.text(["better →"],{x:12,y:0.05,textAnchor:"end",fill:css("--muted"),fontSize:13}),
+      Plot.ruleX([0],{y1:0.15,y2:0.55,stroke:css("--muted"),strokeWidth:2}),Plot.text(["average player"],{x:0,y:0.05,fill:css("--muted"),fontSize:13}),
+      ...(p.tier==="main"?[Plot.rectX([{x1:p.lo,x2:p.hi}],{x1:"x1",x2:"x2",y1:0.22,y2:0.48,fill:c,fillOpacity:.25})]:[]),
+      Plot.dot([p],{x:"net",y:0.35,r:9,fill:c,stroke:css("--surface"),strokeWidth:2}),
+      Plot.text([p],{x:"net",y:0.9,text:x=>`${x.name.split(" ").slice(-1)[0]} ${fmt(x.net)}`,fill:c,fontWeight:700,fontSize:15})]});
+  const impDetail=()=>Plot.plot({width:W(el),height:165,marginTop:26,marginRight:16,marginBottom:40,style:sty(),
     x:{domain:[-11,12],grid:true,label:W(el)<500?"pts/100 vs average →":"points per 100 possessions vs average regular →"},y:{axis:null,domain:[0,1]},
     marks:[Plot.dotX(main,{x:"net",y:0.25,r:2,fill:css("--pir"),fillOpacity:.35}),
       ...(p.tier==="main"?bands.map(b=>Plot.rectX([b],{x1:"x1",x2:"x2",y1:0.5,y2:0.9,fill:c,fillOpacity:b.o})):[]),
       Plot.ruleX([p.net],{y1:0.45,y2:0.95,stroke:c,strokeWidth:3}),
       Plot.ruleX([0],{stroke:css("--muted")}),
-      Plot.text([p],{x:"net",y:0.98,text:x=>fmt(x.net),fill:c,fontWeight:700,fontSize:14})]}));
+      Plot.text([p],{x:"net",y:0.98,text:x=>fmt(x.net),fill:c,fontWeight:700,fontSize:14})]});
+  twoView(el,impSimple,impDetail,document.getElementById("cap-imp"),p.tier==="main"?`The dot is where he stands; the shaded part is how sure we are.`:"",`<p class="cap">${p.tier==="main"?`With him on the floor, his team did ${fmt(p.net)} points per 100 possessions (about a game and a half) compared with an average regular; 90% sure between ${fmt(p.lo)} and ${fmt(p.hi)}. Shading: 50%, 80% and 95% ranges. ${pab} in 10 chance of being above average. Somewhere between ${ord(p.r5)} and ${ord(p.r95)} of 615 regulars (90% range).`:"Too few possessions for a reliable range."} Offense ${fmt(p.off)} · Defense ${fmt(p.def)}.</p><p class="cap htr"><b>How to read:</b> In the detailed view, gray dots = all 615 regulars. The colored band = where his true impact most likely lies; darker = more likely. Right of zero = his team does better with him on the floor than with an average regular.</p>`);
   const wf=CORE.weights.map((w,i)=>[{e:w.event,k:"Learned",v:d.wf[i][0]},{e:w.event,k:"PIR",v:d.wf[i][1]}]).flat();
   const el2=document.getElementById("c-wf");
-  el2.replaceChildren(Plot.plot({width:W(el2),height:470,marginLeft:115,marginBottom:44,style:sty(),
+  const wfSimple=()=>{const R=[{l:"Learned values",v:wfB,c:css("--box")},{l:"PIR",v:wfP,c:css("--pir")}], X=Math.max(1,Math.abs(wfB),Math.abs(wfP))*1.25;
+    return Plot.plot({width:W(el2),height:110,marginLeft:120,marginRight:60,marginTop:6,marginBottom:22,style:{...sty(),fontSize:"13px"},x:{domain:[-X,X],ticks:[0],tickFormat:()=>"average",label:null},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
+      marks:[Plot.ruleX([0],{stroke:css("--muted")}),Plot.barX(R,{y:"l",x:"v",fill:"c",insetTop:5,insetBottom:5}),Plot.text(R.filter(r=>r.v>=0),{y:"l",x:"v",text:r=>fmt(r.v,1),dx:6,textAnchor:"start",fill:css("--ink"),fontWeight:700}),Plot.text(R.filter(r=>r.v<0),{y:"l",x:"v",text:r=>fmt(r.v,1),dx:-6,textAnchor:"end",fill:css("--ink"),fontWeight:700})]});};
+  const wfDetail=()=>{const dv=document.createElement("div");dv.innerHTML=`<div class="legend"><span><i style="background:var(--box)"></i>Learned weights · total ${fmt(wfB,2)}</span><span><i style="background:var(--pir)"></i>PIR weights, rescaled · total ${fmt(wfP,2)}</span></div>`;dv.append(Plot.plot({width:W(el2),height:470,marginLeft:115,marginBottom:44,style:sty(),
     x:{grid:true,label:W(el2)<560?"per 100 vs average →":"points per 100 possessions vs average regular →"},y:{domain:CORE.weights.map(w=>w.event),label:null,padding:.15},
     marks:[Plot.barX(wf.filter(r=>r.k==="PIR"),{x:"v",y:"e",fill:css("--pir"),insetTop:14,insetBottom:2}),
       Plot.barX(wf.filter(r=>r.k==="Learned"),{x:"v",y:"e",fill:css("--box"),insetTop:2,insetBottom:12}),
       Plot.ruleX([0],{stroke:css("--muted")}),
-      Plot.tip(wf,Plot.pointerY({x:"v",y:"e",title:r=>`${r.e}\n${r.k}: ${fmt(r.v,2)}`}))]}));
+      Plot.tip(wf,Plot.pointerY({x:"v",y:"e",title:r=>`${r.e}\n${r.k}: ${fmt(r.v,2)}`}))]}));return dv;};
+  twoView(el2,wfSimple,wfDetail,document.getElementById("cap-wf"),`His whole box score in points per 100 possessions compared with an average regular: first with the learned values, then with PIR's.`,`Each event separately.`);
   const el3=document.getElementById("c-arc"), arc=(d.arc||[]).map(([s,v,sd,n])=>({s,v,lo:v-1.645*sd,hi:v+1.645*sd,n}));
-  if(arc.length) el3.replaceChildren(Plot.plot({width:W(el3),height:230,marginBottom:40,marginRight:30,style:sty(),
+  if(arc.length) twoView(el3,()=>Plot.plot({width:W(el3),height:200,marginBottom:36,marginRight:30,style:sty(),
+    x:{label:null,tickFormat:x=>season(x),ticks:arc.map(a=>a.s)},y:{grid:true,label:null,ticks:[0],tickFormat:()=>"average"},
+    marks:[Plot.ruleY([0],{stroke:css("--muted"),strokeWidth:1.5}),Plot.lineY(arc,{x:"s",y:"v",stroke:css("--box"),strokeOpacity:.5}),Plot.dot(arc,{x:"s",y:"v",fill:d=>d.v>=0?css("--box"):css("--down"),r:5})]}),()=>Plot.plot({width:W(el3),height:230,marginBottom:40,marginRight:30,style:sty(),
     x:{label:"season →",tickFormat:x=>season(x),ticks:arc.map(a=>a.s)},y:{grid:true,label:"↑ per 100 vs average"},
     marks:[Plot.ruleY([0],{stroke:css("--muted")}),Plot.ruleX(arc,{x:"s",y1:"lo",y2:"hi",stroke:css("--box"),strokeWidth:6,strokeOpacity:.3}),
       Plot.lineY(arc,{x:"s",y:"v",stroke:css("--box"),strokeOpacity:.5}),Plot.dot(arc,{x:"s",y:"v",fill:css("--box"),r:4}),
-      Plot.tip(arc,Plot.pointerX({x:"s",y:"v",title:a=>`${season(a.s)}\n${fmt(a.v,2)} [${fmt(a.lo,2)}, ${fmt(a.hi,2)}]\n${a.n.toLocaleString("en")} poss.`}))]}));
+      Plot.tip(arc,Plot.pointerX({x:"s",y:"v",title:a=>`${season(a.s)}\n${fmt(a.v,2)} [${fmt(a.lo,2)}, ${fmt(a.hi,2)}]\n${a.n.toLocaleString("en")} poss.`}))]}),null,"","");
   else el3.textContent="Not enough possessions in any single season.";
   shotModule(k);
   getJ("awards.json").then(A=>{const el=document.getElementById("pbadges"); if(el) el.innerHTML=awardSummary(A.p[k],false);});
@@ -901,8 +987,9 @@ async function viewPlayer(k){
     const panel=(f,lab,col)=>Plot.plot({width:W(el4),height:190,marginBottom:30,marginLeft:44,style:sty(),x:{label:null,ticks:[]},y:{grid:true,label:lab},
       marks:[Plot.ruleY([0],{stroke:css("--muted")}),Plot.dot(g,{x:"i",y:f,r:2,fill:col,fillOpacity:.35}),Plot.lineY(roll(f),{x:"i",y:"v",stroke:col,strokeWidth:2}),
         Plot.tip(g,Plot.pointerX({x:"i",y:f,title:x=>`${season(x.s)} · round ${x.r}${x.ph!=="RS"?" ("+x.ph+")":""} · ${x.home?"vs":"at"} ${x.opp}\nLearned box score ${fmt(x.box,1)} · PIR ${x.pir} · ${x.n} poss.`}))]});
-    const wrap=document.createElement("div"); wrap.append(panel("box","↑ learned box score",css("--box")),panel("pir","↑ PIR",css("--pir")));
-    el4.replaceChildren(wrap);
+    twoView(el4,()=>panel("box","↑ points added",css("--box")),()=>{const wrap=document.createElement("div"); wrap.append(panel("box","↑ learned box score",css("--box")),panel("pir","↑ PIR",css("--pir"))); return wrap;},null,"","");
+    {const l10=d3.mean(g.slice(-10),x=>x.box), e=document.getElementById("gm-h"); if(e) e.textContent=`Last 10 games on record: ${l10>r+0.5?"better than":l10<r-0.5?"worse than":"about the same as"} his career average. Follow the line, not single dots.`;}
+    {const e=document.getElementById("imp-ppg"); if(e&&p.tier==="main"){const v=p.net*d3.mean(g,x=>x.n)/100; e.textContent=`That is about ${Math.abs(v).toFixed(1)} points per game ${v>=0?"for":"against"} his team, for the minutes he usually plays.`;}}
     cap.textContent=`${g.length} games, ${season(g[0].s)} to ${season(g[g.length-1].s)}. Average learned box score per game ${fmt(r,2)} points vs an average player; game-to-game correlation between the two ratings ${cor.toFixed(2)}.`;});
 }
 
@@ -980,21 +1067,27 @@ async function viewTeams(){
   const E=await getJ("extra.json");
   const seasons=[...new Set(TEAMS.map(t=>t.s))].sort((a,b)=>b-a);
   app.innerHTML=`<section><div class="kicker">Team seasons · 2008–09 to 2025–26</div><h2>Teams</h2>
-   <p class="prose">Wins against expected wins. Expected wins come from points scored and allowed (a "Pythagorean" formula fitted on 2008–2017). A team far above its expected wins won many close games; that rarely carries over to the next season.</p>
+   <p class="headline">Every EuroLeague season since 2008–09. Pick a season.</p>
+   ${minfo("About expected wins",`<p class="prose">Wins against expected wins. Expected wins come from points scored and allowed (a "Pythagorean" formula fitted on 2008–2017). A team far above its expected wins won many close games; that rarely carries over to the next season.</p>`)}
    <div class="controls"><label>Season <select id="ss">${seasons.map(s=>`<option value="${s}">${season(s)}</option>`).join("")}</select></label></div>
-   <div class="card"><div class="legend"><span><i style="background:var(--accent);opacity:.4"></i>Expected wins</span><span><i style="background:var(--accent)"></i>Actual wins</span></div><div id="c-tw" class="plot"></div><p class="cap htr"><b>How to read:</b> Faded orange bar = wins expected from points scored and allowed. Solid orange bar = actual wins. The gap is the part of the record that points scored and allowed do not explain; for most teams it does not carry over to the next season.</p></div>
-   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th>Expected W</th><th>Wins above expected</th><th>Net / 100</th><th>Pts for</th><th>Pts against</th><th title="Possessions per team per game">Pace</th><th title="Different five-man lineups used per game (average)">Lineups / game</th>${FFN.map(f=>`<th title="${f[1]} (offense)">${f[0]}</th>`).join("")}</tr></thead><tbody id="ttb"></tbody></table></div><p class="cap htr"><b>How to read:</b> Wins above expected = actual minus expected wins (the part the points do not explain; often close games). Net / 100 = points scored minus allowed per 100 possessions.</p><p class="cap htr"><b>How to read:</b> Pace = possessions per team per game (overtime included). eFG%, TOV%, ORB% and FT rate are the team's own offense (the "Four Factors"; see the Glossary). Lower TOV% is better. Lineups / game = different five-man units the team used per game, on average.</p>
+   <div class="card"><div id="c-tw" class="plot"></div><p class="cap htr" id="cap-tw"></p></div>
+   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th class="dcol">Expected W</th><th class="dcol">Wins above expected</th><th>Net / 100</th><th class="dcol">Pts for</th><th class="dcol">Pts against</th><th class="dcol" title="Possessions per team per game">Pace</th><th class="dcol" title="Different five-man lineups used per game (average)">Lineups / game</th>${FFN.map(f=>`<th class="dcol" title="${f[1]} (offense)">${f[0]}</th>`).join("")}</tr></thead><tbody id="ttb"></tbody></table></div>${minfo("How to read the table",`<p class="cap htr"><b>How to read:</b> Net / 100 = points scored minus allowed per 100 possessions. Detailed view: wins above expected = actual minus expected wins (the part the points do not explain; often close games).</p><p class="cap htr"><b>How to read:</b> Pace = possessions per team per game (overtime included). eFG%, TOV%, ORB% and FT rate are the team's own offense (the "Four Factors"; see the Glossary). Lower TOV% is better. Lineups / game = different five-man units the team used per game, on average.</p>`)}
+   ${MODE==="simple"?`<details class="minfo"><summary>Pace, lineups and winning (two charts)</summary>`:"<div>"}
    <div class="card" style="margin-top:14px"><h3>Pace and results</h3><div id="c-pn" class="plot"></div><p class="cap htr"><b>How to read:</b> Each dot = one team this season. Horizontal: possessions per game. Vertical: points scored minus allowed per 100 possessions. A flat cloud means playing fast or slow did not go with winning or losing.</p></div>
-   <div class="card" style="margin-top:14px"><h3>Lineups and results</h3><p class="prose cap" id="lu-txt"></p><div id="c-lu" class="plot"></div><p class="cap htr"><b>How to read:</b> Each dot = one team season, 2008–09 to 2025–26. Horizontal: different five-man lineups used per game. Vertical: share of games won. Orange dots = the season chosen above. A flat cloud means using many or few lineups did not go with winning or losing.</p></div></section>`;
+   <div class="card" style="margin-top:14px"><h3>Lineups and results</h3><p class="prose cap" id="lu-txt"></p><div id="c-lu" class="plot"></div><p class="cap htr"><b>How to read:</b> Each dot = one team season, 2008–09 to 2025–26. Horizontal: different five-man lineups used per game. Vertical: share of games won. Orange dots = the season chosen above. A flat cloud means using many or few lineups did not go with winning or losing.</p></div>${MODE==="simple"?"</details>":"</div>"}</section>`;
   let LS=null; try{LS=await getJ("lineups_summary.json");}catch(e){}
   if(LS) document.getElementById("lu-txt").textContent=`A team uses about ${LS.lu_mean} different five-man lineups per game and changes its five about ${LS.ch_mean} times (${LS.team_games.toLocaleString("en")} team games). Across ${LS.team_seasons} team seasons, using more or fewer lineups had no link with winning (correlation ${LS.r_lu_wpct.toFixed(2)}). Blowouts did not bring more lineups (${LS.lu_blowout} per game when the margin was 21+, ${LS.lu_close} when it was 5 or less). Teams used slightly more lineups in losses than in wins (${LS.lu_loss} vs ${LS.lu_win}); this may be coaches searching for answers when behind rather than a cause of losing. All of this is description, looked at after the fact, not a test fixed in advance.`;
   const sel=document.getElementById("ss");
   function render(){
     const s=+sel.value, rows=TEAMS.filter(t=>t.s===s).sort((a,b)=>b.w-a.w||b.xw-a.xw);
-    document.getElementById("ttb").innerHTML=rows.map(t=>`<tr><td><a href="#t-${t.s}-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.gp-t.w}</td><td class="mono" title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</td><td class="mono">${fmt(t.w-Math.round(t.xw),0)}</td><td class="mono">${fmt(t.net)}</td><td class="mono">${t.pf}</td><td class="mono">${t.pa}</td>${(x=>`<td class="mono">${x?x.pace.toFixed(1):"—"}</td><td class="mono">${x&&x.lu!=null?x.lu.toFixed(1):"—"}</td>`+FFN.map((f,i)=>`<td class="mono">${x?pct(x.off[i]):"—"}</td>`).join(""))(E.team[`${t.s}_${t.t}`])}</tr>`).join("");
+    document.getElementById("ttb").innerHTML=rows.map(t=>`<tr><td><a href="#t-${t.s}-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.gp-t.w}</td><td class="mono dcol" title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</td><td class="mono dcol">${fmt(t.w-Math.round(t.xw),0)}</td><td class="mono">${fmt(t.net)}</td><td class="mono dcol">${t.pf}</td><td class="mono dcol">${t.pa}</td>${(x=>`<td class="mono dcol">${x?x.pace.toFixed(1):"—"}</td><td class="mono dcol">${x&&x.lu!=null?x.lu.toFixed(1):"—"}</td>`+FFN.map((f,i)=>`<td class="mono dcol">${x?pct(x.off[i]):"—"}</td>`).join(""))(E.team[`${t.s}_${t.t}`])}</tr>`).join("");
     paceNet(document.getElementById("c-pn"),rows.map(t=>({...t,pace:(E.team[`${t.s}_${t.t}`]||{}).pace})).filter(t=>t.pace));
     const el=document.getElementById("c-tw");
-    winsChart(el,rows);
+    twoView(el,()=>{const w=W(el),nar=w<620,lab=t=>nar?t.t:cut(t.name);
+      return Plot.plot({width:w,height:rows.length*26+20,marginLeft:nar?52:mlFor(rows.map(lab),7),marginRight:50,marginTop:4,marginBottom:10,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[0,d3.max(rows,t=>t.gp)]},y:{domain:rows.map(lab),label:null,tickSize:0,padding:.15},
+        marks:[Plot.barX(rows,{y:lab,x:"w",fill:css("--accent")}),Plot.text(rows,{y:lab,x:"w",text:t=>`${t.w}–${t.gp-t.w}`,dx:6,textAnchor:"start",fill:css("--ink"),fontSize:12})]});},
+      ()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent);opacity:.4"></i>Expected wins</span><span><i style="background:var(--accent)"></i>Actual wins</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";winsChart(pe,rows);pe.style.width="";return d;},
+      document.getElementById("cap-tw"),`Regular-season wins, best first.`,`<b>How to read:</b> Faded orange bar = wins expected from points scored and allowed. Solid orange bar = actual wins. The gap is the part of the record that points scored and allowed do not explain; for most teams it does not carry over to the next season.`);
     if(LS){const P=LS.pts.map(([ps,pt,lu,wp,nm])=>({s:ps,lu,wp,nm,on:ps===s}));const lw=W(document.getElementById("c-lu"));
       document.getElementById("c-lu").replaceChildren(Plot.plot({width:lw,height:300,marginBottom:40,style:sty(),x:{label:"lineups per game →",grid:true},y:{label:"↑ share of games won",grid:true,tickFormat:d=>Math.round(100*d)+"%"},
         marks:[Plot.dot(P.filter(d=>!d.on),{x:"lu",y:"wp",r:3,fill:css("--muted"),fillOpacity:.35}),Plot.dot(P.filter(d=>d.on),{x:"lu",y:"wp",r:4.5,fill:css("--accent")}),
@@ -1011,17 +1104,18 @@ function viewTeam(s,code){
   app.innerHTML=`<section><a class="back" href="#teams">← All teams</a>
    <div class="kicker" style="margin-top:10px">${season(s)} · regular season</div>
    <h1 style="font-size:clamp(38px,6vw,64px)">${esc(t.name)}</h1>
+   <p class="headline" style="margin-top:12px">${t.w}–${t.gp-t.w} in the regular season. ${t.net>=0?`Outscored opponents by ${Math.abs(t.net).toFixed(1)}`:`Was outscored by ${Math.abs(t.net).toFixed(1)}`} points per 100 possessions${(()=>{const r=1+TEAMS.filter(x=>x.s===s&&x.net>t.net).length, n=TEAMS.filter(x=>x.s===s).length; return `, ${ord(r)} of ${n} teams`;})()}.</p>
    <div class="grid3"><div class="card stat"><b>${t.w}–${t.gp-t.w}</b><span>record</span></div>
-    <div class="card stat"><b title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</b><span>expected wins from points scored and allowed (${fmt(t.w-Math.round(t.xw),0)} wins above expected)</span></div>
+    <div class="card stat dcol"><b title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</b><span>expected wins from points scored and allowed (${fmt(t.w-Math.round(t.xw),0)} wins above expected)</span></div>
     <div class="card stat"><b>${fmt(t.net)}</b><span>net points per 100 possessions</span></div></div></section>
-  <section><h2>Four Factors and pace</h2><div id="ffb"><p class="cap">Loading…</p></div></section>
-  <section><h2>Who played</h2><p class="prose cap">Share of the team's possessions this season, with each player's career on-court impact (all seasons, not just this one).</p>
-   <div class="tablewrap"><table><thead><tr><th class="l">Player</th><th>Share of possessions</th><th>Career impact</th><th class="l">Range</th><th class="l">Group</th></tr></thead><tbody>
-   ${rost.map(({p,sh})=>{const tt=tier(p);return `<tr><td><a href="#p-${p.k}">${esc(p.name)}</a></td><td class="mono">${(100*sh).toFixed(0)}%</td><td class="mono">${fmt(p.net)}</td><td class="l">${strip(p)}</td><td class="l"><span class="tag ${tt.c}">${tt.t}</span></td></tr>`;}).join("")}
-   </tbody></table></div><p class="cap htr"><b>How to read:</b> Share = share of the team's possessions he was on the floor. Impact and range = his rating over all seasons, not only this one.</p></section>
-  <section><h2>Who plays when</h2><p class="prose cap">Share of games in which each player was on the floor at some point in that minute (regular season). Darker = more often.</p><div class="card"><div id="c-rot" class="plot"><p class="cap">Loading…</p></div><p class="cap htr"><b>How to read:</b> Rows = players, columns = minutes 1–40. Darker = he was on the floor in that minute in more of the team's games.</p></div></section>
-  <section><h2>Lineups</h2><p class="prose cap">Five-man units with 100+ possessions. "Expected" adds up the five players' career on-court impact; "Best estimate" pulls the raw result toward that expectation, more strongly for units that played little.</p><div class="tablewrap"><table><thead><tr><th class="l">Lineup</th><th>Possessions</th><th>Raw net</th><th>Expected</th><th>Best estimate</th><th title="Sum of the five players' on-court impact using earlier seasons only">Predicted before the season</th></tr></thead><tbody id="lub"><tr><td class="l">Loading…</td></tr></tbody></table></div><p class="cap htr"><b>How to read:</b> Raw net = points scored minus allowed per 100 possessions with these five on the floor. Expected = the sum of their five career impacts. Best estimate = the raw result pulled toward the expected one; lineups with few possessions are pulled more. Predicted before the season = the same sum, but using only seasons before this one (available from 2018–19; * = some players had no earlier data). See "How the EuroLeague changed" for how much a lineup's raw net can be trusted.</p></section>
-  <section><h2>Through the years</h2><div class="card"><div id="c-th" class="plot"></div><p class="cap">Net points per 100 possessions in each season the club played (regular season).</p><p class="cap htr"><b>How to read:</b> Each dot = net per 100 possessions in one season; the larger dot is the season shown.</p></div></section>`;
+  <section><h2>Four Factors and pace</h2><p class="headline sm" id="ff-h"></p><div id="ffb"><p class="cap">Loading…</p></div></section>
+  <section><h2>Who played</h2>
+   <div class="tablewrap"><table><thead><tr><th class="l">Player</th><th>Share of possessions</th><th class="dcol">Career impact</th><th class="l dcol">Range</th><th class="l">Group</th></tr></thead><tbody>
+   ${rost.map(({p,sh})=>{const tt=tier(p);return `<tr><td><a href="#p-${p.k}">${esc(p.name)}</a></td><td class="mono">${(100*sh).toFixed(0)}%</td><td class="mono dcol">${fmt(p.net)}</td><td class="l dcol">${strip(p)}</td><td class="l"><span class="tag ${tt.c}">${tt.t}</span></td></tr>`;}).join("")}
+   </tbody></table></div>${minfo("How to read",`<p class="cap htr"><b>How to read:</b> Share = share of the team's possessions he was on the floor. Group (and in the Detailed view, impact and range) = his rating over all seasons, not only this one.</p>`)}</section>
+  <section><h2>Who plays when</h2><p class="headline sm" id="rot-h"></p><div class="card"><div id="c-rot" class="plot"><p class="cap">Loading…</p></div><p class="cap">Darker = on the floor in that minute in more of the team's games (minutes 1–40).</p></div></section>
+  <section><h2>Lineups</h2><p class="headline sm">The five-man units the team used most (100+ possessions), with our best estimate of how good each was.</p><div class="tablewrap"><table><thead><tr><th class="l">Lineup</th><th>Possessions</th><th class="dcol">Raw net</th><th class="dcol">Expected</th><th>Best estimate</th><th class="dcol" title="Sum of the five players' on-court impact using earlier seasons only">Predicted before the season</th></tr></thead><tbody id="lub"><tr><td class="l">Loading…</td></tr></tbody></table></div>${minfo("How to read",`<p class="cap">Five-man units with 100+ possessions. "Expected" adds up the five players' career on-court impact; "Best estimate" pulls the raw result toward that expectation, more strongly for units that played little.</p><p class="cap htr"><b>How to read:</b> Raw net = points scored minus allowed per 100 possessions with these five on the floor. Expected = the sum of their five career impacts. Best estimate = the raw result pulled toward the expected one; lineups with few possessions are pulled more. Predicted before the season = the same sum, but using only seasons before this one (available from 2018–19; * = some players had no earlier data). See "How the EuroLeague changed" for how much a lineup's raw net can be trusted.</p>`)}</section>
+  <section><h2>Through the years</h2>${hist.length>1?`<p class="headline sm">${(()=>{const b=hist.reduce((x,y)=>y.net>x.net?y:x); return `Best season since 2008–09: ${season(b.s)} (${b.w}–${b.gp-b.w}).`;})()}</p>`:""}<div class="card"><div id="c-th" class="plot"></div><p class="cap">Points margin per 100 possessions in each season (regular season). Above zero = outscored opponents. The larger dot is the season shown.</p></div></section>`;
   const el=document.getElementById("c-th");
   el.replaceChildren(Plot.plot({width:W(el),height:240,marginBottom:40,marginRight:28,style:sty(),
     x:{label:"season →",tickFormat:d=>season(d),ticks:hist.map(h=>h.s).filter((_,i,a)=>a.length<10||i%2===0)},y:{grid:true,label:"↑ net / 100"},
@@ -1031,6 +1125,7 @@ function viewTeam(s,code){
   getJ(`rotation_${s}.json`).then(R=>{const r=R[`${s}_${code}`], el2=document.getElementById("c-rot"); if(!el2) return;
     if(!r){el2.textContent="No rotation data.";return;}
     const nm=k=>(BYKEY[k]?BYKEY[k].name:k), cells=[]; r.p.forEach(([k,a])=>a.forEach((v,i)=>cells.push({p:nm(k),m:i+1,v})));
+    {const st=r.p.slice().sort((a,b)=>b[1][0]-a[1][0]).slice(0,5).map(([k])=>nm(k).split(" ").slice(-1)[0]), e=document.getElementById("rot-h"); if(e) e.textContent=`Usual starting five: ${st.join(", ")}.`;}
     el2.replaceChildren(Plot.plot({width:W(el2),height:r.p.length*26+60,marginLeft:150,marginBottom:40,style:sty(),
       x:{label:"minute →",ticks:[1,5,10,15,20,25,30,35,40]},y:{domain:r.p.map(([k])=>nm(k)),label:null},
       color:{type:"linear",domain:[0,100],range:[css("--soft"),css("--accent")]},
@@ -1040,10 +1135,12 @@ function viewTeam(s,code){
     if(!x){el.textContent="No data.";return;}
     const peers=Object.entries(E.team).filter(([k])=>k.startsWith(s+"_")).map(([,v])=>v), lg=(E.league[s]||{}).rs, n=peers.length;
     const row=(f,i,side)=>{const v=x[side][i], good=side==="off"?f[2]===1:f[2]!==1;
-      return `<td class="mono">${pct(v)}</td><td class="mono">${pct(side==="off"?lg.ff[i]:lg.ff[i])}</td><td class="mono">${rankOf(peers.map(p=>p[side][i]),v,good)} of ${n}</td>`;};
-    el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="l"></th><th>Offense</th><th>League avg.</th><th>Rank</th><th>Defense (opponents)</th><th>League avg.</th><th>Rank</th></tr></thead><tbody>
+      return `<td class="mono">${pct(v)}</td><td class="mono dcol">${pct(side==="off"?lg.ff[i]:lg.ff[i])}</td><td class="mono">${rankOf(peers.map(p=>p[side][i]),v,good)} of ${n}</td>`;};
+    {const R=[]; FFN.forEach((f,i)=>["off","def"].forEach(sd=>{const good=sd==="off"?f[2]===1:f[2]!==1; R.push({l:(sd==="off"?{"eFG%":"shooting","TOV%":"avoiding turnovers","ORB%":"offensive rebounding","FT rate":"getting to the line"}:{"eFG%":"stopping opponents' shooting","TOV%":"forcing turnovers","ORB%":"defensive rebounding","FT rate":"keeping opponents off the line"})[f[0]],r:rankOf(peers.map(p=>p[sd][i]),x[sd][i],good)});}));
+     R.sort((a,b)=>a.r-b.r); const e=document.getElementById("ff-h"); if(e) e.textContent=`Best at ${R[0].l} (${ord(R[0].r)} of ${n}); weakest at ${R[R.length-1].l} (${ord(R[R.length-1].r)}).`;}
+    el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="l"></th><th>Offense</th><th class="dcol">League avg.</th><th>Rank</th><th>Defense (opponents)</th><th class="dcol">League avg.</th><th>Rank</th></tr></thead><tbody>
      ${FFN.map((f,i)=>`<tr><td class="l" title="${f[1]}">${f[0]}</td>${row(f,i,"off")}${row(f,i,"def")}</tr>`).join("")}
-     <tr><td class="l">Pace</td><td class="mono">${x.pace.toFixed(1)}</td><td class="mono">${lg.pace.toFixed(1)}</td><td class="mono">${rankOf(peers.map(p=>p.pace),x.pace,true)} of ${n} <span class="cap">(1 = fastest)</span></td><td colspan="3"></td></tr></tbody></table></div>`+'<p class="cap htr"><b>How to read:</b> Four Factors: the four things that decide most of a possession\'s outcome. Offense = this team; Defense = what its opponents did against it. Rank 1 = best in the league that season (for turnovers, and for everything on defense, lower is better). Pace = possessions per team per game, overtime included.</p>';});
+     <tr><td class="l">Pace</td><td class="mono">${x.pace.toFixed(1)}</td><td class="mono dcol">${lg.pace.toFixed(1)}</td><td class="mono">${rankOf(peers.map(p=>p.pace),x.pace,true)} of ${n} <span class="cap">(1 = fastest)</span></td><td colspan="3"></td></tr></tbody></table></div>`+minfo("How to read",'<p class="cap htr"><b>How to read:</b> Four Factors: the four things that decide most of a possession\'s outcome. Offense = this team; Defense = what its opponents did against it. Rank 1 = best in the league that season (for turnovers, and for everything on defense, lower is better). Pace = possessions per team per game, overtime included.</p>');});
   getJ("lineups.json").then(L=>{const rows=L[`${s}_${code}`]||[], tb=document.getElementById("lub"); if(!tb) return;
    getJ("extra.json").then(E=>{const P=E.lu_pre[`${s}_${code}`]||{};
     const sur=k=>(BYKEY[k]?BYKEY[k].name.split(" ").slice(-1)[0]:k);
@@ -1053,16 +1150,16 @@ function viewTeam(s,code){
 async function viewLeague(){
   const L=await getJ("league.json");
   app.innerHTML=`<section><div class="kicker">2008–09 to 2025–26 · regular season</div><h2>How the EuroLeague changed</h2>
-   <p class="prose">League-wide numbers per season, from every possession. 2019–20 was cut short; most 2020–21 games were played without fans.</p>
-   <div class="grid2" id="lg"></div><p class="cap htr"><b>How to read:</b> Each dot = the league-wide value in one regular season.</p></section>
-   <section><h2>How much is home court worth?</h2><div class="card"><div id="c-home" class="plot"></div><p class="cap">Average home-team margin per game, with 95% bootstrap interval. The 2020–21 season, played mostly in empty arenas, is highlighted.</p><p class="cap htr"><b>How to read:</b> Each dot = average home-team margin per game; bar = 95% range.</p></div></section>
-   <section><h2>Runs, timeouts and comebacks</h2><div class="card"><div id="c-runs" class="plot"></div><p class="cap htr"><b>How to read:</b> Each dot = average number of 10-0 (or bigger) runs per game in one season, all games. A run = points by one team while the other scores none.</p>
-    <p class="prose cap" style="margin-top:12px"><b>Momentum.</b> A run of 10 or more unanswered points happens about once a game (0.96 per game, 2010–11 to 2025–26). That is as often as chance alone produces given who was on the floor: shuffling the order of each game's possessions within the same lineups gives 0.97 per game (ratio 0.99 [0.97, 1.01]; test fixed in advance). No sign of momentum beyond lineups and luck.</p>
+   <p class="headline">${(()=>{const a=L[0],z=L[L.length-1]; return `Since ${season(a.s)}: more points (${a.ortg.toFixed(0)} → ${z.ortg.toFixed(0)} per 100 possessions), more threes (${a.tpr.toFixed(0)}% → ${z.tpr.toFixed(0)}% of shots) and a faster game (${a.pace.toFixed(0)} → ${z.pace.toFixed(0)} possessions).`;})()}</p>
+   <div class="grid2" id="lg"></div>${minfo("How to read",`<p class="cap htr">League-wide numbers per season, from every possession. 2019–20 was cut short; most 2020–21 games were played without fans. Each dot = the league-wide value in one regular season.</p>`)}</section>
+   <section><h2>How much is home court worth?</h2><p class="headline sm">${(()=>{const m=d3.mean(L,d=>d.home), e=L.find(d=>d.s===2020); return `About ${m.toFixed(1)} points a game for the home team${e?`; ${fmt(e.home,1)} in 2020–21, when most games had no fans`:""}.`;})()}</p><div class="card"><div id="c-home" class="plot"></div><p class="cap" id="cap-home"></p></div></section>
+   <section><h2>Runs, timeouts and comebacks</h2><p class="headline sm">No sign of momentum: 10–0 runs happen about once a game, as often as chance alone predicts. Calling a timeout did not measurably help.</p><div class="card"><div id="c-runs" class="plot"></div><p class="cap">10–0 (or bigger) runs per game, each season.</p>
+    ${minfo("The details: momentum, timeouts, comebacks",`<p class="prose cap" style="margin-top:12px"><b>Momentum.</b> A run of 10 or more unanswered points happens about once a game (0.96 per game, 2010–11 to 2025–26). That is as often as chance alone produces given who was on the floor: shuffling the order of each game's possessions within the same lineups gives 0.97 per game (ratio 0.99 [0.97, 1.01]; test fixed in advance). No sign of momentum beyond lineups and luck.</p>
     <p class="prose cap"><b>Timeouts.</b> After an opponent run of 8 or more, the team that suffered it outscores the other over the next ~10 possessions whether its coach calls a timeout or not (about +4 per 100 without, +3 with): runs end anyway. Adjusted for score, clock, run size and lineups, the timeout's effect was −1.4 [−5.9, +2.4] points per 100 (test fixed in advance): no evidence that it helps, and a large benefit is unlikely. TV timeouts fell in those moments too rarely (115 times) to compare.</p>
-    <p class="prose cap" id="cb-txt"></p></div></section>
-   <section><h2>Regular season and playoffs</h2><div class="card"><div class="legend"><span><i style="background:var(--accent)"></i>Regular season</span><span><i style="background:var(--box)"></i>Playoffs, play-in and Final Four</span></div><div id="c-po" class="plot"></div><p class="cap htr"><b>How to read:</b> Each dot = league-wide possessions per team per game in one season (overtime included). Playoff games are few (about 20 a season), so their line is noisier.</p></div></section>
-   <section><h2>Can a lineup's raw result be trusted?</h2><div class="grid2"><div class="card"><div id="c-lu" class="plot"></div><p class="cap htr" id="h-lu"></p></div>
-    <div class="card" id="lu-st"></div></div></section>`;
+    <p class="prose cap" id="cb-txt"></p>`)}</div></section>
+   <section><h2>Regular season and playoffs</h2><p class="headline sm" id="po-h"></p><div class="card"><div class="legend"><span><i style="background:var(--accent)"></i>Regular season</span><span><i style="background:var(--box)"></i>Playoffs, play-in and Final Four</span></div><div id="c-po" class="plot"></div>${minfo("How to read",`<p class="cap htr"><b>How to read:</b> Each dot = league-wide possessions per team per game in one season (overtime included). Playoff games are few (about 20 a season), so their line is noisier.</p>`)}</div></section>
+   <section><h2>Can a lineup's raw result be trusted?</h2><p class="headline sm">Hardly: how a five-man unit did in the first half of a season says little about its second half.</p><div class="grid2"><div class="card"><div id="c-lu" class="plot"></div><p class="cap htr" id="h-lu"></p></div>
+    <div class="card dcol" id="lu-st"></div></div></section>`;
   try{const RU=await getJ("runs.json"); const pts=Object.entries(RU.seasons).map(([k,v])=>({s:+k,v:v.per_game}));
     const el=document.getElementById("c-runs"); el.replaceChildren(Plot.plot({width:W(el),height:200,marginBottom:30,style:sty(),x:{tickFormat:x=>season(x),ticks:[2008,2012,2016,2020,2024],label:null},y:{label:"↑ 10-0 runs per game",grid:true,domain:[0,1.3]},
       marks:[Plot.line(pts,{x:"s",y:"v",stroke:css("--accent")}),Plot.dot(pts,{x:"s",y:"v",fill:css("--accent"),r:3.5}),Plot.tip(pts,Plot.pointerX({x:"s",y:"v",title:d=>`${season(d.s)}: ${d.v} runs of 10-0 or more per game`}))]}));
@@ -1078,13 +1175,16 @@ async function viewLeague(){
         Plot.tip(L,Plot.pointerX({x:"s",y:k,title:d=>`${season(d.s)}: ${d[k]}`}))]}));
     c.insertAdjacentHTML("beforeend",`<p class="cap">${season(L[0].s)}: <b>${(+L[0][k]).toFixed(1)}</b> → ${season(L[L.length-1].s)}: <b>${(+L[L.length-1][k]).toFixed(1)}</b>. The axis does not start at zero, so small changes look big.</p>`);});
   const el=document.getElementById("c-home");
-  el.replaceChildren(Plot.plot({width:W(el),height:260,marginBottom:40,marginRight:28,style:sty(),x:{tickFormat:x=>season(x),ticks:L.map(d=>d.s).filter((_,i)=>i%2===0),label:null},y:{grid:true,label:"↑ points per game for the home team"},
+  twoView(el,()=>Plot.plot({width:W(el),height:220,marginBottom:30,marginRight:28,style:sty(),x:{tickFormat:x=>season(x),ticks:L.map(d=>d.s).filter((_,i)=>i%3===0),label:null},y:{grid:true,label:"↑ home team, points per game",domain:[0,6]},
+    marks:[Plot.ruleY([0],{stroke:css("--muted")}),Plot.dot(L,{x:"s",y:"home",fill:d=>d.s===2020?css("--box"):css("--accent"),r:6}),Plot.text(L.filter(d=>d.s===2020),{x:"s",y:"home",text:()=>"no fans",dy:-14,fill:css("--box"),fontSize:12,fontWeight:600})]}),()=>Plot.plot({width:W(el),height:260,marginBottom:40,marginRight:28,style:sty(),x:{tickFormat:x=>season(x),ticks:L.map(d=>d.s).filter((_,i)=>i%2===0),label:null},y:{grid:true,label:"↑ points per game for the home team"},
     marks:[Plot.ruleY([0],{stroke:css("--muted")}),Plot.ruleX(L,{x:"s",y1:"home_lo",y2:"home_hi",stroke:d=>d.s===2020?css("--box"):css("--accent"),strokeWidth:6,strokeOpacity:.35}),
       Plot.dot(L,{x:"s",y:"home",fill:d=>d.s===2020?css("--box"):css("--accent"),r:5}),
-      Plot.tip(L,Plot.pointerX({x:"s",y:"home",title:d=>`${season(d.s)}: ${fmt(d.home,2)} [${fmt(d.home_lo,2)}, ${fmt(d.home_hi,2)}] · ${d.games} games`}))]}));
+      Plot.tip(L,Plot.pointerX({x:"s",y:"home",title:d=>`${season(d.s)}: ${fmt(d.home,2)} [${fmt(d.home_lo,2)}, ${fmt(d.home_hi,2)}] · ${d.games} games`}))]}),document.getElementById("cap-home"),
+    `Each dot = one season: how many more points the home team scored than the visitors, per game.`,`Average home-team margin per game, with 95% bootstrap interval (bar). The 2020–21 season, played mostly in empty arenas, is highlighted.`);
   const E=await getJ("extra.json"), Y=Object.keys(E.league).map(Number).sort((a,b)=>a-b);
   const pp=Y.flatMap(y=>["rs","po"].filter(k=>E.league[y][k]).map(k=>({s:y,k,v:E.league[y][k].pace,g:E.league[y][k].g})));
   const ep=document.getElementById("c-po"), colr=k=>k==="rs"?css("--accent"):css("--box");
+  {const D=Y.filter(y=>E.league[y].rs&&E.league[y].po).map(y=>E.league[y].po.pace-E.league[y].rs.pace), m=d3.mean(D), e=document.getElementById("po-h"); if(e&&D.length) e.textContent=Math.abs(m)<0.5?"Playoff games are played at about the same speed as the regular season.":`Playoff games are ${m<0?"slower":"faster"}: about ${Math.abs(m).toFixed(1)} ${m<0?"fewer":"more"} possessions per team per game than in the regular season.`;}
   ep.replaceChildren(Plot.plot({width:W(ep),height:260,marginBottom:40,marginRight:28,style:sty(),x:{tickFormat:x=>season(x),ticks:Y.filter((_,i)=>i%2===0),label:null},y:{grid:true,label:"↑ possessions per team per game",zero:false},
     marks:[Plot.lineY(pp,{x:"s",y:"v",z:"k",stroke:d=>colr(d.k),strokeWidth:2}),Plot.dot(pp,{x:"s",y:"v",fill:d=>colr(d.k),r:3.5}),
       Plot.tip(pp,Plot.pointer({x:"s",y:"v",title:d=>`${season(d.s)} ${d.k==="rs"?"regular season":"playoffs"}: ${d.v.toFixed(1)} · ${d.g} games`}))]}));
@@ -1106,12 +1206,13 @@ const FT={"A":{"n":1872,"players":681,"delta":[0.315,0.25,0.38],"M1_fta_per100":
 function viewFT(){
   const A=FT.A,B=FT.B,f2=x=>x.toFixed(2),iv=v=>`[${f2(v[1])}, ${f2(v[2])}]`;
   app.innerHTML=`<section><div class="kicker">A test, written down before it was run</div><h2>Free throws: what is skill, what is luck?</h2>
+   <p class="headline">Getting to the free-throw line is a lasting skill. Shooting percentage jumps around much more from game to game.</p>
    <p class="prose">Some parts of a player's game come back every week; others swing with luck. One question, fixed in advance: does <b>how often a player gets to the free-throw line</b> repeat more reliably than <b>how well he shoots</b>? We split every player's season into odd and even games and compared the two halves, then compared one season with the next.</p>
-   <div class="card"><h3>How much each number repeats</h3><div id="ft-c" class="plot"></div>
-    <p class="cap"><span style="color:var(--accent)">●</span> Within a season: odd vs even games (${A.n.toLocaleString("en-US")} player-seasons, ${A.players} players, 2008–2025). <span style="color:var(--box)">●</span> Season to season (${B.n.toLocaleString("en-US")} pairs of consecutive seasons, ${B.players} players). Bars = 95% range. 1 = the same every time, 0 = no relation.</p></div>
+   <div class="card"><h3>How much each number repeats</h3><div id="ft-c" class="plot"></div><p class="cap" id="cap-ft"></p>
+    <p class="cap dcol"><span style="color:var(--accent)">●</span> Within a season: odd vs even games (${A.n.toLocaleString("en-US")} player-seasons, ${A.players} players, 2008–2025). <span style="color:var(--box)">●</span> Season to season (${B.n.toLocaleString("en-US")} pairs of consecutive seasons, ${B.players} players). Bars = 95% range. 1 = the same every time, 0 = no relation.</p></div>
    <div class="grid2">
-    <div class="card stat"><b>+${f2(A.delta[0])}</b><span>how much more free-throw attempts per 100 possessions repeat than shooting accuracy (eFG%), odd vs even games. 95% interval ${iv(A.delta)}. Season to season: +${f2(B.delta[0])} ${iv(B.delta)}.</span></div>
-    <div class="card stat"><b>${f2(A.M6[0])}</b><span>correlation of three-point percentage between odd and even games (${A.M6[1].toLocaleString("en-US")} player-seasons with 10+ threes in each half). Over half a season it is mostly noise.</span></div></div>
+    <div class="card stat dcol"><b>+${f2(A.delta[0])}</b><span>how much more free-throw attempts per 100 possessions repeat than shooting accuracy (eFG%), odd vs even games. 95% interval ${iv(A.delta)}. Season to season: +${f2(B.delta[0])} ${iv(B.delta)}.</span></div>
+    <div class="card stat dcol"><b>${f2(A.M6[0])}</b><span>correlation of three-point percentage between odd and even games (${A.M6[1].toLocaleString("en-US")} player-seasons with 10+ threes in each half). Over half a season it is mostly noise.</span></div></div>
    <p class="prose"><b>Verdict:</b> yes, under the rule fixed in advance. Getting to the line repeats much more than making shots, and drawing fouls repeats most of all (${f2(A.M2_rv_per100[0])}). Shooting percentage over a few games says little; a change in how often a player gets to the line is more likely to be real.</p>
    <p class="prose"><b>What this does not say:</b> that drawing fouls is a pure skill. Part of it is role: centers and players who attack the basket draw fouls in almost every game. It also does not change any rating on this site; it is a description, not a new ingredient.</p>
    <details class="prose"><summary>How it was measured</summary><ul>
@@ -1121,25 +1222,29 @@ function viewFT(){
     <li>Ranges: 2,000 bootstrap samples, resampling players (all their seasons together).</li>
     <li>Rule written before the run: "confirmed" if the within-season difference is above zero across its whole 95% range and the season-to-season difference is also positive.</li></ul></details></section>`;
   const el=document.getElementById("ft-c"), nw=W(el)<560;
+  const ftSimple=()=>{const R=[["Fouls drawn",A.M2_rv_per100[0]],["Getting to the line",A.M1_fta_per100[0]],["Shooting accuracy",A.M5_efg[0]],["Three-point %",A.M6[0]]].map(([l,v])=>({l,v,w:v>=0.65?"repeats a lot":v>=0.3?"repeats somewhat":"barely repeats"}));
+    return Plot.plot({width:W(el),height:200,marginLeft:nw?130:160,marginRight:130,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
+      marks:[Plot.barX(R,{y:"l",x:"v",fill:r=>r.v>=0.65?css("--accent"):css("--pir"),insetTop:6,insetBottom:6}),Plot.text(R,{y:"l",x:"v",text:"w",dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:700})]});};
   const M=[["M2_rv_per100","Fouls drawn per 100"],["M1_fta_per100","Free-throw attempts per 100"],["M3_ftpts_per100","Free-throw points per 100"],["M7_shotpts_per100","Points from shots per 100"],["M4_ft_pct","Free-throw %"],["M5_efg","Shooting accuracy (eFG%)"]];
   const rows=[]; M.forEach(([k,l])=>{rows.push({m:l,s:"A",v:A[k][0],lo:A[k][1],hi:A[k][2]});rows.push({m:l,s:"B",v:B[k][0],lo:B[k][1],hi:B[k][2]});});
   const col={A:css("--accent"),B:css("--box")}, dy={A:-6,B:6};
   const mk=s=>{const d=rows.filter(r=>r.s===s);return [Plot.ruleY(d,{y:"m",x1:"lo",x2:"hi",stroke:col[s],strokeWidth:5,strokeOpacity:.35,dy:dy[s]}),Plot.dot(d,{y:"m",x:"v",fill:col[s],r:5.5,stroke:css("--surface"),strokeWidth:1.5,dy:dy[s]})];};
-  el.replaceChildren(Plot.plot({width:W(el),height:330,marginLeft:nw?92:200,marginRight:20,marginBottom:42,style:sty(),
+  twoView(el,ftSimple,()=>Plot.plot({width:W(el),height:330,marginLeft:nw?92:200,marginRight:20,marginBottom:42,style:sty(),
     x:{domain:[0,1],grid:true,ticks:nw?[0,.2,.4,.6,.8,1]:undefined,label:nw?"repeats (correlation) →":"how much it repeats (correlation) →"},y:{domain:M.map(m=>m[1]),label:null,tickFormat:t=>nw?({"Fouls drawn per 100":"Fouls drawn","Free-throw attempts per 100":"FT attempts","Free-throw points per 100":"FT points","Points from shots per 100":"Shot points","Free-throw %":"FT %","Shooting accuracy (eFG%)":"eFG%"})[t]:t},
-    marks:[...mk("A"),...mk("B"),Plot.tip(rows,Plot.pointerY({y:"m",x:"v",title:r=>`${r.m}\n${r.s==="A"?"odd vs even games":"season to season"}: ${r.v.toFixed(2)}  95% [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]`}))]}));
+    marks:[...mk("A"),...mk("B"),Plot.tip(rows,Plot.pointerY({y:"m",x:"v",title:r=>`${r.m}\n${r.s==="A"?"odd vs even games":"season to season"}: ${r.v.toFixed(2)}  95% [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]`}))]}),document.getElementById("cap-ft"),`How much each number stays the same when you compare a player\'s odd and even games (longer = more of a lasting skill).`,"");
 }
 
 async function viewClutch(){
   const C=await getJ("clutch.json"), c1=C.C1, c2=C.C2;
   app.innerHTML=`<section><div class="kicker">A test, written down before it was run</div><h2>Is “clutch” a skill?</h2>
+   <p class="headline">No sign of it: players who did better in close finishes one season did not do so again the next.</p>
    <p class="prose">Clutch here means the last three minutes of the fourth quarter or overtime with the score within five points: about 3.6% of all possessions. If some players reliably raise (or lower) their game in those moments, a player who did better in the clutch than in the rest of the game this season should do so again next season.</p>
    <div class="grid2">
     <div class="card"><h3>Players: does it carry over?</h3><div id="c-c1" class="plot"></div><p class="cap">${c1.pairs} pairs of consecutive seasons, ${c1.players} players with 60+ clutch possessions in both. Clutch edge = on-court net in the clutch minus the rest of the game, points per 100 possessions.</p><p class="cap htr" id="h-c1"></p></div>
     <div class="card"><h3>Teams: close games, first half vs second half</h3><div id="c-c2" class="plot"></div><p class="cap">Win share in games decided by 5 points or fewer, first vs second half of the same season (${c2.n} team-seasons).</p><p class="cap htr" id="h-c2"></p></div></div>
    <div class="grid2">
-    <div class="card stat"><b>${fmt(c1.r,2)}</b><span>year-to-year correlation of players' clutch edge. 95% interval [${c1.ci[0].toFixed(2)}, ${c1.ci[1].toFixed(2)}]. For comparison, their non-clutch impact repeats at ${c1.ref_r.toFixed(2)}.</span></div>
-    <div class="card stat"><b>${fmt(c2.r,2)}</b><span>correlation of teams' close-game record between the two halves of a season [${c2.ci[0].toFixed(2)}, ${c2.ci[1].toFixed(2)}]. Their overall point margin repeats at ${c2.ref_r.toFixed(2)}.</span></div></div>
+    <div class="card stat dcol"><b>${fmt(c1.r,2)}</b><span>year-to-year correlation of players' clutch edge. 95% interval [${c1.ci[0].toFixed(2)}, ${c1.ci[1].toFixed(2)}]. For comparison, their non-clutch impact repeats at ${c1.ref_r.toFixed(2)}.</span></div>
+    <div class="card stat dcol"><b>${fmt(c2.r,2)}</b><span>correlation of teams' close-game record between the two halves of a season [${c2.ci[0].toFixed(2)}, ${c2.ci[1].toFixed(2)}]. Their overall point margin repeats at ${c2.ref_r.toFixed(2)}.</span></div></div>
    <p class="prose"><b>Verdict:</b> no sign that clutch performance is a repeatable skill, for players or teams. The test is not very sensitive, though: a player has only about 95 clutch possessions in a season, so a correlation of at most ${c1.ci[1].toFixed(2)} rules out only a large clutch skill (players differing by more than about 7 points per 100 clutch possessions). A smaller clutch skill would go unnoticed.</p></section>`;
   const sc=(el,pts,lab,dom)=>el.replaceChildren(Plot.plot({width:W(el),height:300,marginBottom:42,style:sty(),x:{domain:dom,label:lab[0],grid:true},y:{domain:dom,label:lab[1],grid:true},
     marks:[Plot.dot(pts,{x:"0",y:"1",r:2.5,fill:css("--accent"),fillOpacity:.45}),Plot.linearRegressionY(pts,{x:"0",y:"1",stroke:css("--box"),ci:0})]}));
@@ -1184,11 +1289,11 @@ async function viewGames26(){const [GI,Sx]=await Promise.all([getJ("g26/index.js
     <label style="white-space:nowrap">or team <select id="gt26" style="max-width:62vw"><option value="">All teams</option>${teams.map(t=>`<option value="${t}">${esc(full(t))}</option>`).join("")}</select></label></div>
    <div class="grid3" id="glist" style="margin-top:6px"></div></section>`;
   if(GI.next&&GI.next.games.length){const nx=GI.next, sec=document.createElement("section");
-    sec.innerHTML=`<div class="kicker">Before tip-off</div><h2>Next: round ${nx.r}</h2><p class="prose cap">Published before tip-off, from the same locked model as the game pages. A 65% favorite should still lose about one game in three.</p>
+    sec.innerHTML=`<div class="kicker">Before tip-off</div><h2>Next: round ${nx.r}</h2><p class="prose cap">Who we expect to win, published before tip-off. Even "7 in 10" means the other team wins about 3 times in 10.</p>
      <div class="grid3">${nx.games.map(([h,a,mu,p])=>{const fh=p>=0.5, pf=fh?p:1-p; return `<div class="card"><div class="cap">Round ${nx.r}</div>
-      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:17px"><span>${fh?"<b>":""}${esc(nmT(h))}${fh?"</b>":""} <span class="cap">home</span></span><span class="mono">${fh?"<b>":""}${Math.round(100*p)}%${fh?"</b>":""}</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:17px"><span>${!fh?"<b>":""}${esc(nmT(a))}${!fh?"</b>":""}</span><span class="mono">${!fh?"<b>":""}${100-Math.round(100*p)}%${!fh?"</b>":""}</span></div>
-      <div class="cap" style="margin-top:6px">Expected margin: ${esc(nmT(mu>=0?h:a))} by ${Math.abs(mu).toFixed(1)}</div></div>`;}).join("")}</div>`;
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:17px"><span>${fh?"<b>":""}${esc(nmT(h))}${fh?"</b>":""} <span class="cap">home</span></span><span class="mono">${fh?"<b>":""}${MODE==="simple"?(fh?chG(p):""):Math.round(100*p)+"%"}${fh?"</b>":""}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:17px"><span>${!fh?"<b>":""}${esc(nmT(a))}${!fh?"</b>":""}</span><span class="mono">${!fh?"<b>":""}${MODE==="simple"?(!fh?chG(1-p):""):(100-Math.round(100*p))+"%"}${!fh?"</b>":""}</span></div>
+      <div class="cap dcol" style="margin-top:6px">Expected margin: ${esc(nmT(mu>=0?h:a))} by ${Math.abs(mu).toFixed(1)}</div></div>`;}).join("")}</div>`;
     app.querySelector("section").before(sec);}
   const sr=document.getElementById("gr"), stt=document.getElementById("gt26"); sr.value=st.r; stt.value=st.t;
   const card=([gc,r,date,h,a,hs,as,sh,f])=>{const hw=hs>as;
@@ -1200,21 +1305,21 @@ async function viewGames26(){const [GI,Sx]=await Promise.all([getJ("g26/index.js
     const L=st.t?GI.games.filter(g=>g[3]===st.t||g[4]===st.t).slice().reverse():GI.games.filter(g=>g[1]===st.r);
     sr.disabled=!!st.t; document.getElementById("glist").innerHTML=L.map(card).join("")||`<p class="cap">No games.</p>`;
     L.filter(g=>g[8]).forEach(g=>getJ(`g26/${g[0]}.json`).then(G=>{const e=document.querySelector(`[data-fc="${g[0]}"]`); if(!e||!G.fc) return; const fav=G.fc.p>=0.5?G.h:G.a, pf=Math.max(G.fc.p,1-G.fc.p), won=(G.hs>G.as)===(fav===G.h);
-      e.innerHTML=`Forecast: ${esc(nmT(fav))} ${Math.round(100*pf)}% → ${won?"won":"<b>lost</b>"}`;}).catch(()=>{}));};
+      e.innerHTML=MODE==="simple"&&pf<0.56?`We saw a toss-up → ${esc(nmT(won?fav:(fav===G.h?G.a:G.h)))} won`:`We expected ${esc(nmT(fav))} (${chS(pf)}) → ${won?"won":"<b>lost</b>"}`;}).catch(()=>{}));};
   sr.addEventListener("input",draw); stt.addEventListener("input",draw); draw();}
 // ---------------- game pages 2026-27 (26 Nov): lead flow + runs, shots vs league, five-man units, locked forecast. No box score (terms of use).
 async function viewGame26(gc){
   let G; try{G=await getJ(`g26/${gc}.json`);}catch(e){app.innerHTML=`<section><p>Game not found. <a href="#season">Season 2026–27</a></p></section>`;return;}
   const [Sx]=await Promise.all([getJ("season2026.json")]), nmT=t=>{const r=Sx.teams.find(x=>x.t===t);return r?fixName(r.name):t;};
   const H=SHORT[G.h]||nmT(G.h), A=SHORT[G.a]||nmT(G.a), hw=G.hs>G.as, mm=s=>Math.floor(s/60), lab=t=>t===G.h?H:A;
-  const fc=G.fc, fcTxt=fc?`Before the game, our locked model gave <b>${esc(H)}</b> a <b>${Math.round(100*fc.p)}%</b> chance to win at home, with an expected margin of <b>${fmt(fc.mu,1)}</b> points. The final margin was <b>${fmt(G.hs-G.as,0)}</b>${(fc.p>=0.5)===hw?" — the favorite won.":" — the underdog won."} <span class="cap">A single game says little about a forecast: games decided against a 70% favorite should happen about 3 times in 10.</span>`
+  const fc=G.fc, fcSimple=fc?(()=>{const fav=fc.p>=0.5?H:A, pf=Math.max(fc.p,1-fc.p), favWon=(fc.p>=0.5)===hw; return pf<0.56?`Before the game we saw it as a toss-up. ${esc(hw?H:A)} won.`:`Before the game we expected <b>${esc(fav)}</b> to win (${chW(pf)}). ${favWon?"It did.":"It did not: the underdog won."}`;})():"", fcTxt=fc?`Before the game, our locked model gave <b>${esc(H)}</b> a <b>${Math.round(100*fc.p)}%</b> chance to win at home, with an expected margin of <b>${fmt(fc.mu,1)}</b> points. The final margin was <b>${fmt(G.hs-G.as,0)}</b>${(fc.p>=0.5)===hw?" — the favorite won.":" — the underdog won."} <span class="cap">A single game says little about a forecast: games decided against a 70% favorite should happen about 3 times in 10.</span>`
     :`<span class="cap">No forecast for this game. Our pre-game forecasts start in round 14, because team strength was built from rounds 1–13 and would otherwise already “know” these results.</span>`;
   app.innerHTML=`<section><a class="back" href="#games">← All games</a>
    <div class="kicker" style="margin-top:10px">Round ${G.r} · ${esc(G.date)}${G.end>2400?` · ${(G.end-2400)/300} overtime${G.end>2700?"s":""}`:""}</div>
    <h1 style="font-size:clamp(32px,5.5vw,56px)"><a href="#t26-${G.h}" style="color:inherit">${esc(H)}</a> <span style="white-space:nowrap">${G.hs}–${G.as}</span> <a href="#t26-${G.a}" style="color:inherit">${esc(A)}</a></h1>
    <p class="cap" style="margin-top:6px">${esc(nmT(G.h))} (home) vs ${esc(nmT(G.a))}</p>
-   <p class="prose">${fcTxt}</p></section>
-  <section><h2>How the lead changed</h2><div class="card"><div class="legend"><span><i style="background:var(--accent)"></i>${esc(H)} ahead</span><span><i style="background:var(--down)"></i>${esc(A)} ahead</span><span><i style="background:var(--muted);opacity:.25"></i>Run of 10–0 or more</span></div><div id="c-flow" class="plot"></div>
+   ${fc&&MODE==="simple"?`<p class="headline sm">${fcSimple}</p>${minfo("Forecast details",`<p class="prose">${fcTxt}</p>`)}`:`<p class="prose">${fcTxt}</p>`}</section>
+  <section><h2>How the lead changed</h2><p class="headline sm">${(()=>{const mx=d3.max(G.flow,d=>d[1]), mn=d3.min(G.flow,d=>d[1]); const parts=[]; if(mx>0) parts.push(`${esc(H)} by ${mx}`); if(mn<0) parts.push(`${esc(A)} by ${-mn}`); return `${esc(hw?H:A)} won by ${Math.abs(G.hs-G.as)}. Biggest lead: ${parts.join("; ")||"none"}.`;})()}</p><div class="card"><div class="legend"><span><i style="background:var(--accent)"></i>${esc(H)} ahead</span><span><i style="background:var(--down)"></i>${esc(A)} ahead</span><span><i style="background:var(--muted);opacity:.25"></i>Run of 10–0 or more</span></div><div id="c-flow" class="plot"></div>
    <p class="cap htr"><b>How to read:</b> Points margin through the game, ${esc(H)} minus ${esc(A)}. Above the line = ${esc(H)} leads. Gray bands = one team scored 10 or more points in a row (the whole league averages about one such run per game).</p></div>
    ${G.runs.length?`<p class="cap">${G.runs.map(r=>`<b>${r.pts}–0</b> ${esc(lab(r.t))}, minute ${mm(r.t0)+1}–${mm(r.t1)+1} (${r.from[0]}–${r.from[1]} → ${r.to[0]}–${r.to[1]})`).join(" · ")}</p>`:`<p class="cap">No run of 10–0 or more in this game.</p>`}</section>
   <section id="g-sh"><h2>Where the shots came from</h2>${G.shots?`<div class="controls"><div class="seg" id="gs-mode" role="group" aria-label="View"><button data-v="shots" aria-pressed="true">Shots</button><button data-v="heat" aria-pressed="false">Heat</button></div><div class="seg" id="gs-filt" role="group" aria-label="Shots"><button data-v="all" aria-pressed="true">All</button><button data-v="made" aria-pressed="false">Made</button><button data-v="miss" aria-pressed="false">Missed</button></div></div><div class="grid2" id="g-courts"></div>
@@ -1236,8 +1341,8 @@ async function viewGame26(gc){
   if(G.shots){const GI=await getJ("g26/index.json"); const box=document.getElementById("g-courts");
     document.querySelector("#g-sh .htr").innerHTML=document.querySelector("#g-sh .htr").innerHTML.replace("GI_N_PLACEHOLDER",GI.n_shots.toLocaleString("en-GB"));
     box.innerHTML=[G.h,G.a].map((t,i)=>{const S=G.shots[t], D={line3:675,shots:S.s,z:S.z}; let pts=0,ex=0;
-      const rows=SZ.map(([z,lb,v])=>{const [a,m]=S.z[z], e=a*(GI.league[z]||0); pts+=v*m; ex+=v*(e||0); const SL={rim:"Rim",paint:"Paint",mid:"Mid-range",c3l:"L corner 3",w3l:"L wing 3",t3:"Top 3",w3r:"R wing 3",c3r:"R corner 3"}; return a?`<tr><td class="l" title="${lb}">${SL[z]}</td><td class="mono">${m}/${a}</td><td class="mono">${v*m}</td><td class="mono">${(v*(e||0)).toFixed(1)}</td><td class="mono">${fmt(v*(m-(e||0)),1)}</td></tr>`:"";}).join("");
-      return `<div class="card"><h3 style="font-size:15px">${esc(lab(t))}</h3><div class="gcourt" data-i="${i}"></div><div class="tablewrap" style="border:0"><table><thead><tr><th class="l">Zone</th><th>Made</th><th title="Points">Pts</th><th title="Expected points at league rates">Exp.</th><th title="Points minus expected">±</th></tr></thead><tbody>${rows}<tr><td class="l"><b>All</b></td><td class="mono"></td><td class="mono"><b>${pts}</b></td><td class="mono"><b>${ex.toFixed(1)}</b></td><td class="mono"><b>${fmt(pts-ex,1)}</b></td></tr></tbody></table></div>${S.nocoord?`<p class="cap">${S.nocoord} shot${S.nocoord>1?"s":""} without a location left out.</p>`:""}</div>`;}).join("");
+      const rows=SZ.map(([z,lb,v])=>{const [a,m]=S.z[z], e=a*(GI.league[z]||0); pts+=v*m; ex+=v*(e||0); const SL={rim:"Rim",paint:"Paint",mid:"Mid-range",c3l:"L corner 3",w3l:"L wing 3",t3:"Top 3",w3r:"R wing 3",c3r:"R corner 3"}; return a?`<tr><td class="l" title="${lb}">${SL[z]}</td><td class="mono">${m}/${a}</td><td class="mono">${v*m}</td><td class="mono dcol">${(v*(e||0)).toFixed(1)}</td><td class="mono dcol">${fmt(v*(m-(e||0)),1)}</td></tr>`:"";}).join("");
+      return `<div class="card"><h3 style="font-size:15px">${esc(lab(t))}</h3><div class="gcourt" data-i="${i}"></div><div class="tablewrap" style="border:0"><table><thead><tr><th class="l">Zone</th><th>Made</th><th title="Points">Pts</th><th class="dcol" title="Expected points at league rates">Exp.</th><th class="dcol" title="Points minus expected">±</th></tr></thead><tbody>${rows}<tr><td class="l"><b>All</b></td><td class="mono"></td><td class="mono"><b>${pts}</b></td><td class="mono dcol"><b>${ex.toFixed(1)}</b></td><td class="mono dcol"><b>${fmt(pts-ex,1)}</b></td></tr></tbody></table></div>${S.nocoord?`<p class="cap">${S.nocoord} shot${S.nocoord>1?"s":""} without a location left out.</p>`:""}</div>`;}).join("");
     const st={mode:"shots",filt:"all"}; {const q=(QP.get("sh")||"").split("."); if(["shots","heat"].includes(q[0])) st.mode=q[0]; if(["all","made","miss"].includes(q[1])) st.filt=q[1];}
     const Ds=[G.h,G.a].map(t=>({line3:675,shots:G.shots[t].s,z:G.shots[t].z}));
     const draw=()=>{document.querySelectorAll("#g-courts .gcourt").forEach(e=>{e.innerHTML=courtSVG(Ds[+e.dataset.i],st.mode,st.filt,"g"+e.dataset.i);});
@@ -1252,18 +1357,30 @@ function luTable(L){if(!L||!L.length) return `<p class="cap">No unit played 2 mi
 async function viewSeason(){
   const Sx=await getJ("season2026.json"), rows=Sx.teams.map(t=>({...t,name:fixName(t.name)})).sort((a,b)=>b.w-a.w||b.mpg-a.mpg);
   app.innerHTML=`${s26tabs("season")}<section><div class="kicker">Data through round ${Sx.round} (${esc(Sx.last_date)}) · ${Sx.games} games</div><h2>Season 2026–27</h2>
-   <p class="prose">Standings with expected wins from the points margin. A forecast for the rest of the regular season was locked before round ${(Sx.r0||13)+1} and will be scored once, after round 38. The chances for the final standings further down use the same frozen player ratings, but they are a separate estimate, updated as games are played, and play no part in that test.</p>
-   <div class="card"><div class="legend"><span><i style="background:var(--accent);opacity:.4"></i>Expected wins</span><span><i style="background:var(--accent)"></i>Actual wins</span></div><div id="c-s26" class="plot"></div><p class="cap htr"><b>How to read:</b> Same reading as the Teams chart: faded orange bar = wins expected from points scored and allowed, solid orange bar = actual wins.</p></div>
-   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th>Expected W</th><th>Wins above expected</th><th>Margin / game</th></tr></thead><tbody>
-   ${rows.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.gp-t.w}</td><td class="mono" title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</td><td class="mono">${fmt(t.w-Math.round(t.xw),0)}</td><td class="mono">${fmt(t.mpg)}</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Wins above expected = actual minus expected wins (the part the points do not explain; often close games). Margin / game = average points scored minus allowed.</p></section>
+   <p class="headline">${(()=>{const L=rows.filter(t=>t.w===rows[0].w), D=rows.map(t=>({t,d:t.w-t.xw})).sort((a,b)=>b.d-a.d), hi=D[0], lo=D[D.length-1], nm=t=>esc(SHORT[t.t]||t.name);
+     let h=`${L.map(nm).join(" and ")} ${L.length>1?"lead":"leads"} with ${rows[0].w}–${rows[0].gp-rows[0].w}.`;
+     if(hi.d>=1.5) h+=` ${nm(hi.t)} has won about ${Math.round(hi.d)} more game${Math.round(hi.d)>1?"s":""} than its points suggest${lo.d<=-1.5?`; ${nm(lo.t)} about ${Math.round(-lo.d)} fewer`:""}.`;
+     return h;})()}</p>
+   ${minfo("About these numbers",`<p class="prose">Standings with expected wins from the points margin. A forecast for the rest of the regular season was locked before round ${(Sx.r0||13)+1} and will be scored once, after round 38. The chances for the final standings further down use the same frozen player ratings, but they are a separate estimate, updated as games are played, and play no part in that test.</p>`)}
+   <div class="card"><div id="c-s26" class="plot"></div><p class="cap htr" id="cap-s26"></p></div>
+   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th class="dcol">Expected W</th><th class="dcol">Wins above expected</th><th>Points margin / game</th></tr></thead><tbody>
+   ${rows.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.gp-t.w}</td><td class="mono dcol" title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</td><td class="mono dcol">${fmt(t.w-Math.round(t.xw),0)}</td><td class="mono">${fmt(t.mpg)}</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Wins above expected = actual minus expected wins (the part the points do not explain; often close games). Margin / game = average points scored minus allowed.</p></section>
   <section id="odds"><p class="cap">Loading chances…</p></section>
   <section id="road"></section>
   <section><div id="lock13"></div><p class="cap" style="margin-top:10px">How the player ratings will be judged at the end of the season: <a href="#locked">the locked test →</a></p></section>`;
   const el=document.getElementById("c-s26");
-  winsChart(el,rows);
+  twoView(el,()=>{const w=W(el),nar=w<620,lab=t=>nar?t.t:cut(t.name),R=rows.slice().sort((a,b)=>b.w-a.w||b.mpg-a.mpg);
+      return Plot.plot({width:w,height:R.length*26+20,marginLeft:nar?52:mlFor(R.map(lab),7),marginRight:50,marginTop:4,marginBottom:10,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[0,d3.max(R,t=>t.gp)]},y:{domain:R.map(lab),label:null,tickSize:0,padding:.15},
+        marks:[Plot.barX(R,{y:lab,x:"w",fill:css("--accent")}),Plot.text(R,{y:lab,x:"w",text:t=>`${t.w}–${t.gp-t.w}`,dx:6,textAnchor:"start",fill:css("--ink"),fontSize:12})]});},
+    ()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent);opacity:.4"></i>Expected wins</span><span><i style="background:var(--accent)"></i>Actual wins</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";winsChart(pe,rows);pe.style.width="";return d;},
+    document.getElementById("cap-s26"),`Wins so far, best first.`,`<b>How to read:</b> Faded orange bar = wins expected from points scored and allowed, solid orange bar = actual wins.`);
   oddsSection(document.getElementById("odds"),rows);
 }
 const pc=v=>v<0.005?"<1%":v>0.995?">99%":Math.round(100*v)+"%";
+const chW=v=>v>=0.97?"almost sure":v<=0.02?"very unlikely":v>=0.15?`${Math.max(1,Math.min(9,Math.round(10*v)))} in 10`:`about 1 in ${Math.round(1/v)}`;
+const chS=v=>MODE==="simple"?chW(v):pc(v);
+const chG=v=>v<0.56?"toss-up":chW(v);
+const minfo=(sum,html)=>`<details class="minfo"${MODE==="detailed"?" open":""}><summary>${sum}</summary>${html}</details>`;
 async function oddsSection(box,rows){
   let EB=null; try{EB=await getJ("elo_back.json");}catch(e){}
   const B=await getJ("odds.json"), L=B.live, N=L.n, nm=Object.fromEntries(rows.map(t=>[t.t,t.name]));
@@ -1271,21 +1388,22 @@ async function oddsSection(box,rows){
   const T=L.teams.map(x=>{const p=x.p.map(v=>v/N), s6=p.slice(0,6).reduce((a,b)=>a+b,0), s10=p.slice(0,10).reduce((a,b)=>a+b,0);
     return {...x,name:nm[x.t]||x.t,p,top6:s6,pin:s10-s6,out:1-s10,first:p[0],ep:p.reduce((a,v,i)=>a+v*(i+1),0),d6:prevP&&prevP[x.t]!=null?s6-prevP[x.t]:null};}).sort((a,b)=>a.ep-b.ep);
   box.innerHTML=`<div class="kicker">After round ${L.rmax} (${new Date(L.asof+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}) · ${N.toLocaleString("en")} simulated seasons</div><h2>Chances for the final standings</h2>
-   <p class="prose">The rest of the regular season is played out ${N.toLocaleString("en")} times. Each game's expected margin comes from the players each team has been using this season (their share of minutes so far) and those players' on-court impact frozen before the season, plus home court. Results already played are kept as they are. Top 6 go straight to the playoffs, 7–10 to the play-in. Ties are broken by head-to-head wins, then head-to-head margin, then overall margin.</p>
-   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th>Top 6</th><th>7–10 (play-in)</th><th>11th or lower</th><th>1st</th><th>Average finish</th><th title="Change in the top-6 chance since the previous update">Change since last update</th></tr></thead><tbody>
-   ${T.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.g-t.w}</td><td class="mono"><b>${pc(t.top6)}</b></td><td class="mono">${pc(t.pin)}</td><td class="mono">${pc(t.out)}</td><td class="mono">${pc(t.first)}</td><td class="mono">${t.ep.toFixed(1)}</td><td class="mono">${t.d6==null?"—":Math.round(100*t.d6)===0?"=":`<span style="color:${t.d6>0?"var(--up,#1f9d55)":"var(--down)"}">${t.d6>0?"▲":"▼"} ${Math.abs(Math.round(100*t.d6))}</span>`}</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Each row = one team, sorted by average finishing position. Percentages = share of simulated seasons in which that happened. The last column shows how the top-6 chance moved since the previous update, in percentage points (it fills in from the second update).</p>
+   <p class="headline">${(()=>{const sure=T.filter(t=>t.top6>=0.97), race=T.filter(t=>t.top6<0.97&&t.top6>=0.2).sort((a,b)=>b.top6-a.top6).slice(0,5), nm=t=>esc(SHORT[t.t]||t.name);
+     return (sure.length?`Almost sure of the top 6: ${sure.map(nm).join(", ")}. `:"")+(race.length?`${sure.length?"Best chances for the other places":"Best chances of a top-6 finish"}: ${race.map(t=>`${nm(t)} (${chW(t.top6)})`).join(", ")}.`:"");})()}</p>
+   ${minfo("How these chances are worked out",`<p class="prose">The rest of the regular season is played out ${N.toLocaleString("en")} times. Each game's expected margin comes from the players each team has been using this season (their share of minutes so far) and those players' on-court impact frozen before the season, plus home court. Results already played are kept as they are. Top 6 go straight to the playoffs, 7–10 to the play-in. Ties are broken by head-to-head wins, then head-to-head margin, then overall margin.</p>`)}
+   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th>Top 6</th><th class="dcol">7–10 (play-in)</th><th class="dcol">11th or lower</th><th class="dcol">1st</th><th>${MODE==="simple"?"Likely finish":"Average finish"}</th><th class="dcol" title="Change in the top-6 chance since the previous update">Change since last update</th></tr></thead><tbody>
+   ${T.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.g-t.w}</td><td class="mono"><b>${chS(t.top6)}</b></td><td class="mono dcol">${pc(t.pin)}</td><td class="mono dcol">${pc(t.out)}</td><td class="mono dcol">${pc(t.first)}</td><td class="mono">${MODE==="simple"?ord(Math.round(t.ep)):t.ep.toFixed(1)}</td><td class="mono dcol">${t.d6==null?"—":Math.round(100*t.d6)===0?"=":`<span style="color:${t.d6>0?"var(--up,#1f9d55)":"var(--down)"}">${t.d6>0?"▲":"▼"} ${Math.abs(Math.round(100*t.d6))}</span>`}</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Each row = one team, sorted by average finishing position. "7 in 10" = it happened in 7 of every 10 simulated seasons (the Detailed view shows exact percentages and more columns). The last column shows how the top-6 chance moved since the previous update, in percentage points (it fills in from the second update).</p>
    <div class="card" style="margin-top:14px"><h3>Where each team is likely to finish</h3><div id="c-hm" class="plot"></div><p class="cap htr" id="h-hm"></p></div>
-   <div class="card" style="margin-top:14px"><h3>How the top-6 chances moved</h3><div id="c-hi" class="plot"></div></div>
-   <p class="prose cap" style="margin-top:14px"><b>Limits.</b> Injuries and signings count only once a player has actually played or stopped playing; nothing is known about the future. Player ratings are frozen and are not updated with this season's games. Game-to-game spread (±${B.sig.toFixed(1)} points) and the uncertainty in each team's strength (±${B.tau.toFixed(1)}) were measured on 2018–19 to 2025–26.</p>
-
-   <h2 style="margin-top:28px">Has this worked before?</h2>
+   <div class="card" style="margin-top:14px"><h3>How the top-6 chances moved</h3><p class="headline sm" id="hi-h"></p><div id="c-hi" class="plot"></div></div>
+   ${minfo("Limits",`<p class="prose cap" style="margin-top:6px"><b>Limits.</b> Injuries and signings count only once a player has actually played or stopped playing; nothing is known about the future. Player ratings are frozen and are not updated with this season's games. Game-to-game spread (±${B.sig.toFixed(1)} points) and the uncertainty in each team's strength (±${B.tau.toFixed(1)}) were measured on 2018–19 to 2025–26.</p>`)}
+   ${minfo("Has this worked before? How these chances did in past seasons",`<h2 style="margin-top:18px">Has this worked before?</h2>
    <p class="prose">The same method, run after round 13 of six earlier seasons with player ratings from earlier seasons only, then compared with how the season ended (2019–20 was cut short; in 2021–22 the Russian clubs' games were removed). ${B.brier.n} team-seasons.</p>
    <div class="grid2"><div class="card"><h3>Did 70% mean 7 in 10?</h3><div class="tablewrap"><table><thead><tr><th class="l">Chance given</th><th>Teams</th><th>Average chance</th><th>Made it</th></tr></thead><tbody>
      ${B.brier.cal.map((r,i)=>`<tr><td class="l">${["0–10%","10–30%","30–50%","50–70%","70–90%","90–100%"][i]}</td><td class="mono">${r[0]}</td><td class="mono">${Math.round(100*r[1])}%</td><td class="mono">${Math.round(100*r[2])}%</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Teams are grouped by the playoff chance they were given after round 13. If the chances are honest, the last two columns are close.</p></div>
     <div class="card"><div class="stat"><b>${B.brier.model.toFixed(3)}</b><span>average error of the playoff chances (Brier score; 0 = perfect, lower is better). Using only the record after round 13 and home court: ${B.brier.record.toFixed(3)}. Difference ${B.brier.diff.toFixed(3)}, 95% interval [${B.brier.diff_ci[0].toFixed(3)}, ${B.brier.diff_ci[1].toFixed(3)}]: probably better than the record alone, but not certainly.${EB?` A simple team Elo (its settings tuned on 2008–09 to 2017–18 only): ${EB.brier.elo.toFixed(3)}. Elo minus this model: ${EB.diff_elo_model[0]>=0?"+":""}${EB.diff_elo_model[0].toFixed(3)}, 95% interval [${EB.diff_elo_model[1].toFixed(3)}, ${EB.diff_elo_model[2].toFixed(3)}]: ${EB.diff_elo_model[1]>0?"this model is better than Elo.":EB.diff_elo_model[2]<0?"Elo is better than this model.":"the two cannot be told apart."}`:""}</span></div>
      <p class="prose cap" style="margin-top:12px">The home edge, the scale and the spreads used here were measured on these same seasons, which flatters this check a little. The real test is this season.</p></div></div>
    <div class="controls" style="margin-top:14px"><label>Season <select id="od-s">${Object.keys(B.seasons).sort((a,b)=>b-a).map(y=>`<option value="${y}">${season(+y)}</option>`).join("")}</select></label></div>
-   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>Wins after round 13</th><th id="od-h">Playoff chance after round 13</th><th>Final position</th><th class="l">Made it?</th></tr></thead><tbody id="od-b"></tbody></table></div><p class="cap htr"><b>How to read:</b> For a past season: the chance each team was given after round 13, next to where it actually finished. Playoffs = top 8 up to 2022–23, top 6 (direct) since 2023–24.</p>`;
+   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>Wins after round 13</th><th id="od-h">Playoff chance after round 13</th><th>Final position</th><th class="l">Made it?</th></tr></thead><tbody id="od-b"></tbody></table></div><p class="cap htr"><b>How to read:</b> For a past season: the chance each team was given after round 13, next to where it actually finished. Playoffs = top 8 up to 2022–23, top 6 (direct) since 2023–24.</p>`)}`;
   const hm=document.getElementById("c-hm"), cells=T.flatMap(t=>t.p.map((v,i)=>({team:t.name,pos:i+1,v})));
   const qf=(p,q)=>{let c=0;for(let i=0;i<p.length;i++){c+=p[i];if(c>=q-1e-9)return i+1;}return p.length;};
   const RG=T.map(t=>({team:t.name,q10:qf(t.p,.1),q25:qf(t.p,.25),q50:qf(t.p,.5),q75:qf(t.p,.75),q90:qf(t.p,.9),top6:t.top6}));
@@ -1310,6 +1428,8 @@ async function oddsSection(box,rows){
   const hi=document.getElementById("c-hi"), H_=B.hist;
   if(H_.length<2){hi.innerHTML=`<p class="cap">This chart fills in from the next update: one point per update, starting from round 13.</p>`;}
   else{const pts=H_.flatMap(h=>Object.entries(h.p).map(([t,v])=>({r:h.rmax,t,name:nm[t]||t,v:v[0]})));
+    {const a=H_[0], z=H_[H_.length-1], ch=Object.keys(z.p).filter(t=>a.p[t]).map(t=>({t,d:z.p[t][0]-a.p[t][0],v0:a.p[t][0],v1:z.p[t][0]})).sort((x,y)=>y.d-x.d), up=ch[0], dn=ch[ch.length-1], n=t=>esc(SHORT[t]||nm[t]||t);
+     const e=document.getElementById("hi-h"); if(e&&up&&dn) e.innerHTML=`Since round ${a.rmax}: ${up.d>0.04?`${n(up.t)} rose the most (${chS(up.v0)} → ${chS(up.v1)})`:"little has changed at the top"}${dn.d<-0.04?`; ${n(dn.t)} fell the most (${chS(dn.v0)} → ${chS(dn.v1)})`:""}.`;}
     hi.replaceChildren(Plot.plot({width:W(hi),height:320,marginBottom:40,marginRight:W(hi)<620?40:120,style:sty(),x:{label:"after round →",ticks:H_.map(h=>h.rmax)},y:{label:"↑ chance of top 6",domain:[0,1],tickFormat:"%",grid:true},
       marks:[Plot.lineY(pts,{x:"r",y:"v",z:"t",stroke:css("--accent"),strokeOpacity:.35}),Plot.dot(pts,{x:"r",y:"v",fill:css("--accent"),r:2.5}),
         Plot.text(pts.filter(p=>p.r===H_[H_.length-1].rmax),{x:"r",y:"v",text:"t",dx:14,fontSize:10,fill:css("--muted")}),
@@ -1331,18 +1451,19 @@ function roadSection(box,B,nm){if(!box||!B.live||!B.live.teams[0].stage) return;
   const L=B.live, N=L.n, BB=B.back_bracket, sh=t=>SHORT[t]||nm[t]||t;
   const T=L.teams.map(x=>({t:x.t,name:nm[x.t]||x.t,s:x.stage.map(v=>v/N)})).sort((a,b)=>b.s[4]-a.s[4]||b.s[2]-a.s[2]||b.s[1]-a.s[1]);
   const F=L.bracket, o=F.order, fp=t=>F.p[t].map(v=>v/N);
-  const row=(i)=>{const t=o[i], p=fp(t), pin=i>=6; return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;${i%1?"":""}"><span><span class="mono cap" style="display:inline-block;width:1.6em">${i+1}</span>${esc(sh(t))}${pin?` <span class="cap">(via play-in, ${pc(p[1])})</span>`:""}</span><span class="mono" title="Final Four chance in this bracket"><b>${pc(p[2])}</b></span></div>`;};
+  const row=(i)=>{const t=o[i], p=fp(t), pin=i>=6; return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;${i%1?"":""}"><span><span class="mono cap" style="display:inline-block;width:1.6em">${i+1}</span>${esc(sh(t))}${pin?` <span class="cap">(via play-in, ${chS(p[1])})</span>`:""}</span><span class="mono" title="Final Four chance in this bracket"><b>${chS(p[2])}</b></span></div>`;};
   const pair=(a,b)=>`<div style="border:1px solid var(--line,rgba(127,127,127,.25));border-radius:8px;padding:4px 10px;margin:8px 0">${row(a)}<div style="border-top:1px solid var(--line,rgba(127,127,127,.25))"></div>${row(b)}</div>`;
   box.innerHTML=`<div class="kicker">After round ${L.rmax} · the same ${N.toLocaleString("en")} simulated seasons, played to the end</div><h2>Road to the title</h2>
-   <p class="prose">Each simulated season continues past round 38: a play-in for 7th to 10th, best-of-five playoff series (1–8, 2–7, 3–6, 4–5; games 1, 2 and 5 at the better-placed team) and a Final Four on a neutral court. A team's strength is drawn once per simulated season and carries through the playoffs, so a strong team stays strong in every round.</p>
-   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>Playoffs</th><th>Final Four</th>${innerWidth<620?"":"<th>Final</th>"}<th>Title</th></tr></thead><tbody>
-   ${T.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(innerWidth<620?sh(t.t):t.name)}</a></td><td class="mono">${pc(t.s[1])}</td><td class="mono"><b>${pc(t.s[2])}</b></td>${innerWidth<620?"":`<td class="mono">${pc(t.s[3])}</td>`}<td class="mono">${pc(t.s[4])}</td></tr>`).join("")}</tbody></table></div>
+   <p class="headline">${(()=>{const c=T.slice(0,3), n=t=>esc(SHORT[t.t]||t.name); return `Most likely champion: ${n(c[0])} (${chW(c[0].s[4])}). Next: ${n(c[1])} (${chW(c[1].s[4])}) and ${n(c[2])} (${chW(c[2].s[4])}).`;})()}</p>
+   ${minfo("How the playoffs are simulated",`<p class="prose">Each simulated season continues past round 38: a play-in for 7th to 10th, best-of-five playoff series (1–8, 2–7, 3–6, 4–5; games 1, 2 and 5 at the better-placed team) and a Final Four on a neutral court. A team's strength is drawn once per simulated season and carries through the playoffs, so a strong team stays strong in every round.</p>`)}
+   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>Playoffs</th><th>Final Four</th>${innerWidth<620?"":`<th class="dcol">Final</th>`}<th>Title</th></tr></thead><tbody>
+   ${T.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(innerWidth<620?sh(t.t):t.name)}</a></td><td class="mono">${chS(t.s[1])}</td><td class="mono"><b>${chS(t.s[2])}</b></td>${innerWidth<620?"":`<td class="mono dcol">${pc(t.s[3])}</td>`}<td class="mono">${chS(t.s[4])}</td></tr>`).join("")}</tbody></table></div>
    <p class="cap htr"><b>How to read:</b> Share of simulated seasons in which the team reached each stage. Playoffs = top 6, or 7th–8th through the play-in.</p>
    <div class="card" style="margin-top:14px"><h3>If the table ended in today's expected order</h3>
     <div class="grid2"><div><div class="cap">Semi-final 1</div>${pair(0,7)}${pair(3,4)}</div><div><div class="cap">Semi-final 2</div>${pair(1,6)}${pair(2,5)}</div></div>
     <p class="cap htr"><b>How to read:</b> One possible bracket, not a prediction of the table: teams placed by their average simulated finish. Number on the right = chance of reaching the Final Four from that spot. The two pairs on each side meet in the same semi-final. Seeds 7 and 8 first have to come through the play-in (chance in brackets).</p></div>
-   ${BB?`<div class="card" style="margin-top:14px"><h3>Has this worked before?</h3><p class="prose" style="margin:0">Before showing these numbers we checked them on six earlier seasons (2018–19 to 2025–26, same as above), with the rule written down in advance: Final Four chances made after round 13, ${BB.n} team-seasons, ${BB.n_f4} Final Four places. Average error ${BB.brier_model.toFixed(3)}, against ${BB.brier_base.toFixed(3)} using only the record and home court: difference ${fmt(BB.diff,3)}, 95% interval [${fmt(BB.ci[0],3)}, ${fmt(BB.ci[1],3)}], so <b>better than the record alone</b>.</p>
-     <p class="prose cap" style="margin-top:8px">Read with care: six seasons is a small sample and the check was expected to find a difference only about one time in three, so part of this margin is luck. Teams given 10–25% made the Final Four less often than that (1 of 26). Playoff series (${BB.series.n}): ${BB.series.brier_model.toFixed(3)} against ${BB.series.brier_base.toFixed(3)} for "the team with home court". Title chances alone could not be told apart from the record (${BB.title.brier_model.toFixed(3)} vs ${BB.title.brier_base.toFixed(3)}; only six titles).</p></div>`:""}`;}
+   ${BB?minfo("Has this worked before?",`<div class="card" style="margin-top:8px"><h3>Has this worked before?</h3><p class="prose" style="margin:0">Before showing these numbers we checked them on six earlier seasons (2018–19 to 2025–26, same as above), with the rule written down in advance: Final Four chances made after round 13, ${BB.n} team-seasons, ${BB.n_f4} Final Four places. Average error ${BB.brier_model.toFixed(3)}, against ${BB.brier_base.toFixed(3)} using only the record and home court: difference ${fmt(BB.diff,3)}, 95% interval [${fmt(BB.ci[0],3)}, ${fmt(BB.ci[1],3)}], so <b>better than the record alone</b>.</p>
+     <p class="prose cap" style="margin-top:8px">Read with care: six seasons is a small sample and the check was expected to find a difference only about one time in three, so part of this margin is luck. Teams given 10–25% made the Final Four less often than that (1 of 26). Playoff series (${BB.series.n}): ${BB.series.brier_model.toFixed(3)} against ${BB.series.brier_base.toFixed(3)} for "the team with home court". Title chances alone could not be told apart from the record (${BB.title.brier_model.toFixed(3)} vs ${BB.title.brier_base.toFixed(3)}; only six titles).</p></div>`):""}`;}
 
 // ---- 28 Nov 2026: MVP ladder (Ε10, PROTOCOL_mvp_28Nov.md v4 → ΚΑΛΥΤΕΡΟ: PIR/game + team record) ----
 async function viewPlayers26(){const [P,Sx]=await Promise.all([getJ("players2026.json"),getJ("season2026.json")]);
@@ -1351,7 +1472,8 @@ async function viewPlayers26(){const [P,Sx]=await Promise.all([getJ("players2026
   let shown=50, sk=QP.get("s")||"pts_eb", sd=-1, mp=+(QP.get("mp")||200), tf=QP.get("t")||"", q="";
   const nar=innerWidth<620, HIDE=nar?["gp","pos","box","team"]:["box"], COLS=[["name","Player","l"],["team","Team","l"],["gp","Games",""],["pos","Poss.",""],["pirpg",nar?"PIR/g":"PIR / game",""],["box","Raw / 100",""],["box_eb",nar?"Rating":"Rating / 100",""],["pts_eb",nar?"Points":"Points added",""]].filter(c=>!HIDE.includes(c[0]));
   app.innerHTML=`<section><div class="kicker">After round ${P.rmax} · data through ${new Date(P.asof+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</div><h2>Players 2026–27</h2>
-   <p class="prose">Every player this season, rated by the <b>learned box score</b>: the same box-score events as PIR, with weights learned from on-court impact. <b>Rating / 100</b> = points per 100 possessions above an average regular, pulled toward zero when a player has played little. <b>Points added</b> = rating × possessions / 100, so playing time counts too.</p>
+   <p class="headline">Who has helped his team most so far this season: <b>${esc(P.rows[0][1])}</b>, then ${esc(P.rows[1][1])} and ${esc(P.rows[2][1])}.</p>
+   ${minfo("What the numbers mean",`<p class="prose">Every player this season, rated by the <b>learned box score</b>: the same box-score events as PIR, with weights learned from on-court impact. <b>Rating / 100</b> = points per 100 possessions above an average regular, pulled toward zero when a player has played little. <b>Points added</b> = rating × possessions / 100, so playing time counts too.</p>`)}
    <div class="controls"><label>Find <input id="p26q" type="search" placeholder="Player" style="width:170px"></label>
     <label>Team <select id="p26t"><option value="">All teams</option>${teams.map(t=>`<option value="${t}">${esc(nmT(t))}</option>`).join("")}</select></label>
     <label>Min. possessions <select id="p26m">${[0,100,200,400].map(v=>`<option value="${v}">${v}</option>`).join("")}</select></label></div>
@@ -1370,6 +1492,93 @@ async function viewPlayers26(){const [P,Sx]=await Promise.all([getJ("players2026
   document.getElementById("p26q").addEventListener("input",e=>{q=deacc(e.target.value.trim()); draw();});
   draw();}
 
+async function viewBestFive(){
+  const L=await getJ("lineups.json");
+  const all=Object.entries(L).flatMap(([st,v])=>{const [y,t]=st.split("_"); return v.map(([ks,n,o,e,sh])=>({s:+y,t,ks,n,o,e,sh}));});
+  const seasons=[...new Set(all.map(r=>r.s))].sort((a,b)=>b-a);
+  let mp=+(QP.get("mp")||200), sf=QP.get("s")||"";
+  const nm=k=>BYKEY[k]?BYKEY[k].name:k, sur=k=>nm(k).split(" ").slice(-1)[0], team=r=>SHORT[r.t]||tname(r.s,r.t);
+  app.innerHTML=`<section><div class="kicker">Analysis · five-man units, 2008–09 to 2025–26</div><h2>The best five that played together</h2>
+   <p class="headline" id="b5-h"></p>
+   <div class="controls"><label>At least <select id="b5-m">${[100,200,300,500].map(v=>`<option value="${v}">${v}</option>`).join("")}</select> possessions together</label>
+    <label>Season <select id="b5-s"><option value="">All seasons</option>${seasons.map(y=>`<option value="${y}">${season(y)}</option>`).join("")}</select></label></div>
+   <div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Team</th><th class="l">The five</th><th>Possessions</th><th class="dcol">Raw result</th><th class="dcol">Expected</th><th>Our estimate</th></tr></thead><tbody id="b5-b"></tbody></table></div>
+   <p class="cap">Our estimate = how many points per 100 possessions this five outscored its opponents by, after allowing for luck: units that played little are pulled toward what their five players' ratings expect.</p>
+   ${minfo("How this list is made, and what it does not say",`<ul class="prose cap">
+    <li>Data: each team's 10 most-used five-man units in each season (at least 100 possessions; possessions on offense and defense counted together). Units outside a team's top 10 are not in the data.</li>
+    <li><b>Raw result</b> (Detailed view) = points scored minus allowed per 100 possessions while those five were on the floor. Over a few hundred possessions this is mostly noise (see <a href="#league~sec:trust">Can a lineup's raw result be trusted?</a>).</li>
+    <li><b>Expected</b> = the sum of the five players' career on-court impact. <b>Our estimate</b> pulls the raw result toward it; the fewer possessions, the stronger the pull. So the list rewards fives of highly rated players who also did well together.</li>
+    <li>The 200-possession default was chosen by us after a first look at the list; change it above to see how the order moves. This is a description, not a test fixed in advance.</li>
+    <li>It does not measure how well the five fit beyond their result, and it says nothing about fives that never played together.</li></ul>`)}</section>`;
+  const tb=document.getElementById("b5-b"), ms=document.getElementById("b5-m"), ss=document.getElementById("b5-s"); ms.value=mp; ss.value=sf;
+  const draw=()=>{mp=+ms.value; sf=ss.value; setQP({mp:mp!==200?mp:null,s:sf||null});
+    const R=all.filter(r=>r.n>=mp&&(!sf||r.s===+sf)).sort((a,b)=>b.sh-a.sh).slice(0,15);
+    const h=document.getElementById("b5-h"); h.innerHTML=R.length?`The best five ${sf?`of ${season(+sf)}`:"since 2008–09"}: <b>${esc(team(R[0]))} ${season(R[0].s)}</b>, with ${R[0].ks.map(sur).map(esc).join(", ")}.`:"No five-man unit with that many possessions.";
+    tb.innerHTML=R.map((r,i)=>`<tr><td class="mono">${i+1}</td><td class="l"><a href="#t-${r.s}-${r.t}">${esc(team(r))}</a> <span class="cap">${season(r.s)}</span></td><td class="l" style="white-space:normal">${r.ks.map(k=>BYKEY[k]?`<a href="#p-${k}">${esc(sur(k))}</a>`:esc(sur(k))).join(", ")}</td><td class="mono">${r.n}</td><td class="mono dcol">${fmt(r.o)}</td><td class="mono dcol">${fmt(r.e)}</td><td class="mono"><b>${fmt(r.sh)}</b></td></tr>`).join("")||`<tr><td colspan="7" class="cap">None.</td></tr>`;};
+  ms.addEventListener("input",draw); ss.addEventListener("input",draw); draw();
+}
+
+async function viewTavDia(){
+  await needDet();
+  const T=BYKEY["P005791"], D=BYKEY["PJKO"], dT=DET["P005791"], dD=DET["PJKO"]; if(!T||!D){app.innerHTML=`<section><p>Not available.</p></section>`;return;}
+  const se=p=>(p.hi-p.lo)/(2*1.645), z=(T.net-D.net)/Math.sqrt(se(T)**2+se(D)**2), Phi=x=>1/(1+Math.exp(-1.702*x)), pT=Phi(z);
+  const main=CORE.players.filter(p=>p.tier==="main"), rk=(f,p)=>1+main.filter(x=>f(x)>f(p)).length, ix=c=>CORE.prof_cols.indexOf(c);
+  const col={T:css("--accent"),D:css("--box")}, sur=p=>p.name.split(" ").slice(-1)[0];
+  const pirT=rk(x=>x.pir100,T), pirD=rk(x=>x.pir100,D);
+  app.innerHTML=`<section><div class="kicker">Analysis · two careers, 2008–09 to 2025–26</div><h2>Tavares or Diamantidis: who helped his team more?</h2>
+   <p class="headline">Both sit at the top of our ratings since 2008. Tavares is ahead, but not by enough to be sure: about ${Math.round(10*pT)} in 10.</p>
+   <p class="prose">A 2.20 m center who changed games from the paint, and a playmaker who changed them with the ball. By on-court impact (how much better their teams did with them on the floor, after accounting for the other nine players) they are first and second among the 615 regulars of our data.</p>
+   <div class="card"><h3>How much better their teams did with them</h3><div id="td-imp" class="plot"></div><p class="cap" id="td-cap"></p></div>
+  </section>
+  <section><h2>How they helped</h2>
+   <p class="headline sm">${sur(T)} mostly through defense (${fmt(T.def)} of his ${fmt(T.net)}); ${sur(D)} at both ends almost equally (${fmt(D.off)} on offense, ${fmt(D.def)} on defense).</p>
+   <div class="card"><div id="td-od" class="plot"></div><p class="cap">Points per 100 possessions compared with an average regular, split into the part that came from his team's offense and from its defense.</p></div>
+  </section>
+  <section><h2>What PIR misses</h2>
+   <p class="headline sm">${sur(D)}'s PIR ranks only ${ord(pirD)} among the 615 regulars, yet his teams did better with him than with almost anyone. ${sur(T)}'s PIR is high too (${ord(pirT)}), but still undersells him.</p>
+   <div class="grid2">${[[T,pirT],[D,pirD]].map(([p,r])=>`<div class="card stat"><b>${ord(rk(x=>x.net,p))} <span style="font-size:.5em">vs</span> ${ord(r)}</b><span><a href="#p-${p.k}">${esc(p.name)}</a>: rank by on-court impact vs rank by PIR per 100 possessions, among 615 regulars.</span></div>`).join("")}</div>
+  </section>
+  <section><h2>Two different games</h2>
+   <p class="headline sm">Percentile among the 615 regulars (50th = middle): ${sur(T)} for blocks, rebounds and finishing; ${sur(D)} for passing and steals.</p>
+   <div class="card"><div class="legend"><span><i style="background:${col.T}"></i>${esc(T.name)}</span><span><i style="background:${col.D}"></i>${esc(D.name)}</span></div><div id="td-role" class="plot"></div></div>
+  </section>
+  <section><h2>Season by season</h2>
+   <p class="headline sm">Their box-score value each season (learned values): ${sur(D)} in 2008–09 to 2015–16, ${sur(T)} from 2017–18. Above the line = better than an average player that season.</p>
+   <div class="card"><div class="legend"><span><i style="background:${col.T}"></i>${esc(T.name)}</span><span><i style="background:${col.D}"></i>${esc(D.name)}</span></div><div id="td-arc" class="plot"></div></div>
+  </section>
+  <section><h2>Trophies</h2><div class="grid2"><div class="card"><h3>${esc(T.name)}</h3><div id="td-aT" class="cap">…</div></div><div class="card"><h3>${esc(D.name)}</h3><div id="td-aD" class="cap">…</div></div></div></section>
+  <section><h2>What this does not say</h2><div class="prose"><ul>
+   <li><b>Not "who was better".</b> Our data starts in 2008–09, so we see Diamantidis only from age 28 (his 2004–08 seasons are missing), and the two never played against each other. Different eras, different teammates, different roles.</li>
+   <li><b>"About ${Math.round(10*pT)} in 10" is a rough figure.</b> It treats the two ratings' uncertainty as independent; their 90% ranges (Tavares ${fmt(T.lo)} to ${fmt(T.hi)}, Diamantidis ${fmt(D.lo)} to ${fmt(D.hi)}) overlap a lot.</li>
+   <li><b>Career numbers.</b> Both ratings average a whole career inside our data, not a peak.</li></ul></div>
+   <p class="back" style="margin-top:12px"><a href="#vs-${T.k}-${D.k}">Compare the two in detail →</a> · <a href="#p-${T.k}">${esc(T.name)} →</a> · <a href="#p-${D.k}">${esc(D.name)} →</a></p></section>`;
+  // impact
+  {const el=document.getElementById("td-imp"), R=[{...T,c:col.T,y:"T"},{...D,c:col.D,y:"D"}];
+   twoView(el,()=>Plot.plot({width:W(el),height:150,marginLeft:16,marginRight:16,marginTop:10,marginBottom:30,style:{...sty(),fontSize:"13px"},x:{domain:[-3,12],axis:null},y:{domain:["T","D"],axis:null,padding:.3},
+     marks:[Plot.ruleX([0],{stroke:css("--muted"),strokeWidth:2}),Plot.text(["average player"],{x:0,frameAnchor:"bottom",dy:14,fill:css("--muted"),fontSize:12}),Plot.text(["better →"],{x:12,frameAnchor:"bottom",dy:14,textAnchor:"end",fill:css("--muted"),fontSize:12}),
+       Plot.ruleY(R,{y:"y",x1:"lo",x2:"hi",stroke:"c",strokeWidth:14,strokeOpacity:.22}),Plot.dot(R,{y:"y",x:"net",r:8,fill:"c",stroke:css("--surface"),strokeWidth:2}),
+       Plot.text(R,{y:"y",x:"lo",text:d=>d.name.split(" ").slice(-1)[0],dx:-8,textAnchor:"end",fill:"c",fontWeight:700,fontSize:14})]}),
+    ()=>Plot.plot({width:W(el),height:170,marginLeft:150,marginRight:20,marginBottom:40,style:sty(),x:{domain:[-3,12],grid:true,label:"points per 100 possessions vs average regular →"},y:{domain:R.map(d=>d.name),label:null},
+     marks:[Plot.ruleX([0],{stroke:css("--muted")}),Plot.ruleY(R,{y:"name",x1:"lo",x2:"hi",stroke:"c",strokeWidth:6,strokeOpacity:.35}),Plot.dot(R,{y:"name",x:"net",r:6,fill:"c"}),Plot.text(R,{y:"name",x:"hi",text:d=>`${fmt(d.net)} [${fmt(d.lo)}, ${fmt(d.hi)}]`,dx:8,textAnchor:"start",fill:css("--ink"),fontSize:11})]}),
+    document.getElementById("td-cap"),`Dot = our best estimate; shaded part = how sure we are. The more the two shaded parts overlap, the less sure we can be who is ahead.`,`On-court impact with 90% range. Ranks among 615 regulars (90% range): ${esc(T.name)} ${T.r5}–${T.r95}, ${esc(D.name)} ${D.r5}–${D.r95}. Chance that Tavares is ahead ≈ ${Math.round(100*pT)}% (normal approximation, independence assumed).`);}
+  // offense/defense
+  {const el=document.getElementById("td-od"), R=[{p:sur(T),k:"Offense",v:T.off,c:col.T},{p:sur(T),k:"Defense",v:T.def,c:col.T},{p:sur(D),k:"Offense",v:D.off,c:col.D},{p:sur(D),k:"Defense",v:D.def,c:col.D}];
+   el.replaceChildren(Plot.plot({width:W(el),height:190,marginLeft:W(el)<500?110:140,marginRight:60,marginBottom:20,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[Math.min(0,d3.min(R,r=>r.v))-.5,7.5]},y:{domain:R.map(r=>r.p+" · "+r.k),label:null,tickSize:0},
+     marks:[Plot.ruleX([0],{stroke:css("--muted")}),Plot.barX(R,{y:r=>r.p+" · "+r.k,x:"v",fill:"c",insetTop:4,insetBottom:4}),Plot.text(R,{y:r=>r.p+" · "+r.k,x:"v",text:r=>fmt(r.v),dx:6,textAnchor:"start",fill:css("--ink"),fontWeight:700})]}));}
+  // role
+  {const el=document.getElementById("td-role"), ST=[["pts","Points"],["ast","Assists"],["stl","Steals"],["blk","Blocks"],["dreb","Defensive rebounds"],["ts","True shooting"],["tov","Turnovers (fewer = better)"]];
+   const R=ST.flatMap(([c,l])=>[[T,dT,"T"],[D,dD,"D"]].map(([p,d,w])=>({l,w,who:p.name,q:c==="tov"?100-d.q[ix(c)]:d.q[ix(c)]})));
+   el.replaceChildren(Plot.plot({width:W(el),height:ST.length*44+30,marginLeft:W(el)<500?120:170,marginRight:40,marginBottom:24,style:{...sty(),fontSize:"13px"},x:{domain:[0,100],ticks:[0,50,100],label:null,tickFormat:d=>d===50?"50th":d===100?"100th":"0"},fy:{domain:ST.map(x=>x[1]),label:null},y:{domain:["T","D"],axis:null},
+     marks:[Plot.ruleX([50],{stroke:css("--muted"),strokeDasharray:"3,3"}),Plot.barX(R,{fy:"l",y:"w",x:"q",fill:r=>r.w==="T"?col.T:col.D,insetTop:2,insetBottom:2}),Plot.text(R,{fy:"l",y:"w",x:"q",text:r=>ord(Math.round(r.q)),dx:5,textAnchor:"start",fill:css("--ink"),fontSize:11}),
+       Plot.tip(R,Plot.pointerY({fy:"l",y:"w",x:"q",title:r=>`${r.who}\n${r.l}: ${ord(Math.round(r.q))} percentile`}))]}));}
+  // arc
+  {const el=document.getElementById("td-arc"), A=[...(dT.arc||[]).map(a=>({s:a[0],v:a[1],w:"T"})),...(dD.arc||[]).map(a=>({s:a[0],v:a[1],w:"D"}))];
+   el.replaceChildren(Plot.plot({width:W(el),height:230,marginBottom:36,marginRight:20,style:sty(),x:{tickFormat:x=>season(x),ticks:[2008,2011,2014,2017,2020,2023,2025],label:null},y:{grid:true,label:null,ticks:[0],tickFormat:()=>"average"},
+     marks:[Plot.ruleY([0],{stroke:css("--muted"),strokeWidth:1.5}),Plot.lineY(A,{x:"s",y:"v",z:"w",stroke:d=>d.w==="T"?col.T:col.D,strokeOpacity:.6}),Plot.dot(A,{x:"s",y:"v",fill:d=>d.w==="T"?col.T:col.D,r:5}),
+       Plot.tip(A,Plot.pointerX({x:"s",y:"v",title:d=>`${d.w==="T"?T.name:D.name}, ${season(d.s)}: ${fmt(d.v,2)} per 100`}))]}));}
+  getJ("awards.json").then(A=>{const a=document.getElementById("td-aT"), b=document.getElementById("td-aD"); if(a) a.innerHTML=awardSummary(A.p[T.k],false)||"—"; if(b) b.innerHTML=awardSummary(A.p[D.k],false)||"—";});
+}
+
 async function viewMVP(){const [M,Sx]=await Promise.all([getJ("mvp2026.json"),getJ("season2026.json")]);
   const nmT=t=>SHORT[t]||((Sx.teams.find(x=>x.t===t)||{}).name)||t, known=k=>CORE.players.some(p=>p.k===k);
   const nar=innerWidth<620, tcell=t=>nar?"":`<td class="l">${esc(nmT(t))}</td>`, th=nar?"":`<th class="l">Team</th>`, sub=t=>nar?`<div class="cap">${esc(nmT(t))}</div>`:"";
@@ -1377,6 +1586,7 @@ async function viewMVP(){const [M,Sx]=await Promise.all([getJ("mvp2026.json"),ge
   const pl=(k,n)=>known(k)?`<a href="#p-${k}">${esc(n)}</a>`:esc(n), B=M.back, frac={"1/3":"one third","2/3":"two thirds","1":"the end"}[M.snap];
   const tbl=(head,rows)=>`<div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   app.innerHTML=s26tabs("mvp")+`<section><div class="kicker">After round ${M.rmax} · ${M.games} of 380 regular-season games (${Math.round(100*M.frac)}%)</div><h2>MVP ladder</h2>
+   ${M.snap&&M.voters.length&&M.numbers.length?`<p class="headline">If the vote were today: <b>${esc(M.voters[0][1])}</b>. By our numbers: <b>${esc(M.numbers[0][1])}</b>.</p>`:""}
    <p class="prose">Two lists with two different jobs. The first guesses <b>who the voters would pick</b> if the vote were held today, using what past voters rewarded. The second shows <b>what our numbers say</b>: how many points each player has added so far, by the box-score weights learned from on-court impact. When they disagree, that is the interesting part.</p>
    ${M.snap?`<div class="grid2">
     <div class="card"><h3>If the vote were held today</h3><p class="cap" style="margin-top:0">Past voters' pattern: PIR per game, plus the team's record.</p>
@@ -1385,15 +1595,16 @@ async function viewMVP(){const [M,Sx]=await Promise.all([getJ("mvp2026.json"),ge
      ${tbl(`<th>#</th><th class="l">Player</th>${th}<th>${nar?"Points":"Points added"}</th><th>${nar?"/100":"Per 100 poss."}</th>`,M.numbers.map((r,i)=>`<tr><td class="mono">${i+1}</td><td class="l">${pl(r[0],r[1])}${sub(r[2])}</td>${tcell(r[2])}<td class="mono"><b>${fmt(r[3],1)}</b></td><td class="mono">${fmt(r[4],1)}</td></tr>`).join(""))}</div></div>
    <p class="cap htr"><b>How to read:</b> Players who have played at least 60% of their team's games and been on court for at least 40% of its possessions in those games (${M.n_eligible} players). Left: an order, not a probability: months before the vote, nobody knows who will win. Right: a description of this season so far, not a forecast of the vote and not a verdict on who is "best". Points added = (rating per 100 possessions) × possessions / 100, with the rating pulled toward zero: rating × possessions / (possessions + 547), the same number as on the Players page.</p>`
    :`<p class="prose cap">The ladder starts once a third of the regular season has been played.</p>`}
-   <div class="card" style="margin-top:14px"><h3>Has this worked before?</h3>
+   ${minfo("Has this worked before?",`<div class="card" style="margin-top:8px"><h3>Has this worked before?</h3>
     <p class="prose" style="margin:0">Before building the left list we tested it on the 17 MVP awards from 2008–09 to 2025–26 (none in 2019–20), with the rule written down and reviewed in advance, and each season predicted only from the others. Adding the team's record to PIR per game gave the real MVP a higher chance than PIR alone: average log-probability ${fmt(B.dll,2)}, 95% interval [${fmt(B.ci[0],2)}, ${fmt(B.ci[1],2)}].</p>
     ${tbl(nar?`<th class="l">After</th><th>#1</th><th>Top 3</th><th>PIR #1</th>`:`<th class="l">Checked after…</th><th>#1 became MVP</th><th>MVP in top 3</th><th>PIR alone: #1 became MVP</th>`,(nar?[["1/3","1/3*"],["2/3","2/3"],["1","End"]]:[["1/3","one third of the regular season*"],["2/3","two thirds"],["1","the end (the games the award counted)"]]).map(([k,l])=>`<tr><td class="l">${l}</td><td class="mono">${B.hit[k][0]}${of}${B.hit[k][1]}</td><td class="mono">${B.hit[k][2]}${of}${B.hit[k][1]}</td><td class="mono">${B.hitB[k][0]}${of}${B.hitB[k][1]}</td></tr>`).join(""))}
-    ${nar?`<p class="cap" style="margin-top:6px">#1 = the list's #1 became MVP · Top 3 = MVP was in the top 3 · PIR #1 = same, ranking by PIR per game alone.</p>`:""}<p class="prose cap" style="margin-top:8px">* 2016–17 onwards only: before that the regular season had ten games, too few at one third. The list now uses the weights fitted at ${frac} of the season; they change at two thirds and at the end. Until 2023–24 the award also counted the playoffs; since 2024–25 only the regular season. On the right-hand list, past MVPs had a median place of ${B.num_rank_median} and were in the top 5 in ${B.num_top5} of ${B.num_n} seasons: voters and on-court numbers often agree at the top, but not always.</p></div>
+    ${nar?`<p class="cap" style="margin-top:6px">#1 = the list's #1 became MVP · Top 3 = MVP was in the top 3 · PIR #1 = same, ranking by PIR per game alone.</p>`:""}<p class="prose cap" style="margin-top:8px">* 2016–17 onwards only: before that the regular season had ten games, too few at one third. The list now uses the weights fitted at ${frac} of the season; they change at two thirds and at the end. Until 2023–24 the award also counted the playoffs; since 2024–25 only the regular season. On the right-hand list, past MVPs had a median place of ${B.num_rank_median} and were in the top 5 in ${B.num_top5} of ${B.num_n} seasons: voters and on-court numbers often agree at the top, but not always.</p></div>`)}
   </section>`;}
 
 function viewMetrics(){
   const D=CORE.diffs;
   app.innerHTML=`<section><div class="kicker">The test</div><h2>Why not PIR</h2>
+   <p class="headline">Our rating picks the winning lineups about twice as well as PIR. Points alone show no clear link.</p>
    <p class="prose">A good player rating should tell you which lineups will outscore their opponents. To check that fairly, we compare lineups <em>of the same team in the same season</em>: when the coach puts a higher-rated five on the floor, does it do better? This removes team strength, which is where most box-score ratings get their credit. Every rating is built only from earlier seasons.</p>
    <div class="card"><div id="c-met" class="plot"></div><p class="cap">Slope per 1 standard deviation of the rating difference between the two lineups, points per 100 possessions. 95% intervals from a bootstrap that resamples whole team-seasons, chosen because it kept its stated coverage in a simulation. 2018–19 to 2025–26.</p><p class="cap htr"><b>How to read:</b> Each row is one way of rating players. The dot shows how much more a lineup outscores its opponents, per 100 possessions, for each step up in that rating, compared with other lineups of the same team in the same season. Further right is better. The bar is the 95% range; a bar that crosses zero means no clear link.</p></div>
    <div class="grid2">
@@ -1401,6 +1612,7 @@ function viewMetrics(){
     <div class="card"><h3>Points alone show no detectable link</h3><p>Rating players by points per 100 possessions gives <b>−0.28</b> [−0.88, 0.33]: the estimate is near zero, but the range cannot rule out a small positive effect. Game Score, which leans heavily on scoring, does worse than PIR (${fmt(D["GS-PIR"][0],2)}); NBA Efficiency does slightly better (${fmt(D["EFF-PIR"][0],2)}).</p></div>
    </div></section>
   <section><h2>What each event is worth</h2>
+   <p class="headline sm">A missed shot costs more, and a steal or a turnover counts for much more, than PIR thinks.</p>
    <div class="card"><div class="legend"><span><i style="background:var(--box)"></i>Learned from the data</span><span><i style="background:var(--pir)"></i>PIR, rescaled to the same units</span></div><div id="c-w" class="plot"></div>
    <p class="cap">Value of one event in points of team margin, from a regression of 15 box-score rates on players' on-court impact (players with 3,000+ possessions). PIR's +1/−1/+2/+3 are multiplied by one common factor so both sets sit on the same scale.</p><p class="cap htr"><b>How to read:</b> Each pair of bars = the value of one event in points of team margin. Gold = learned from the data, gray = PIR's values on the same scale.</p></div>
    <div class="prose"><p><b>Missed shots from the field cost more than PIR thinks.</b> A missed two is worth −0.37, while a made two is worth +0.17: a player needs to make roughly two of every three two-pointers just to break even. Steals (+1.15) and turnovers (−0.86) matter far more than PIR's ±1 suggests. Offensive rebounds are worth about zero, and in our weights committing a foul carries no penalty once the other stats are accounted for (a single regression weight, not proof that fouls are harmless).</p></div></section>
@@ -1476,7 +1688,7 @@ function viewHow(){
 Promise.all([fetch("data/core.json").then(r=>r.json()),fetch("data/teams.json").then(r=>r.json())]).then(([c,t])=>{
   c.players.forEach(p=>p.name=fixName(p.name)); t.forEach(x=>x.name=fixName(x.name)); Object.keys(c.teamnames).forEach(k=>c.teamnames[k]=fixName(c.teamnames[k]));
   CORE=c; TEAMS=t; c.players.forEach(p=>BYKEY[p.k]=p);
-  const GO={}; HUBS.forEach(([k,t,L])=>L.forEach(([r,l])=>{GO["Page: "+(l==="All questions"?"Analysis":l==="This season"?(r==="players26"?"Players 2026–27":"Teams 2026–27"):l==="Career"?"Players, career":l)]=r;})); QA.forEach(([q,a,r])=>{GO["Page: "+q]=r;});
+  const GO={}; HUBS.forEach(([k,t,L])=>L.forEach(([r,l])=>{GO["Page: "+(l==="All questions"?"Analysis":l==="This season"?(r==="players26"?"Players 2026–27":"Teams 2026–27"):l==="Career"?"Players, career":l==="Guide"?"How Beyond PIR works":l)]=r;})); QA.forEach(([q,a,r])=>{GO["Page: "+q]=r;}); GO["Page: Start here"]="about~sec:start"; GO["Page: The method"]="about~sec:method";
   const last={}; t.forEach(x=>{if(!last[x.name]||x.s>last[x.name].s) last[x.name]=x;}); Object.values(last).forEach(x=>{GO["Team: "+x.name]=`t-${x.s}-${x.t}`;});
   const fill=()=>{document.getElementById("plist").innerHTML=[...Object.keys(GO).filter(k=>k.startsWith("Page: ")),...Object.keys(GO).filter(k=>k.startsWith("Team: ")).sort(),...c.players.filter(p=>p.poss>=1000).map(p=>p.name)].map(v=>`<option value="${esc(v)}">`).join("");};
   fill(); getJ("season2026.json").then(S=>{S.teams.forEach(x=>{GO["Team: "+fixName(x.name)]="t26-"+x.t;}); fill();}).catch(()=>{});
