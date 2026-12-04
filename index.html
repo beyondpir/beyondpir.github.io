@@ -110,7 +110,7 @@ details summary{cursor:pointer;font-weight:600}
 nav.top .modebtn{all:unset;cursor:pointer;display:inline-flex;border:1px solid #22324d;border-radius:999px;overflow:hidden;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;flex:none}nav.top .modebtn span{padding:6px 10px;color:#9fb0c6}nav.top .modebtn span.on{background:#f4f1ea;color:#0c1726}
 .sh-mode{display:flex;align-items:center;gap:8px;margin:12px 0 4px}.sh-mode span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-right:4px}.sh-mode button{all:unset;cursor:pointer;padding:7px 14px;border:1px solid #22324d;border-radius:999px;color:#9fb0c6;font-size:14px}.sh-mode button.on{background:#f4f1ea;color:#0c1726}
 @media (max-width:900px){nav.top .modebtn{display:none}}
-html[data-mode="simple"] .dcol{display:none}#f4-cl,#f4-up{overflow-x:auto;max-width:100%}.headline.sm{font-size:18px;margin:2px 0 10px}
+html[data-mode="simple"] .dcol{display:none}#f4-cl,#f4-up{overflow-x:auto;max-width:100%}.stripfit svg{max-width:100%;height:auto}#f4-cl table,#f4-up table{width:100%}#f4-cl td,#f4-up td,#f4-cl th,#f4-up th{white-space:normal}.headline.sm{font-size:18px;margin:2px 0 10px}
 details.minfo{margin-top:10px;border:0;padding:0;background:none;max-width:none}details.minfo summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
 .headline{font:600 22px/1.3 var(--display);letter-spacing:.01em;margin:4px 0 14px;color:var(--ink);max-width:760px}@media (max-width:600px){.headline{font-size:19px}}
 .takeaway{font-size:17px;font-weight:600;line-height:1.45;margin:2px 0 12px;color:var(--ink);max-width:760px}.takeaway .tk{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
@@ -402,7 +402,7 @@ function viewHome(){
 `;
   {const el=document.getElementById("c-met"), M=CORE.metrics, g=n=>M.find(m=>/^Learned box/.test(m.m)&&n==="b"||/^PIR/.test(m.m)&&n==="p"||/^Points/.test(m.m)&&n==="t");
    const R=[{l:"Our rating",v:g("b").v,w:"best",c:css("--accent")},{l:"PIR",v:g("p").v,w:"about half",c:css("--pir")},{l:"Points scored",v:Math.max(0,g("t").v),w:"no link",c:css("--pir")}];
-   const simple=()=>Plot.plot({width:W(el),height:170,marginLeft:W(el)<500?110:130,marginRight:90,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,2.1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
+   const simple=()=>Plot.plot({width:W(el),height:170,marginLeft:mlFor(R.map(r=>r.l),8.6),marginRight:90,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,2.1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
      marks:[Plot.barX(R,{y:"l",x:"v",fill:"c",insetTop:6,insetBottom:6}),Plot.text(R,{y:"l",x:"v",text:"w",dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:700,fontSize:14})]});
    const detail=()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent)"></i>Built in this project</span><span><i style="background:var(--pir)"></i>Existing formulas</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";metricsChart(pe,true);pe.style.width="";return d;};
    twoView(el,simple,detail,document.getElementById("cap-met"),`Longer bar = when a coach plays the five this rating likes, that five really wins its minutes by more.`,
@@ -658,7 +658,7 @@ async function viewDist(){
     const trM=tr.length?[Plot.line(tr,{x:"s",y:f,stroke:css("--accent"),strokeWidth:2.5}),Plot.dot(tr,{x:"s",y:f,fill:css("--accent"),r:5}),Plot.tip(tr,Plot.pointer({x:"s",y:f,title:d=>`${d.name}\n${season(d.s)}: ${d[f].toFixed(1)}`}))]:[];
     const Q=d3.groups(rows,d=>d.s).map(([s,a])=>{const v=a.map(d=>d[f]).sort(d3.ascending);return {s,q10:d3.quantileSorted(v,.1),q25:d3.quantileSorted(v,.25),q50:d3.quantileSorted(v,.5),q75:d3.quantileSorted(v,.75),q90:d3.quantileSorted(v,.9),n:v.length};}).sort((a,b)=>a.s-b.s);
     const who_=D===PS?"players":"teams", xo={label:null,tickFormat:s=>W(el)<620?("'"+String(s+1).slice(2)):season(s),tickRotate:W(el)<620?0:-35};
-    twoView(el,()=>Plot.plot({width:W(el),height:400,marginBottom:W(el)<620?36:64,marginRight:16,style:sty(),x:{...xo,ticks:Q.map(d=>d.s),domain:d3.extent(Q,d=>d.s)},y:{label:"↑ "+lab.split(": ")[1],grid:true},
+    twoView(el,()=>Plot.plot({width:W(el),height:400,marginBottom:W(el)<620?36:64,marginRight:16,marginLeft:48,style:sty(),x:{...xo,ticks:Q.map(d=>d.s),domain:d3.extent(Q,d=>d.s)},y:{label:"↑ "+lab.split(": ")[1],grid:true},
        marks:[Plot.areaY(Q,{x:"s",y1:"q10",y2:"q90",fill:css("--muted"),fillOpacity:.14}),Plot.areaY(Q,{x:"s",y1:"q25",y2:"q75",fill:css("--muted"),fillOpacity:.26}),
          Plot.lineY(Q,{x:"s",y:"q50",stroke:css("--muted"),strokeWidth:2}),
          Plot.text(Q.slice(-1),{x:"s",y:"q50",text:()=>"median",dx:4,dy:-8,textAnchor:"end",fill:css("--muted"),fontSize:10}),
@@ -705,7 +705,7 @@ function viewStart(){
    <p class="prose lede" style="margin-top:6px">This site rates EuroLeague players from 2008–09 to 2025–26 using every possession: who was on the floor, and how many points each side scored. The question behind everything is simple: <b>when he plays, does his team outscore the opponent?</b></p></section>
   <section><h2>Three numbers to know</h2><div class="grid3">
    <div class="card"><h3>On-court impact</h3><div class="stat"><b>${T?fmt(T.net):"+7.8"}</b><span>Walter Tavares</span></div><p>How many points per 100 possessions (about a game and a half) his team gains with him on the floor, compared with an average regular, after accounting for the other nine players. Zero = average.</p></div>
-   <div class="card"><h3>Range</h3><div style="margin:10px 0">${T?strip(T,220,18):""}</div><p>How sure we are. Darker = more likely. Lots of minutes give a narrow range; few minutes give a wide one. Players whose whole range sits above (or below) zero are tagged <span class="tag t-cu">Clearly above average</span> (or below).</p></div>
+   <div class="card"><h3>Range</h3><div style="margin:10px 0" class="stripfit">${T?strip(T,220,18):""}</div><p>How sure we are. Darker = more likely. Lots of minutes give a narrow range; few minutes give a wide one. Players whose whole range sits above (or below) zero are tagged <span class="tag t-cu">Clearly above average</span> (or below).</p></div>
    <div class="card"><h3>Learned box score</h3><div class="stat"><b>+0.99</b><span>better than PIR at telling which lineups win</span></div><p>The same events as PIR (points, rebounds, assists, turnovers…), but each one is worth what the data says it is worth, not a fixed +1 or −1. For example, a missed two costs more than PIR thinks.</p></div></div></section>
   <section><h2>Why not just use PIR?</h2><p class="prose">PIR counts the right things but weighs them wrongly, and it ignores everything that never reaches the box score: screens, spacing, defensive positioning. When a coach puts a five on the floor that PIR likes, it does not outscore the opponent by much more than other fives. The learned box score and the on-court impact do better. <a href="#metrics">See the test →</a></p></section>
   <section><h2>Where to go next</h2><div class="doors" style="margin-top:6px">
@@ -762,7 +762,7 @@ async function viewGiants(){
    const panel=(title,rows,stack)=>{const c=document.createElement("div");c.className="card";c.innerHTML=`<h3 style="font-size:15px">${title}</h3><div class="plot"></div>`;box.appendChild(c);const el=c.querySelector(".plot"),w=W(el);
      const R=rows.slice().sort((a,b)=>b.v-a.v||b.all-a.all||b.fin-a.fin||a.name.localeCompare(b.name)), lab=r=>cut(r.name,w<330?16:22);
      const parts=stack?R.flatMap(r=>[{name:r.name,lab:lab(r),e:"FIBA",x1:0,x2:r.tf,n:r.tf},{name:r.name,lab:lab(r),e:"EL",x1:r.tf,x2:r.tf+r.te,n:r.te}]).filter(p=>p.n>0):R.map(r=>({name:r.name,lab:lab(r),e:r.era,x1:0,x2:r.v,n:r.v}));
-     el.replaceChildren(Plot.plot({width:w,height:R.length*21+40,marginLeft:mlFor(R.map(lab),6.4),marginRight:24,marginTop:4,marginBottom:28,style:sty(),
+     el.replaceChildren(Plot.plot({width:w,height:R.length*21+40,marginLeft:mlFor(R.map(lab),7.4),marginRight:24,marginTop:4,marginBottom:28,style:sty(),
        x:{domain:[0,X],grid:true,label:null,ticks:[0,2,4,6,8,10]},y:{domain:R.map(lab),label:null,padding:.18},
        marks:[Plot.barX(parts,{y:"lab",x1:"x1",x2:"x2",fill:css("--accent"),fillOpacity:d=>d.e==="FIBA"?.4:1,insetRight:.5}),
          Plot.text(R,{y:lab,x:"v",text:"v",dx:6,textAnchor:"start",fill:css("--ink"),fontSize:11}),
@@ -967,7 +967,7 @@ async function viewPlayer(k){
       Plot.tip(wf,Plot.pointerY({x:"v",y:"e",title:r=>`${r.e}\n${r.k}: ${fmt(r.v,2)}`}))]}));return dv;};
   twoView(el2,wfSimple,wfDetail,document.getElementById("cap-wf"),`His whole box score in points per 100 possessions compared with an average regular: first with the learned values, then with PIR's.`,`Each event separately.`);
   const el3=document.getElementById("c-arc"), arc=(d.arc||[]).map(([s,v,sd,n])=>({s,v,lo:v-1.645*sd,hi:v+1.645*sd,n}));
-  if(arc.length) twoView(el3,()=>Plot.plot({width:W(el3),height:200,marginBottom:36,marginRight:30,style:sty(),
+  if(arc.length) twoView(el3,()=>Plot.plot({width:W(el3),height:200,marginBottom:36,marginRight:30,marginLeft:64,style:sty(),
     x:{label:null,tickFormat:x=>season(x),ticks:arc.map(a=>a.s)},y:{grid:true,label:null,ticks:[0],tickFormat:()=>"average"},
     marks:[Plot.ruleY([0],{stroke:css("--muted"),strokeWidth:1.5}),Plot.lineY(arc,{x:"s",y:"v",stroke:css("--box"),strokeOpacity:.5}),Plot.dot(arc,{x:"s",y:"v",fill:d=>d.v>=0?css("--box"):css("--down"),r:5})]}),()=>Plot.plot({width:W(el3),height:230,marginBottom:40,marginRight:30,style:sty(),
     x:{label:"season →",tickFormat:x=>season(x),ticks:arc.map(a=>a.s)},y:{grid:true,label:"↑ per 100 vs average"},
@@ -1085,7 +1085,7 @@ async function viewTeams(){
     paceNet(document.getElementById("c-pn"),rows.map(t=>({...t,pace:(E.team[`${t.s}_${t.t}`]||{}).pace})).filter(t=>t.pace));
     const el=document.getElementById("c-tw");
     twoView(el,()=>{const w=W(el),nar=w<620,lab=t=>nar?t.t:cut(t.name);
-      return Plot.plot({width:w,height:rows.length*26+20,marginLeft:nar?52:mlFor(rows.map(lab),7),marginRight:50,marginTop:4,marginBottom:10,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[0,d3.max(rows,t=>t.gp)]},y:{domain:rows.map(lab),label:null,tickSize:0,padding:.15},
+      return Plot.plot({width:w,height:rows.length*26+20,marginLeft:nar?56:mlFor(rows.map(lab),8.2),marginRight:50,marginTop:4,marginBottom:10,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[0,d3.max(rows,t=>t.gp)]},y:{domain:rows.map(lab),label:null,tickSize:0,padding:.15},
         marks:[Plot.barX(rows,{y:lab,x:"w",fill:css("--accent")}),Plot.text(rows,{y:lab,x:"w",text:t=>`${t.w}–${t.gp-t.w}`,dx:6,textAnchor:"start",fill:css("--ink"),fontSize:12})]});},
       ()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent);opacity:.4"></i>Expected wins</span><span><i style="background:var(--accent)"></i>Actual wins</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";winsChart(pe,rows);pe.style.width="";return d;},
       document.getElementById("cap-tw"),`Regular-season wins, best first.`,`<b>How to read:</b> Faded orange bar = wins expected from points scored and allowed. Solid orange bar = actual wins. The gap is the part of the record that points scored and allowed do not explain; for most teams it does not carry over to the next season.`);
@@ -1223,8 +1223,8 @@ function viewFT(){
     <li>Ranges: 2,000 bootstrap samples, resampling players (all their seasons together).</li>
     <li>Rule written before the run: "confirmed" if the within-season difference is above zero across its whole 95% range and the season-to-season difference is also positive.</li></ul></details></section>`;
   const el=document.getElementById("ft-c"), nw=W(el)<560;
-  const ftSimple=()=>{const R=[["Fouls drawn",A.M2_rv_per100[0]],["Getting to the line",A.M1_fta_per100[0]],["Shooting accuracy",A.M5_efg[0]],["Three-point %",A.M6[0]]].map(([l,v])=>({l,v,w:v>=0.65?"repeats a lot":v>=0.3?"repeats somewhat":"barely repeats"}));
-    return Plot.plot({width:W(el),height:200,marginLeft:nw?130:160,marginRight:130,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
+  const ftSimple=()=>{const R=[["Fouls drawn",A.M2_rv_per100[0]],["Getting to the line",A.M1_fta_per100[0]],["Shooting accuracy",A.M5_efg[0]],["Three-point %",A.M6[0]]].map(([l,v])=>({l,v,w:nw?(v>=0.65?"a lot":v>=0.3?"somewhat":"barely"):(v>=0.65?"repeats a lot":v>=0.3?"repeats somewhat":"barely repeats")}));
+    return Plot.plot({width:W(el),height:200,marginLeft:mlFor(R.map(r=>r.l),8.6),marginRight:nw?90:150,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
       marks:[Plot.barX(R,{y:"l",x:"v",fill:r=>r.v>=0.65?css("--accent"):css("--pir"),insetTop:6,insetBottom:6}),Plot.text(R,{y:"l",x:"v",text:"w",dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:700})]});};
   const M=[["M2_rv_per100","Fouls drawn per 100"],["M1_fta_per100","Free-throw attempts per 100"],["M3_ftpts_per100","Free-throw points per 100"],["M7_shotpts_per100","Points from shots per 100"],["M4_ft_pct","Free-throw %"],["M5_efg","Shooting accuracy (eFG%)"]];
   const rows=[]; M.forEach(([k,l])=>{rows.push({m:l,s:"A",v:A[k][0],lo:A[k][1],hi:A[k][2]});rows.push({m:l,s:"B",v:B[k][0],lo:B[k][1],hi:B[k][2]});});
@@ -1371,7 +1371,7 @@ async function viewSeason(){
   <section><div id="lock13"></div><p class="cap" style="margin-top:10px">How the player ratings will be judged at the end of the season: <a href="#locked">the locked test →</a></p></section>`;
   const el=document.getElementById("c-s26");
   twoView(el,()=>{const w=W(el),nar=w<620,lab=t=>nar?t.t:cut(t.name),R=rows.slice().sort((a,b)=>b.w-a.w||b.mpg-a.mpg);
-      return Plot.plot({width:w,height:R.length*26+20,marginLeft:nar?52:mlFor(R.map(lab),7),marginRight:50,marginTop:4,marginBottom:10,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[0,d3.max(R,t=>t.gp)]},y:{domain:R.map(lab),label:null,tickSize:0,padding:.15},
+      return Plot.plot({width:w,height:R.length*26+20,marginLeft:nar?56:mlFor(R.map(lab),8.2),marginRight:50,marginTop:4,marginBottom:10,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[0,d3.max(R,t=>t.gp)]},y:{domain:R.map(lab),label:null,tickSize:0,padding:.15},
         marks:[Plot.barX(R,{y:lab,x:"w",fill:css("--accent")}),Plot.text(R,{y:lab,x:"w",text:t=>`${t.w}–${t.gp-t.w}`,dx:6,textAnchor:"start",fill:css("--ink"),fontSize:12})]});},
     ()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent);opacity:.4"></i>Expected wins</span><span><i style="background:var(--accent)"></i>Actual wins</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";winsChart(pe,rows);pe.style.width="";return d;},
     document.getElementById("cap-s26"),`Wins so far, best first.`,`<b>How to read:</b> Faded orange bar = wins expected from points scored and allowed, solid orange bar = actual wins.`);
@@ -1588,17 +1588,17 @@ async function viewTavDia(){
     document.getElementById("td-cap"),`Dot = our best estimate; shaded part = how sure we are. The more the two shaded parts overlap, the less sure we can be who is ahead.`,`On-court impact with 90% range. Ranks among 615 regulars (90% range): ${esc(T.name)} ${T.r5}–${T.r95}, ${esc(D.name)} ${D.r5}–${D.r95}. Chance that Tavares is ahead ≈ ${Math.round(100*pT)}% (normal approximation, independence assumed).`);}
   // offense/defense
   {const el=document.getElementById("td-od"), R=[{p:sur(T),k:"Offense",v:T.off,c:col.T},{p:sur(T),k:"Defense",v:T.def,c:col.T},{p:sur(D),k:"Offense",v:D.off,c:col.D},{p:sur(D),k:"Defense",v:D.def,c:col.D}];
-   el.replaceChildren(Plot.plot({width:W(el),height:190,marginLeft:W(el)<500?110:140,marginRight:60,marginBottom:20,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[Math.min(0,d3.min(R,r=>r.v))-.5,7.5]},y:{domain:R.map(r=>r.p+" · "+r.k),label:null,tickSize:0},
+   el.replaceChildren(Plot.plot({width:W(el),height:190,marginLeft:mlFor(R.map(r=>r.p+" · "+r.k),8.4),marginRight:60,marginBottom:20,style:{...sty(),fontSize:"13px"},x:{axis:null,domain:[Math.min(0,d3.min(R,r=>r.v))-.5,7.5]},y:{domain:R.map(r=>r.p+" · "+r.k),label:null,tickSize:0},
      marks:[Plot.ruleX([0],{stroke:css("--muted")}),Plot.barX(R,{y:r=>r.p+" · "+r.k,x:"v",fill:"c",insetTop:4,insetBottom:4}),Plot.text(R,{y:r=>r.p+" · "+r.k,x:"v",text:r=>fmt(r.v),dx:6,textAnchor:"start",fill:css("--ink"),fontWeight:700})]}));}
   // role
-  {const el=document.getElementById("td-role"), ST=[["pts","Points"],["ast","Assists"],["stl","Steals"],["blk","Blocks"],["dreb","Defensive rebounds"],["ts","True shooting"],["tov","Turnovers (fewer = better)"]];
+  {const el=document.getElementById("td-role"), nw0=W(el)<500, ST=[["pts","Points"],["ast","Assists"],["stl","Steals"],["blk","Blocks"],["dreb",nw0?"Def. rebounds":"Defensive rebounds"],["ts","True shooting"],["tov",nw0?"Few turnovers":"Turnovers (fewer = better)"]];
    const R=ST.flatMap(([c,l])=>[[T,dT,"T"],[D,dD,"D"]].map(([p,d,w])=>({l,w,who:p.name,q:c==="tov"?100-d.q[ix(c)]:d.q[ix(c)]})));
-   el.replaceChildren(Plot.plot({width:W(el),height:ST.length*44+30,marginLeft:W(el)<500?120:170,marginRight:40,marginBottom:24,style:{...sty(),fontSize:"13px"},x:{domain:[0,100],ticks:[0,50,100],label:null,tickFormat:d=>d===50?"50th":d===100?"100th":"0"},fy:{domain:ST.map(x=>x[1]),label:null},y:{domain:["T","D"],axis:null},
+   el.replaceChildren(Plot.plot({width:W(el),height:ST.length*44+30,marginLeft:mlFor(ST.map(x=>x[1]),8.4),marginRight:40,marginBottom:24,style:{...sty(),fontSize:"13px"},x:{domain:[0,100],ticks:[0,50,100],label:null,tickFormat:d=>d===50?"50th":d===100?"100th":"0"},fy:{domain:ST.map(x=>x[1]),label:null},y:{domain:["T","D"],axis:null},
      marks:[Plot.ruleX([50],{stroke:css("--muted"),strokeDasharray:"3,3"}),Plot.barX(R,{fy:"l",y:"w",x:"q",fill:r=>r.w==="T"?col.T:col.D,insetTop:2,insetBottom:2}),Plot.text(R,{fy:"l",y:"w",x:"q",text:r=>ord(Math.round(r.q)),dx:5,textAnchor:"start",fill:css("--ink"),fontSize:11}),
        Plot.tip(R,Plot.pointerY({fy:"l",y:"w",x:"q",title:r=>`${r.who}\n${r.l}: ${ord(Math.round(r.q))} percentile`}))]}));}
   // arc
   {const el=document.getElementById("td-arc"), A=[...(dT.arc||[]).map(a=>({s:a[0],v:a[1],w:"T"})),...(dD.arc||[]).map(a=>({s:a[0],v:a[1],w:"D"}))];
-   el.replaceChildren(Plot.plot({width:W(el),height:230,marginBottom:36,marginRight:20,style:sty(),x:{tickFormat:x=>season(x),ticks:[2008,2011,2014,2017,2020,2023,2025],label:null},y:{grid:true,label:null,ticks:[0],tickFormat:()=>"average"},
+   el.replaceChildren(Plot.plot({width:W(el),height:230,marginBottom:36,marginRight:36,marginLeft:64,style:sty(),x:{tickFormat:x=>season(x),ticks:[2008,2011,2014,2017,2020,2023,2025],label:null},y:{grid:true,label:null,ticks:[0],tickFormat:()=>"average"},
      marks:[Plot.ruleY([0],{stroke:css("--muted"),strokeWidth:1.5}),Plot.lineY(A,{x:"s",y:"v",z:"w",stroke:d=>d.w==="T"?col.T:col.D,strokeOpacity:.6}),Plot.dot(A,{x:"s",y:"v",fill:d=>d.w==="T"?col.T:col.D,r:5}),
        Plot.tip(A,Plot.pointerX({x:"s",y:"v",title:d=>`${d.w==="T"?T.name:D.name}, ${season(d.s)}: ${fmt(d.v,2)} per 100`}))]}));}
   getJ("awards.json").then(A=>{const a=document.getElementById("td-aT"), b=document.getElementById("td-aD"); if(a) a.innerHTML=awardSummary(A.p[T.k],false)||"—"; if(b) b.innerHTML=awardSummary(A.p[D.k],false)||"—";});
