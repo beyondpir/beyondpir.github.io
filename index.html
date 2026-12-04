@@ -239,14 +239,14 @@ function strip(p,w=120,h=14){ // shaded 50/80/95 strip, normal approx from 90% r
 
 // ---------------- routing
 const goAbout=sec=>()=>{history.replaceState(null,"","#about~sec:"+sec); QP=parseQP("sec:"+sec); return viewAbout();};
-const routes={"best-five":viewBestFive,"tavares-diamantidis":viewTavDia,about:viewAbout,start:goAbout("start"),metrics:goAbout("evidence"),how:goAbout("method"),players26:viewPlayers26,analysis:viewAnalysis,home:viewHome,players:viewPlayers,teams:viewTeams,league:viewLeague,clutch:viewClutch,ft:viewFT,season:viewSeason,tried:viewTried,glossary:viewGlossary,build:viewBuild,explore:viewExplore,dist:viewDist,awards:viewAwards,giants:viewGiants,games:viewGames26,teams26:viewTeams26,locked:viewLocked,mvp:viewMVP};
+const routes={"all-decade":viewAllDecade,"best-five":viewBestFive,"tavares-diamantidis":viewTavDia,about:viewAbout,start:goAbout("start"),metrics:goAbout("evidence"),how:goAbout("method"),players26:viewPlayers26,analysis:viewAnalysis,home:viewHome,players:viewPlayers,teams:viewTeams,league:viewLeague,clutch:viewClutch,ft:viewFT,season:viewSeason,tried:viewTried,glossary:viewGlossary,build:viewBuild,explore:viewExplore,dist:viewDist,awards:viewAwards,giants:viewGiants,games:viewGames26,teams26:viewTeams26,locked:viewLocked,mvp:viewMVP};
 
 const HUBS=[
  ["season","Season 2026–27",[["season","Standings & chances"],["mvp","MVP ladder"],["locked","The locked test"]],/^(season|mvp|locked)$/],
  ["players","Players",[["players26","This season"],["players","Career"],["vs","Compare"],["explore","Explore"],["dist","Distributions"]],/^(players26|players|p-.*|vs|vs-.*|explore|dist)$/],
  ["teams","Teams",[["teams26","This season"],["teams","Team seasons 2008–26"],["giants","Champions & contenders"],["awards","Awards vs ratings"]],/^(teams26|t26-.*|teams|t-\d.*|giants|awards)$/],
  ["games","Games",[["games","2026–27 games"]],/^(games|g26-.*)$/],
- ["analysis","Analysis",[["analysis","All questions"],["tavares-diamantidis","Tavares or Diamantidis"],["best-five","Best five"],["clutch","Clutch"],["ft","Free throws"],["league","League trends"]],/^(analysis|tavares-diamantidis|best-five|clutch|ft|league)$/],
+ ["analysis","Analysis",[["analysis","All questions"],["tavares-diamantidis","Tavares or Diamantidis"],["best-five","Best five"],["all-decade","All-Decade 2010s"],["clutch","Clutch"],["ft","Free throws"],["league","League trends"]],/^(analysis|tavares-diamantidis|best-five|all-decade|clutch|ft|league)$/],
  ["about","About",[["about","Guide"],["build","Make your own PIR"],["tried","What we tried"],["glossary","Glossary"]],/^(about|start|metrics|build|how|tried|glossary)$/]];
 const hubOf=h=>HUBS.find(H=>H[3].test(h));
 function hubPills(h){const H=hubOf(h); if(!H||H[2].length<2||!H[2].some(([r])=>r===h)) return "";
@@ -254,6 +254,7 @@ function hubPills(h){const H=hubOf(h); if(!H||H[2].length<2||!H[2].some(([r])=>r
 function hubLinks(){return HUBS.map(([k,t,L])=>`<div><b>${t}</b>${L.map(([r,l])=>`<a href="#${r}">${l}</a>`).join("")}</div>`).join("");}
 const QA=[
  ["Tavares or Diamantidis: who helped his team more?","The top two of our ratings since 2008, in two very different ways.","tavares-diamantidis"],
+ ["Our All-Decade team, 2010–2020","Ten players chosen by on-court impact in the 2010s, next to the official team.","all-decade"],
  ["The best five that played together","The best five-man units since 2008–09, by our estimate.","best-five"],
  ["Is “clutch” a skill?","No sign that it repeats from one season to the next.","clutch"],
  ["Free throws: what is skill, what is luck?","Getting to the line repeats far more than shooting accuracy.","ft"],
@@ -1491,6 +1492,30 @@ async function viewPlayers26(){const [P,Sx]=await Promise.all([getJ("players2026
   document.getElementById("p26t").addEventListener("change",e=>{tf=e.target.value; setQP({s:sk!=="pts_eb"?sk:null,mp:mp!==200?mp:null,t:tf||null}); draw();});
   document.getElementById("p26q").addEventListener("input",e=>{q=deacc(e.target.value.trim()); draw();});
   draw();}
+
+async function viewAllDecade(){
+  const X=await getJ("decade2010.json"), R=Object.fromEntries(X.rows.map(r=>[r[0],{k:r[0],raw:r[1],role:r[2],net:r[3],lo:r[4],hi:r[5],poss:r[6],rk:r[7]}]));
+  const nm=k=>BYKEY[k]?BYKEY[k].name:(R[k]?R[k].raw.split(",").reverse().map(w=>w.trim().toLowerCase().replace(/(^|[ -])\S/g,c=>c.toUpperCase())).join(" "):k);
+  const lk=k=>BYKEY[k]?`<a href="#p-${k}">${esc(nm(k))}</a>`:esc(nm(k)), off=new Set(X.official), ours=[...X.teams["First team"],...X.teams["Second team"]], both=ours.filter(k=>off.has(k));
+  const card=(k)=>{const r=R[k]; return `<div class="card" style="margin:0"><span class="tag t-ct">${r.role}</span>${off.has(k)?` <span class="tag t-cu">Official All-Decade</span>`:""}<div style="margin-top:6px;font-size:18px;font-weight:600">${lk(k)}</div><div style="margin:6px 0">${strip(r,170,14)}</div><span class="cap">${fmt(r.net)} per 100 possessions · ${ord(r.rk)} of ${X.n_elig}</span></div>`;};
+  app.innerHTML=`<section><div class="kicker">Analysis · 2010–11 to 2019–20</div><h2>Our All-Decade team, 2010–2020</h2>
+   <p class="headline">Our team shares ${both.length===1?"one player":both.length+" players"} with the official All-Decade team${both.length?`: ${both.map(nm).map(esc).join(", ")}`:""}. ${(()=>{const n=X.official.filter(k=>R[k]&&R[k].rk>30).length; const W=["None","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"]; return `${W[n]||n} of the official ten rank outside our top 30 for the decade.`;})()}</p>
+   <p class="prose">Ten players, two fives (two guards, two forwards and a big each), chosen only by on-court impact <b>during the decade</b>: how much better their teams did with them on the floor, after accounting for the other nine players. Rule written down before the numbers were run.</p>
+   <h3 style="margin-top:18px">First team</h3><div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${X.teams["First team"].map(card).join("")}</div>
+   <h3 style="margin-top:18px">Second team</h3><div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${X.teams["Second team"].map(card).join("")}</div>
+   <p class="cap" style="margin-top:8px">The bar shows how sure we are (darker = more likely); the line in it is the average player.</p></section>
+  <section><h2>The official team, by our numbers</h2>
+   <p class="headline sm">Where the official All-Decade players rank among the ${X.n_elig} regulars of the decade (3,000+ possessions), by on-court impact.</p>
+   <div class="tablewrap"><table><thead><tr><th class="l">Player</th><th class="l">Role (from stats)</th><th>Rank</th><th>On-court impact</th><th class="l dcol">Range (90%)</th></tr></thead><tbody>
+   ${X.official.filter(k=>R[k]).sort((a,b)=>R[a].rk-R[b].rk).map(k=>{const r=R[k];return `<tr><td class="l">${lk(k)}</td><td class="l">${r.role}</td><td class="mono">${ord(r.rk)}</td><td class="mono"><b>${fmt(r.net)}</b></td><td class="l dcol">${fmt(r.lo)} to ${fmt(r.hi)}</td></tr>`;}).join("")}</tbody></table></div>
+   <p class="cap">The official team was voted on, and voters weigh points, titles and fame. Our list asks one narrower question: did the team do better with him on the floor?</p></section>
+  <section><h2>Top 30 of the decade</h2>${minfo("Show the list",`<div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Player</th><th class="l">Role</th><th>Impact</th><th class="l">Range</th><th>Possessions</th></tr></thead><tbody>${X.rows.filter(r=>r[7]<=30).sort((a,b)=>a[7]-b[7]).map(r=>`<tr><td class="mono">${r[7]}</td><td class="l">${lk(r[0])}${off.has(r[0])?" ★":""}</td><td class="l">${r[2]}</td><td class="mono">${fmt(r[3])}</td><td class="l">${strip({net:r[3],lo:r[4],hi:r[5]})}</td><td class="mono">${r[6].toLocaleString("en")}</td></tr>`).join("")}</tbody></table></div><p class="cap">★ = official All-Decade.</p>`)}</section>
+  <section><h2>What this does not say</h2><div class="prose"><ul>
+   <li><b>Not "the ten best players".</b> It is one number, on-court impact, and the ranges overlap a lot: near the cut, the order is uncertain.</li>
+   <li><b>Only what happened inside the decade.</b> A player's seasons before 2010–11 or after 2019–20 do not count, and players with fewer than 3,000 possessions in the decade are left out. 2019–20 was cut short.</li>
+   <li><b>Roles come from the stats</b> (assists against rebounds and blocks), not official positions, so a few players may look misplaced.</li>
+   <li>Same model as the rest of the site, refitted on the decade's possessions only; a check first confirmed that the same code reproduces the site's ratings exactly.</li></ul></div></section>`;
+}
 
 async function viewBestFive(){
   const L=await getJ("lineups.json");
