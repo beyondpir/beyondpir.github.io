@@ -107,7 +107,7 @@ td.mono{font-family:var(--mono)}
 .teamgrid a span{font-size:12.5px;color:var(--muted)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0;max-width:780px}
 details summary{cursor:pointer;font-weight:600}
-.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}.qcard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);margin:0}.qcard h3{margin:0 0 6px}.qcard .go{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600;font-size:14px}.qcard:hover{border-color:var(--accent)}nav.hubtabs{margin:18px 0 0}#app h2,#app h3{scroll-margin-top:84px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}.qcard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);margin:0}.qcard h3{margin:0 0 6px}.qcard .go{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600;font-size:14px}.qcard:hover{border-color:var(--accent)}nav.hubtabs{margin:18px 0 0}#app h2,#app h3{scroll-margin-top:84px}@media (max-width:620px){#p26tb th,#p26tb td{padding-left:6px;padding-right:6px}}
 .smap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:0 0 22px}.smap b{display:block;font:700 14px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin-bottom:6px}.smap a{display:block;color:var(--muted);text-decoration:none;padding:2px 0}.smap a:hover{color:var(--accent)}@media (max-width:1100px){.smap{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:600px){.smap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;margin-top:30px}
 .plot svg{overflow:visible;max-width:100%;height:auto}
@@ -153,7 +153,7 @@ nav.top details.more{background:none;border:0;padding:0;margin:0;max-width:none}
     <a class="brand" href="#home"><svg class="ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 1v22M1 12h22M4.2 4.2c3.5 3.2 3.5 12.4 0 15.6M19.8 4.2c-3.5 3.2-3.5 12.4 0 15.6"/></svg>Beyond PIR</a>
     <div class="links">
     <a class="l" data-hub="season" href="#season">Season</a>
-    <a class="l" data-hub="players" href="#players">Players</a>
+    <a class="l" data-hub="players" href="#players26">Players</a>
     <a class="l" data-hub="teams" href="#teams26">Teams</a>
     <a class="l" data-hub="games" href="#games">Games</a>
     <a class="l" data-hub="analysis" href="#analysis">Analysis</a>
@@ -164,7 +164,7 @@ nav.top details.more{background:none;border:0;padding:0;margin:0;max-width:none}
     <datalist id="plist"></datalist>
   </div>
 </nav>
-<div class="tabbar" aria-label="Sections"><a href="#season" data-hub="season">Season</a><a href="#players" data-hub="players">Players</a><a href="#teams26" data-hub="teams">Teams</a><a href="#games" data-hub="games">Games</a><button id="tbm" aria-expanded="false">More</button></div>
+<div class="tabbar" aria-label="Sections"><a href="#season" data-hub="season">Season</a><a href="#players26" data-hub="players">Players</a><a href="#teams26" data-hub="teams">Teams</a><a href="#games" data-hub="games">Games</a><button id="tbm" aria-expanded="false">More</button></div>
 <div class="sheet-bd" id="sheetbd"></div><div class="sheet" id="sheet"><input id="sheetq" type="search" placeholder="Search players, teams, pages" aria-label="Search players, teams and pages" list="plist"><div id="sheetlinks"></div></div>
 <main class="wrap" id="app"><p class="kicker" style="padding:40px 0">Loading data…</p></main>
 <footer><div class="wrap">
@@ -228,11 +228,11 @@ function strip(p,w=120,h=14){ // shaded 50/80/95 strip, normal approx from 90% r
 }
 
 // ---------------- routing
-const routes={analysis:viewAnalysis,home:viewHome,players:viewPlayers,teams:viewTeams,metrics:viewMetrics,how:viewHow,league:viewLeague,clutch:viewClutch,ft:viewFT,season:viewSeason,tried:viewTried,glossary:viewGlossary,build:viewBuild,explore:viewExplore,dist:viewDist,start:viewStart,awards:viewAwards,giants:viewGiants,games:viewGames26,teams26:viewTeams26,locked:viewLocked,mvp:viewMVP};
+const routes={players26:viewPlayers26,analysis:viewAnalysis,home:viewHome,players:viewPlayers,teams:viewTeams,metrics:viewMetrics,how:viewHow,league:viewLeague,clutch:viewClutch,ft:viewFT,season:viewSeason,tried:viewTried,glossary:viewGlossary,build:viewBuild,explore:viewExplore,dist:viewDist,start:viewStart,awards:viewAwards,giants:viewGiants,games:viewGames26,teams26:viewTeams26,locked:viewLocked,mvp:viewMVP};
 
 const HUBS=[
  ["season","Season 2026–27",[["season","Standings & chances"],["mvp","MVP ladder"],["locked","The locked test"]],/^(season|mvp|locked)$/],
- ["players","Players",[["players","All players"],["vs","Compare"],["explore","Explore"],["dist","Distributions"]],/^(players|p-.*|vs|vs-.*|explore|dist)$/],
+ ["players","Players",[["players26","This season"],["players","Career"],["vs","Compare"],["explore","Explore"],["dist","Distributions"]],/^(players26|players|p-.*|vs|vs-.*|explore|dist)$/],
  ["teams","Teams",[["teams26","This season"],["teams","Team seasons 2008–26"],["giants","Champions & contenders"],["awards","Awards vs ratings"]],/^(teams26|t26-.*|teams|t-\d.*|giants|awards)$/],
  ["games","Games",[["games","2026–27 games"]],/^(games|g26-.*)$/],
  ["analysis","Analysis",[["analysis","All questions"],["clutch","Clutch"],["ft","Free throws"],["league","League trends"]],/^(analysis|clutch|ft|league)$/],
@@ -1345,6 +1345,31 @@ function roadSection(box,B,nm){if(!box||!B.live||!B.live.teams[0].stage) return;
      <p class="prose cap" style="margin-top:8px">Read with care: six seasons is a small sample and the check was expected to find a difference only about one time in three, so part of this margin is luck. Teams given 10–25% made the Final Four less often than that (1 of 26). Playoff series (${BB.series.n}): ${BB.series.brier_model.toFixed(3)} against ${BB.series.brier_base.toFixed(3)} for "the team with home court". Title chances alone could not be told apart from the record (${BB.title.brier_model.toFixed(3)} vs ${BB.title.brier_base.toFixed(3)}; only six titles).</p></div>`:""}`;}
 
 // ---- 28 Nov 2026: MVP ladder (Ε10, PROTOCOL_mvp_28Nov.md v4 → ΚΑΛΥΤΕΡΟ: PIR/game + team record) ----
+async function viewPlayers26(){const [P,Sx]=await Promise.all([getJ("players2026.json"),getJ("season2026.json")]);
+  const C=P.cols, ix=Object.fromEntries(C.map((c,i)=>[c,i])), nmT=t=>SHORT[t]||((Sx.teams.find(x=>x.t===t)||{}).name)||t, known=k=>CORE.players.some(p=>p.k===k);
+  const teams=[...new Set(P.rows.map(r=>r[ix.team]))].sort((a,b)=>nmT(a).localeCompare(nmT(b)));
+  let shown=50, sk=QP.get("s")||"pts_eb", sd=-1, mp=+(QP.get("mp")||200), tf=QP.get("t")||"", q="";
+  const nar=innerWidth<620, HIDE=nar?["gp","pos","box","team"]:["box"], COLS=[["name","Player","l"],["team","Team","l"],["gp","Games",""],["pos","Poss.",""],["pirpg",nar?"PIR/g":"PIR / game",""],["box","Raw / 100",""],["box_eb",nar?"Rating":"Rating / 100",""],["pts_eb",nar?"Points":"Points added",""]].filter(c=>!HIDE.includes(c[0]));
+  app.innerHTML=`<section><div class="kicker">After round ${P.rmax} · data through ${new Date(P.asof+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</div><h2>Players 2026–27</h2>
+   <p class="prose">Every player this season, rated by the <b>learned box score</b>: the same box-score events as PIR, with weights learned from on-court impact. <b>Rating / 100</b> = points per 100 possessions above an average regular, pulled toward zero when a player has played little. <b>Points added</b> = rating × possessions / 100, so playing time counts too.</p>
+   <div class="controls"><label>Find <input id="p26q" type="search" placeholder="Player" style="width:170px"></label>
+    <label>Team <select id="p26t"><option value="">All teams</option>${teams.map(t=>`<option value="${t}">${esc(nmT(t))}</option>`).join("")}</select></label>
+    <label>Min. possessions <select id="p26m">${[0,100,200,400].map(v=>`<option value="${v}">${v}</option>`).join("")}</select></label></div>
+   <div class="tablewrap"><table id="p26tb"><thead><tr>${nar?"":"<th>#</th>"}${COLS.map(([k,l,c])=>`<th class="${c}" data-k="${k}"><button>${l}</button></th>`).join("")}</tr></thead><tbody></tbody></table></div><div class="controls" id="p26more"></div>
+   <p class="cap htr"><b>How to read:</b> This describes the season so far; it is not a ranking of who is "best". Over a few games the box score moves a lot (odd and even games agree at about 0.5, PIR at about 0.7), so a player with few possessions is pulled toward zero: rating = raw × possessions / (possessions + ${P.K}). ${P.K} possessions is how much data it takes for the signal to equal the noise, measured on 2008–09 to 2025–26. The career number on each player's page is a different measure (on-court impact over all seasons).</p></section>`;
+  const tb=document.querySelector("#p26tb tbody");
+  const draw=()=>{let R=P.rows.filter(r=>r[ix.pos]>=mp&&(!tf||r[ix.team]===tf)&&(!q||deacc(r[ix.name]).includes(q)));
+    R.sort((a,b)=>{const A=a[ix[sk]],B=b[ix[sk]];return (typeof A==="string"?A.localeCompare(B):(A-B))*sd;});
+    const tot=R.length; R=R.slice(0,shown); const mo=document.getElementById("p26more"); mo.innerHTML=tot>shown?`<button class="more" style="margin:0">Show all ${tot}</button>`:`<span class="cap">${tot} players</span>`; const bb=mo.querySelector("button"); if(bb) bb.onclick=()=>{shown=1e4; draw();};
+    tb.innerHTML=R.map((r,i)=>`<tr>${nar?"":`<td class="mono">${i+1}</td>`}<td class="l">${known(r[0])?`<a href="#p-${r[0]}">${esc(r[ix.name])}</a>`:esc(r[ix.name])}${nar?`<div class="cap">${esc(nmT(r[ix.team]))}</div>`:""}</td>${nar?"":`<td class="l">${esc(nmT(r[ix.team]))}</td>`}${nar?"":`<td class="mono">${r[ix.gp]}</td><td class="mono">${r[ix.pos]}</td>`}<td class="mono">${r[ix.pirpg].toFixed(1)}</td><td class="mono">${fmt(r[ix.box_eb],1)}</td><td class="mono"><b>${fmt(r[ix.pts_eb],1)}</b></td></tr>`).join("")||`<tr><td colspan="9" class="cap">No players match.</td></tr>`;
+    document.querySelectorAll("#p26tb th[data-k]").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sk?(sd<0?"descending":"ascending"):"none"));};
+  document.getElementById("p26m").value=mp; document.getElementById("p26t").value=tf;
+  document.querySelectorAll("#p26tb th[data-k] button").forEach(b=>b.addEventListener("click",()=>{const k=b.parentElement.dataset.k; if(k===sk) sd=-sd; else {sk=k; sd=(k==="name"||k==="team")?1:-1;} setQP({s:sk!=="pts_eb"?sk:null,mp:mp!==200?mp:null,t:tf||null}); draw();}));
+  document.getElementById("p26m").addEventListener("change",e=>{mp=+e.target.value; setQP({s:sk!=="pts_eb"?sk:null,mp:mp!==200?mp:null,t:tf||null}); draw();});
+  document.getElementById("p26t").addEventListener("change",e=>{tf=e.target.value; setQP({s:sk!=="pts_eb"?sk:null,mp:mp!==200?mp:null,t:tf||null}); draw();});
+  document.getElementById("p26q").addEventListener("input",e=>{q=deacc(e.target.value.trim()); draw();});
+  draw();}
+
 async function viewMVP(){const [M,Sx]=await Promise.all([getJ("mvp2026.json"),getJ("season2026.json")]);
   const nmT=t=>SHORT[t]||((Sx.teams.find(x=>x.t===t)||{}).name)||t, known=k=>CORE.players.some(p=>p.k===k);
   const nar=innerWidth<620, tcell=t=>nar?"":`<td class="l">${esc(nmT(t))}</td>`, th=nar?"":`<th class="l">Team</th>`, sub=t=>nar?`<div class="cap">${esc(nmT(t))}</div>`:"";
@@ -1356,9 +1381,9 @@ async function viewMVP(){const [M,Sx]=await Promise.all([getJ("mvp2026.json"),ge
    ${M.snap?`<div class="grid2">
     <div class="card"><h3>If the vote were held today</h3><p class="cap" style="margin-top:0">Past voters' pattern: PIR per game, plus the team's record.</p>
      ${tbl(`<th>#</th><th class="l">Player</th>${th}<th>${nar?"PIR/g":"PIR / game"}</th><th>${nar?"W%":"Team W%"}</th>`,M.voters.map((r,i)=>`<tr><td class="mono">${i+1}</td><td class="l">${pl(r[0],r[1])}${sub(r[2])}</td>${tcell(r[2])}<td class="mono">${r[3].toFixed(1)}</td><td class="mono">${Math.round(100*r[4])}%</td></tr>`).join(""))}</div>
-    <div class="card"><h3>By our numbers</h3><p class="cap" style="margin-top:0">Points added above an average regular, so far (learned box-score weights).</p>
+    <div class="card"><h3>By our numbers</h3><p class="cap" style="margin-top:0">Points added above an average regular, so far (learned box-score weights, pulled toward zero as on the Players page).</p>
      ${tbl(`<th>#</th><th class="l">Player</th>${th}<th>${nar?"Points":"Points added"}</th><th>${nar?"/100":"Per 100 poss."}</th>`,M.numbers.map((r,i)=>`<tr><td class="mono">${i+1}</td><td class="l">${pl(r[0],r[1])}${sub(r[2])}</td>${tcell(r[2])}<td class="mono"><b>${fmt(r[3],1)}</b></td><td class="mono">${fmt(r[4],1)}</td></tr>`).join(""))}</div></div>
-   <p class="cap htr"><b>How to read:</b> Players who have played at least 60% of their team's games and been on court for at least 40% of its possessions in those games (${M.n_eligible} players). Left: an order, not a probability: months before the vote, nobody knows who will win. Right: a description of this season so far, not a forecast of the vote and not a verdict on who is "best". Points added = (rating per 100 possessions) × possessions / 100.</p>`
+   <p class="cap htr"><b>How to read:</b> Players who have played at least 60% of their team's games and been on court for at least 40% of its possessions in those games (${M.n_eligible} players). Left: an order, not a probability: months before the vote, nobody knows who will win. Right: a description of this season so far, not a forecast of the vote and not a verdict on who is "best". Points added = (rating per 100 possessions) × possessions / 100, with the rating pulled toward zero: rating × possessions / (possessions + 547), the same number as on the Players page.</p>`
    :`<p class="prose cap">The ladder starts once a third of the regular season has been played.</p>`}
    <div class="card" style="margin-top:14px"><h3>Has this worked before?</h3>
     <p class="prose" style="margin:0">Before building the left list we tested it on the 17 MVP awards from 2008–09 to 2025–26 (none in 2019–20), with the rule written down and reviewed in advance, and each season predicted only from the others. Adding the team's record to PIR per game gave the real MVP a higher chance than PIR alone: average log-probability ${fmt(B.dll,2)}, 95% interval [${fmt(B.ci[0],2)}, ${fmt(B.ci[1],2)}].</p>
@@ -1451,7 +1476,7 @@ function viewHow(){
 Promise.all([fetch("data/core.json").then(r=>r.json()),fetch("data/teams.json").then(r=>r.json())]).then(([c,t])=>{
   c.players.forEach(p=>p.name=fixName(p.name)); t.forEach(x=>x.name=fixName(x.name)); Object.keys(c.teamnames).forEach(k=>c.teamnames[k]=fixName(c.teamnames[k]));
   CORE=c; TEAMS=t; c.players.forEach(p=>BYKEY[p.k]=p);
-  const GO={}; HUBS.forEach(([k,t,L])=>L.forEach(([r,l])=>{GO["Page: "+(l==="All questions"?"Analysis":l==="This season"?"Teams 2026–27":l)]=r;})); QA.forEach(([q,a,r])=>{GO["Page: "+q]=r;});
+  const GO={}; HUBS.forEach(([k,t,L])=>L.forEach(([r,l])=>{GO["Page: "+(l==="All questions"?"Analysis":l==="This season"?(r==="players26"?"Players 2026–27":"Teams 2026–27"):l==="Career"?"Players, career":l)]=r;})); QA.forEach(([q,a,r])=>{GO["Page: "+q]=r;});
   const last={}; t.forEach(x=>{if(!last[x.name]||x.s>last[x.name].s) last[x.name]=x;}); Object.values(last).forEach(x=>{GO["Team: "+x.name]=`t-${x.s}-${x.t}`;});
   const fill=()=>{document.getElementById("plist").innerHTML=[...Object.keys(GO).filter(k=>k.startsWith("Page: ")),...Object.keys(GO).filter(k=>k.startsWith("Team: ")).sort(),...c.players.filter(p=>p.poss>=1000).map(p=>p.name)].map(v=>`<option value="${esc(v)}">`).join("");};
   fill(); getJ("season2026.json").then(S=>{S.teams.forEach(x=>{GO["Team: "+fixName(x.name)]="t26-"+x.t;}); fill();}).catch(()=>{});
