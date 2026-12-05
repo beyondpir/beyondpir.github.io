@@ -384,7 +384,7 @@ function viewHome(){
      <div class="card hm"><h3><a href="#about">About the rating</a></h3><p class="cap">What the numbers mean and how they are made.</p><div class="hl"><a href="#about">Start here (two minutes)</a><a href="#about~sec:evidence">Why not PIR</a><a href="#build">Make your own PIR</a></div></div>
     </div>
     <div class="card"><h3>Which rating predicts which lineups win their minutes?</h3>
-      <p class="headline">Our rating picks the winning lineups about twice as well as PIR.</p>
+      <p class="headline">Our rating picks the winning lineups clearly better than PIR.</p>
       <div id="c-met" class="plot"></div><p class="cap" id="cap-met"></p>
     </div>
     <div class="grid3">
@@ -401,7 +401,7 @@ function viewHome(){
   </section>
 `;
   {const el=document.getElementById("c-met"), M=CORE.metrics, g=n=>M.find(m=>/^Learned box/.test(m.m)&&n==="b"||/^PIR/.test(m.m)&&n==="p"||/^Points/.test(m.m)&&n==="t");
-   const R=[{l:"Our rating",v:g("b").v,w:"best",c:css("--accent")},{l:"PIR",v:g("p").v,w:"about half",c:css("--pir")},{l:"Points scored",v:Math.max(0,g("t").v),w:"no link",c:css("--pir")}];
+   const R=[{l:"Our rating",v:g("b").v,w:"best",c:css("--accent")},{l:"PIR",v:g("p").v,w:"weaker",c:css("--pir")},{l:"Points scored",v:Math.max(0,g("t").v),w:"no link",c:css("--pir")}];
    const simple=()=>Plot.plot({width:W(el),height:170,marginLeft:mlFor(R.map(r=>r.l),8.6),marginRight:90,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,2.1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
      marks:[Plot.barX(R,{y:"l",x:"v",fill:"c",insetTop:6,insetBottom:6}),Plot.text(R,{y:"l",x:"v",text:"w",dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:700,fontSize:14})]});
    const detail=()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent)"></i>Built in this project</span><span><i style="background:var(--pir)"></i>Existing formulas</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";metricsChart(pe,true);pe.style.width="";return d;};
@@ -1629,7 +1629,7 @@ async function viewMVP(){const [M,Sx]=await Promise.all([getJ("mvp2026.json"),ge
 function viewMetrics(){
   const D=CORE.diffs;
   app.innerHTML=`<section><div class="kicker">The test</div><h2>Why not PIR</h2>
-   <p class="headline">Our rating picks the winning lineups about twice as well as PIR. Points alone show no clear link.</p>
+   <p class="headline">Our rating picks the winning lineups clearly better than PIR. Points alone show no clear link.</p>
    <p class="prose">A good player rating should tell you which lineups will outscore their opponents. To check that fairly, we compare lineups <em>of the same team in the same season</em>: when the coach puts a higher-rated five on the floor, does it do better? This removes team strength, which is where most box-score ratings get their credit. Every rating is built only from earlier seasons.</p>
    <div class="card"><div id="c-met" class="plot"></div><p class="cap">Slope per 1 standard deviation of the rating difference between the two lineups, points per 100 possessions. 95% intervals from a bootstrap that resamples whole team-seasons, chosen because it kept its stated coverage in a simulation. 2018–19 to 2025–26.</p><p class="cap htr"><b>How to read:</b> Each row is one way of rating players. The dot shows how much more a lineup outscores its opponents, per 100 possessions, for each step up in that rating, compared with other lineups of the same team in the same season. Further right is better. The bar is the 95% range; a bar that crosses zero means no clear link.</p></div>
    <div class="grid2">
