@@ -47,8 +47,8 @@ nav.top button.thm{all:unset;cursor:pointer;color:#9fb0c6;font-size:17px;padding
 .tabbar,.sheet{display:none}
 @media (max-width:1100px){nav.top .links{gap:13px}nav.top a.l,nav.top details.more summary{font-size:13px}nav.top input{width:150px}}
 @media (max-width:900px){nav.top .links,nav.top input{display:none}nav.top .wrap{height:54px}
- .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--board);border-top:2px solid var(--accent);justify-content:space-around;padding:9px 0 calc(12px + env(safe-area-inset-bottom))}
- .tabbar a,.tabbar button{all:unset;cursor:pointer;color:#9fb0c6;font-family:var(--display);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;padding:4px 6px}
+ .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--board);border-top:2px solid var(--accent);justify-content:space-around;align-items:stretch;padding:0 0 env(safe-area-inset-bottom)}
+ .tabbar a,.tabbar button{all:unset;cursor:pointer;color:#9fb0c6;font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:0 6px;min-height:48px;flex:1;display:flex;align-items:center;justify-content:center}.tabbar a:focus-visible,.tabbar button:focus-visible{outline:2px solid #ff6a1a;outline-offset:-3px}
  .tabbar a.on{color:var(--accent)} body{padding-bottom:64px}
  .sheet.open{display:block;position:fixed;inset:auto 0 calc(50px + env(safe-area-inset-bottom)) 0;z-index:29;background:var(--board);border-top:1px solid #22324d;padding:14px 18px 18px;max-height:70vh;max-height:70dvh;overflow:auto;overscroll-behavior:contain}
  .sheet-bd{display:none} html.sheet-on,html.sheet-on body{overflow:hidden} html.sheet-on .sheet-bd{display:block;position:fixed;inset:0;z-index:28;background:rgba(0,0,0,.6);touch-action:none}
@@ -107,14 +107,14 @@ td.mono{font-family:var(--mono)}
 .teamgrid a span{font-size:12.5px;color:var(--muted)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0;max-width:780px}
 details summary{cursor:pointer;font-weight:600}
-nav.top .modebtn{all:unset;cursor:pointer;display:inline-flex;border:1px solid #22324d;border-radius:999px;overflow:hidden;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;flex:none}nav.top .modebtn span{padding:6px 10px;color:#9fb0c6}nav.top .modebtn span.on{background:#f4f1ea;color:#0c1726}
-.sh-mode{display:flex;align-items:center;gap:8px;margin:12px 0 4px}.sh-mode span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-right:4px}.sh-mode button{all:unset;cursor:pointer;padding:7px 14px;border:1px solid #22324d;border-radius:999px;color:#9fb0c6;font-size:14px}.sh-mode button.on{background:#f4f1ea;color:#0c1726}
-@media (max-width:900px){nav.top .modebtn{display:none}}
+nav.top .modebtn{all:unset;cursor:pointer;display:inline-flex;border:1px solid #22324d;border-radius:999px;overflow:hidden;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;flex:none}nav.top .modebtn span{padding:6px 10px;color:#9fb0c6}.modebtn:focus-visible{outline:2px solid #ff6a1a;outline-offset:2px}.skip{position:absolute;left:8px;top:-60px;z-index:99;background:#0c1726;color:#fff;padding:10px 14px;border-radius:8px;border:2px solid #ff6a1a;font-weight:600;cursor:pointer}.skip:focus{top:8px}nav.top .modebtn span.on{background:#f4f1ea;color:#0c1726}
+.sh-mode{display:flex;align-items:center;gap:8px;margin:12px 0 4px}.sh-mode span{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acctext);margin-right:4px}.sh-mode button{all:unset;cursor:pointer;padding:7px 14px;border:1px solid #22324d;border-radius:999px;color:#9fb0c6;font-size:14px}.sh-mode button.on{background:#f4f1ea;color:#0c1726}
+@media (max-width:900px){nav.top .modebtn{margin-left:auto}nav.top .modebtn span{padding:8px 9px;font-size:11px}}nav.top .brand{white-space:nowrap}@media (max-width:360px){nav.top .modebtn span{padding:8px 6px;font-size:10.5px;letter-spacing:.02em}nav.top .brand{font-size:19px;gap:6px}nav.top .wrap{gap:10px}}
 html[data-mode="simple"] .dcol{display:none}#f4-cl,#f4-up{overflow-x:auto;max-width:100%}.stripfit svg{max-width:100%;height:auto}#f4-cl table,#f4-up table{width:100%}#f4-cl td,#f4-up td,#f4-cl th,#f4-up th{white-space:normal}.headline.sm{font-size:18px;margin:2px 0 10px}
-details.minfo{margin-top:10px;border:0;padding:0;background:none;max-width:none}details.minfo summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+details.minfo{margin-top:10px;border:0;padding:0;background:none;max-width:none}details.minfo summary{cursor:pointer;color:var(--acctext);font-weight:600;font-size:14px}
 .headline{font:600 22px/1.3 var(--display);letter-spacing:.01em;margin:4px 0 14px;color:var(--ink);max-width:760px}@media (max-width:600px){.headline{font-size:19px}}
-.takeaway{font-size:17px;font-weight:600;line-height:1.45;margin:2px 0 12px;color:var(--ink);max-width:760px}.takeaway .tk{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
-.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}.qcard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);margin:0}.qcard h3{margin:0 0 6px}.qcard .go{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:600;font-size:14px}.qcard:hover{border-color:var(--accent)}nav.hubtabs{margin:18px 0 0}#app h2,#app h3{scroll-margin-top:84px}@media (max-width:620px){#p26tb th,#p26tb td{padding-left:6px;padding-right:6px}}
+.takeaway{font-size:17px;font-weight:600;line-height:1.45;margin:2px 0 12px;color:var(--ink);max-width:760px}.takeaway .tk{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acctext);margin-bottom:3px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}.qcard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);margin:0}.qcard h3{margin:0 0 6px}.qcard .go{margin-top:auto;padding-top:8px;color:var(--acctext);font-weight:600;font-size:14px}.qcard:hover{border-color:var(--accent)}nav.hubtabs{margin:18px 0 0}select{max-width:100%}.controls label{max-width:100%;min-width:0;flex-wrap:wrap}.controls label select{min-width:0;flex:1 1 auto}html[data-mode="simple"] .cap{font-size:15px}html[data-mode="simple"] table{font-size:15px}html[data-mode="simple"] th{font-size:12.5px}html[data-mode="simple"] .htr{font-size:15px}.btn{background:var(--segbg);color:var(--segfg);border:0;border-radius:8px;padding:10px 16px;min-height:44px;font:600 15px var(--body);cursor:pointer}html[data-mode="detailed"] .scol{display:none!important}details.cav{margin:12px 0 0}details.cav summary{cursor:pointer;color:var(--acctext);font-weight:600;font-size:14px}.ms{display:none}@media (max-width:620px){.mh{display:none!important}.ms{display:block;font-size:12.5px;color:var(--muted);font-weight:400}html[data-mode="simple"] .mhs{display:none!important}.tablewrap table th:first-child,.tablewrap table td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}.tablewrap table td:first-child{white-space:normal;max-width:150px;min-width:96px;overflow-wrap:break-word}}.dstamp{margin:8px 0 0;font-size:13.5px;color:var(--muted)}#app h2,#app h3{scroll-margin-top:84px}@media (max-width:620px){#p26tb th,#p26tb td{padding-left:6px;padding-right:6px}}
 .smap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:0 0 22px}.smap b{display:block;font:700 14px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin-bottom:6px}.smap a{display:block;color:var(--muted);text-decoration:none;padding:2px 0}.smap a:hover{color:var(--accent)}@media (max-width:1100px){.smap{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:600px){.smap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;margin-top:30px}
 .plot svg{overflow:visible;max-width:100%;height:auto}
@@ -136,12 +136,12 @@ nav.top details.more{background:none;border:0;padding:0;margin:0;max-width:none}
 .hero h1{margin:10px 0 14px}.hero .lede{color:var(--muted);margin-top:0}
 .board{background:var(--board);color:#f4f1ea;border:1px solid #22324d;border-radius:8px;padding:14px 16px;box-shadow:0 0 0 4px color-mix(in srgb,var(--board) 40%,transparent)}
 .board h4{margin:0 0 6px;font:500 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#9fb0c6;display:flex;justify-content:space-between;gap:8px}
-.brow{display:grid;grid-template-columns:46px minmax(0,1fr) 52px 64px;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #16243a;color:#f4f1ea;text-decoration:none}
+html[data-mode="simple"] .brow{grid-template-columns:46px minmax(0,1fr) 44px auto}html[data-mode="simple"] .brow .digits{white-space:nowrap;font-size:19px}.brow{display:grid;grid-template-columns:46px minmax(0,1fr) 52px 64px;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #16243a;color:#f4f1ea;text-decoration:none}
 .chip{font:700 12.5px var(--display);text-align:center;padding:3px 0;border-radius:3px;color:#fff;letter-spacing:.04em}
 .digits{font:500 25px var(--mono);color:var(--digit);text-align:right;text-shadow:0 0 12px rgba(255,209,102,.3)}
 .brec{font:500 13px var(--mono);color:#9fb0c6;text-align:right}
 .btrack{height:8px;background:#16243a;border-radius:4px;overflow:hidden}.btrack i{display:block;height:100%;background:linear-gradient(90deg,#ff6a1a,#ffb15c)}
-.hmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}.hm{margin:0;display:flex;flex-direction:column}.hm h3{margin:0 0 6px}.hm h3 a{color:var(--ink);text-decoration:none}.hm h3 a:hover{color:var(--accent)}.hm .hl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:10px}.hm .hl a{font-size:14px;font-weight:600}@media (max-width:900px){.hmap{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.hmap{grid-template-columns:minmax(0,1fr)}}
+.hmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}.hm{margin:0;display:flex;flex-direction:column}.hm h3{margin:0 0 6px}.hm h3 a{color:var(--ink);text-decoration:none}.hm h3 a:hover{color:var(--accent)}.hm .hl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:10px}.hm .hl a{font-size:14px;font-weight:600}@media (max-width:620px){.hl a{display:inline-flex;align-items:center;min-height:40px}th button{display:block;padding:6px 0}}@media (max-width:900px){.hmap{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.hmap{grid-template-columns:minmax(0,1fr)}}
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 0}
 .door{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:13px 16px;color:var(--ink)!important;text-decoration:none!important}
 .door b{font:700 19px var(--display);text-transform:uppercase;display:block;letter-spacing:.02em}.door span{color:var(--muted);font-size:13.5px}
@@ -156,6 +156,7 @@ nav.top details.more{background:none;border:0;padding:0;margin:0;max-width:none}
 </style>
 </head>
 <body>
+<button class="skip" type="button" onclick="const m=document.getElementById('app');m.focus();m.scrollIntoView();">Skip to content</button>
 <nav class="top" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#home"><svg class="ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 1v22M1 12h22M4.2 4.2c3.5 3.2 3.5 12.4 0 15.6M19.8 4.2c-3.5 3.2-3.5 12.4 0 15.6"/></svg>Beyond PIR</a>
@@ -175,7 +176,7 @@ nav.top details.more{background:none;border:0;padding:0;margin:0;max-width:none}
 </nav>
 <div class="tabbar" aria-label="Sections"><a href="#season" data-hub="season">Season</a><a href="#players26" data-hub="players">Players</a><a href="#teams26" data-hub="teams">Teams</a><a href="#games" data-hub="games">Games</a><button id="tbm" aria-expanded="false">More</button></div>
 <div class="sheet-bd" id="sheetbd"></div><div class="sheet" id="sheet"><input id="sheetq" type="search" placeholder="Search players, teams, pages" aria-label="Search players, teams and pages" list="plist"><div class="sh-mode"><span>View</span><button type="button" data-m="simple">Simple</button><button type="button" data-m="detailed">Detailed</button></div><div id="sheetlinks"></div></div>
-<main class="wrap" id="app"><p class="kicker" style="padding:40px 0">Loading data…</p></main>
+<main class="wrap" id="app" tabindex="-1" style="outline:none"><p class="kicker" style="padding:40px 0">Loading data…</p></main>
 <footer><div class="wrap">
   <div class="smap" id="smap"></div>
   <p>Data: www.euroleague.net and/or www.eurocupbasketball.com. Ratings, charts and analysis are my own. Independent, non-commercial project, not affiliated with Euroleague Basketball.</p>
@@ -196,13 +197,13 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const fmt=(v,d=1)=>{if(v==null||isNaN(v))return "—";const a=Math.abs(v).toFixed(d);return (+a===0?"":v>0?"+":"−")+a;};
 const W=el=>Math.max(280,Math.min(1060,el.clientWidth||700));
 const cut=(n,k=24)=>n&&n.length>k?n.slice(0,k-1).trimEnd()+"…":n;
-const mlFor=(labels,px=6.6)=>Math.min(230,Math.round(16+px*Math.max(...labels.map(l=>String(l).length))));
-const sty=()=>({background:"transparent",color:css("--ink"),fontFamily:css("--mono"),fontSize:"12px"});
+const mlFor=(labels,px=6.6)=>{const k=MODE==="simple"?1.09:1; return Math.min(Math.round(230*k),Math.round(16+px*k*Math.max(...labels.map(l=>String(l).length))));};
+const sty=()=>({background:"transparent",color:css("--ink"),fontFamily:css("--mono"),fontSize:MODE==="simple"?"13px":"12px"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const VIEW={}; let MODE="simple"; try{MODE=localStorage.getItem("bp-mode")==="detailed"?"detailed":"simple";}catch(e){}
 function twoView(el,simple,detail,cap,capS,capD){const box=document.createElement("div"),b=document.createElement("button");b.className="more";
   const isOn=()=>VIEW[el.id]!==undefined?VIEW[el.id]===1:MODE==="detailed";
-  const draw=()=>{const on=isOn();box.replaceChildren(on?detail():simple());b.textContent=on?"← Simple view":"Show details →";if(cap)cap.innerHTML=on?capD:capS;};
+  const draw=()=>{const on=isOn();box.replaceChildren(on?detail():simple());b.textContent=on?"Hide the numbers":"Show the numbers";if(cap)cap.innerHTML=on?capD:capS;};
   b.addEventListener("click",()=>{VIEW[el.id]=isOn()?0:1;draw();});el.replaceChildren(box,b);draw();}
 function tercPlot(el,pts,fa,fb,o){ // split by fa into thirds; show mean of fa (faded) and fb (solid, 95% range)
   const s=[...pts].sort((p,q)=>fa(p)-fa(q)),n=s.length,cut3=[0,Math.floor(n/3),Math.floor(2*n/3),n],G=["Bottom third","Middle third","Top third"],R=[];
@@ -218,10 +219,10 @@ function tercLegend(a,b){return `<div class="legend"><span><i style="background:
 const season=s=>`${s}–${String((s+1)%100).padStart(2,"0")}`;
 const tname=(s,t)=>(CORE.teamnames[`${s}_${t}`]||t);
 const ord=n=>{const v=n%100;return n+(v>=11&&v<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));};
-const fixName=s=>s.replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase()).replace(/\bFc\b/g,"FC").replace(/\bCsk\b/g,"CSKA").replace(/\bPbc\b/g,"PBC").replace(/\bBc\b/g,"BC");
+const fixName=s=>s.replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase()).replace(/\bFc\b/g,"FC").replace(/\bCsk\b/g,"CSKA").replace(/\bPbc\b/g,"PBC").replace(/\bBc\b/g,"BC").replace(/\b(Tj|Rj|Aj|Cj|Dj|Jj|Pj|Tj|Kj)\b/g,m=>m.toUpperCase()).replace(/\bLdlc Asvel\b/g,"LDLC ASVEL").replace(/\bAsvel\b/g,"ASVEL").replace(/\bAx\b/g,"AX").replace(/\bUcam\b/g,"UCAM").replace(/\bAek\b/g,"AEK").replace(/\bPao\b/g,"PAO").replace(/\bKk\b/g,"KK").replace(/\bBk\b/g,"BK").replace(/\bCb\b/g,"CB").replace(/\bSig\b/g,"SIG");
 const deacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
-const onCol=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255,l=(0.299*r+0.587*g+0.114*b)/255;return l>0.55?"#0c1726":"#ffffff";};
+const onCol=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)},L=0.2126*f(n>>16&255)+0.7152*f(n>>8&255)+0.0722*f(n&255);return (1.05/(L+0.05))>=(L+0.05)/0.0583?"#ffffff":"#0c1726";};
 const TCOL={OLY:"#d7263d",PAN:"#1b8a3c",DUB:"#6a4cff",MAD:"#b8962e",HTA:"#e2442f",PAM:"#e07b12",RED:"#c8102e",ULK:"#1e4fa3",ZAL:"#2e8b57",PAR:"#5b5b5b",PRS:"#2b4a8f",BAR:"#a50044",IST:"#1d3f8f",MIL:"#c62828",BES:"#3b3b3b",VIR:"#8a1c1c",MUN:"#b71c1c",TEL:"#c9a400",ASV:"#4a4a4a",BAS:"#1f5aa6"};
 function tier(p){
   if(p.tier!=="main"||p.pab==null) return {c:"t-ld",t:"Too little data",o:5};
@@ -272,12 +273,17 @@ function viewAnalysis(){
    <p class="prose">Every answer here comes from a rule written down before the data was checked, and each page says what it does not show.</p>
    <div class="qgrid">${QA.map(([q,a,r])=>`<a class="card qcard" href="#${r}"><h3>${q}</h3><p class="cap">${a}</p><span class="go">Read →</span></a>`).join("")}</div></section>`;}
 const SECN={runs:"Runs, timeouts",home:"home court worth",trust:"raw result be trusted",f4:"Luck at the Final Four",start:"Start here",evidence:"Why not PIR",method:"How it works",claims:"What this does not claim",details:"For the details"};
-function hubDecorate(){if(MODE==="detailed") app.querySelectorAll("details.minfo:not([data-m])").forEach(d=>{d.open=true;d.dataset.m=1;}); const h=curRoute(); if(!app.querySelector("nav.hubtabs")){const x=hubPills(h); if(x){app.querySelector("nav.s26tabs:not(.toc)")?.remove(); app.insertAdjacentHTML("afterbegin",x);}}
+const STAMPR=new Set(["season","mvp","locked","players26","teams26","games"]);
+function labelCharts(){app.querySelectorAll("svg:not([aria-label])").forEach(sv=>{const r=sv.getBoundingClientRect(); if(r.height<60) return; const c=sv.closest(".card")||sv.closest("section"); if(!c) return; const sc=sv.closest("section")||c; let h=c.querySelector("h3,h2,h4"), hl=c.querySelector(".headline"); if(!h||!hl){let e=c; while(e&&e!==app&&!(h&&hl)){let q=e.previousElementSibling; while(q&&!(h&&hl)){if(!hl&&q.matches(".headline")) hl=q; if(!h&&q.matches("h2,h3,h4")) h=q; q=q.previousElementSibling;} e=e.parentElement;}} if(!h) h=sc.querySelector("h2,h3"); const t=[h&&h.textContent,hl&&hl.textContent].filter(Boolean).join(". ").replace(/\s+/g," ").replace(/([?!.:])\. /g,"$1 ").trim(); if(!t) return; sv.setAttribute("role","img"); sv.setAttribute("aria-label","Chart: "+t.slice(0,300));});}
+let _lcT=0; new MutationObserver(()=>{clearTimeout(_lcT); _lcT=setTimeout(labelCharts,400);}).observe(document.getElementById("app"),{childList:true,subtree:true});
+const RLAB=Object.fromEntries(HUBS.flatMap(([k,t,L])=>L.map(([r,l])=>[r,l])));
+function hubDecorate(){if(MODE==="detailed") app.querySelectorAll("details.minfo:not([data-m])").forEach(d=>{d.open=true;d.dataset.m=1;}); const h=curRoute(); {const lb=RLAB[h]; const nt=(lb&&h!=="home"?lb.replace(/<[^>]+>/g,"")+" · ":"")+"Beyond PIR"; if(document.title!==nt) document.title=nt;} if(!app.querySelector("nav.hubtabs")){const x=hubPills(h); if(x){app.querySelector("nav.s26tabs:not(.toc)")?.remove(); app.insertAdjacentHTML("afterbegin",x);}}
+  if(STAMPR.has(h)&&!app.querySelector(".dstamp")){getJ("season2026.json").then(S=>{if(curRoute()!==h||app.querySelector(".dstamp")||/through round \d+/i.test(app.textContent))return; const n=app.querySelector("nav.hubtabs"); const t=`<p class="dstamp">Data through round ${S.round} · last game ${esc(String(S.last_date).replace(/ 0(\d),/," $1,"))}</p>`; n?n.insertAdjacentHTML("afterend",t):app.insertAdjacentHTML("afterbegin",t);}).catch(()=>{});}
   const sec=QP.get("sec"); if(sec&&SECN[sec]&&!app.dataset.scrolled){const el=[...app.querySelectorAll("h2,h3")].find(e=>e.textContent.includes(SECN[sec])); if(el){app.dataset.scrolled=1; setTimeout(()=>el.scrollIntoView({block:"start"}),60);}}}
 document.getElementById("sheetlinks").innerHTML=HUBS.map(([k,t,L])=>`<div class="sh-h">${t}</div>`+L.map(([r,l])=>`<a href="#${r}">${l}</a>`).join("")).join("");
 document.getElementById("smap").innerHTML=hubLinks();
 function setMode(m){MODE=m; try{localStorage.setItem("bp-mode",m);}catch(e){} for(const k in VIEW) delete VIEW[k]; paintMode(); rerender();}
-function paintMode(){const b=document.getElementById("modeBtn"); if(b){b.innerHTML=`<span class="${MODE==="simple"?"on":""}">Simple</span><span class="${MODE==="detailed"?"on":""}">Detailed</span>`; b.setAttribute("aria-label","View: "+MODE+". Click to switch.");}
+function paintMode(){const b=document.getElementById("modeBtn"); if(b){b.innerHTML=`<span class="${MODE==="simple"?"on":""}">Simple</span><span class="${MODE==="detailed"?"on":""}">Detailed</span>`; b.setAttribute("aria-label","Detailed view"); b.setAttribute("aria-pressed",String(MODE==="detailed"));}
   document.querySelectorAll(".sh-mode button").forEach(x=>x.classList.toggle("on",x.dataset.m===MODE));
   document.documentElement.dataset.mode=MODE;}
 document.getElementById("modeBtn").addEventListener("click",()=>setMode(MODE==="simple"?"detailed":"simple"));
@@ -373,7 +379,7 @@ function viewHome(){
     <div class="hero"><div>
     <div class="kicker">EuroLeague · 18 seasons · every possession since 2008</div>
     <h1>PIR gets <em>the weights</em> wrong.</h1>
-    <p class="lede">Same box score, different weights. When a coach puts a five on the floor that our learned box score rates higher, it outscores the opponent by more than PIR would predict, while simple point totals show no detectable link at all.</p><p class="cap" style="margin:12px 0 0;max-width:640px">One caveat up front: the learned weights are fitted to lineup scoring in earlier seasons, and the test also uses lineup scoring. So this is learned weights against a fixed formula, not two fixed formulas. Two numbers, two jobs: <b>on-court impact</b> (on player pages) is the player rating; the <b>learned box score</b> is a box-score formula, compared with PIR because both use the same events. The cleaner check is the <a href="#season">2026–27 test locked in advance</a>.</p><p style="margin:14px 0 0"><a href="#start" style="font-weight:600">New here? Start with the two-minute guide →</a></p></div>
+    <p class="lede"><span class="dcol">Same box score, different weights. When a coach puts a five on the floor that our learned box score rates higher, it outscores the opponent by more than PIR would predict, while simple point totals show no detectable link at all.</span><span class="scol">PIR adds up a player's box score with fixed weights. We learned the weights from 18 seasons of games instead. Lineups our numbers rate higher outscore their opponents by more than PIR would predict.</span></p><details class="cav" ${MODE==="detailed"?"open":""}><summary>One caveat</summary><p class="cap" style="margin:8px 0 0;max-width:640px">One caveat up front: the learned weights are fitted to lineup scoring in earlier seasons, and the test also uses lineup scoring. So this is learned weights against a fixed formula, not two fixed formulas. Two numbers, two jobs: <b>on-court impact</b> (on player pages) is the player rating; the <b>learned box score</b> is a box-score formula, compared with PIR because both use the same events. The cleaner check is the <a href="#season">2026–27 test locked in advance</a>.</p></details><p style="margin:14px 0 0"><a href="#start" style="font-weight:600">New here? Start with the two-minute guide →</a></p></div>
     <a class="board" id="hb" href="#season" style="text-decoration:none"><h4>2026–27 · chance of a top-6 finish</h4><div class="cap">Loading…</div></a></div>
     <div class="hmap">
      <div class="card hm"><h3><a href="#season">Season 2026–27</a></h3><p class="cap" id="hm-season">Standings, chances and the road to the title.</p><div class="hl"><a href="#season">Standings &amp; chances</a><a href="#mvp">MVP ladder</a><a href="#locked">The locked test</a></div></div>
@@ -387,12 +393,12 @@ function viewHome(){
       <p class="headline">Our rating picks the winning lineups clearly better than PIR.</p>
       <div id="c-met" class="plot"></div><p class="cap" id="cap-met"></p>
     </div>
-    <div class="grid3">
+    <div class="grid3 dcol">
       <div class="card stat"><b>+0.99</b><span>Learned box score vs PIR: same box score, each pulled toward average by its own data-driven amount. 95% interval [0.39, 1.62]</span></div>
       <div class="card stat"><b>+0.23</b><span>Even the NBA's simple Efficiency formula beats PIR. [0.02, 0.45]</span></div>
       <div class="card stat"><b>32 / 615</b><span>regular players whose on-court impact is clearly different from average</span></div>
     </div>
-    <p class="cap htr"><b>How to read:</b> +0.99 and +0.23 are differences between two ratings in the chart above, with their 95% range. 32 / 615 counts the players with 3,000+ possessions whose whole range lies above or below average.</p>
+    <p class="cap htr dcol"><b>How to read:</b> +0.99 and +0.23 are differences between two ratings in the chart above, with their 95% range. 32 / 615 counts the players with 3,000+ possessions whose whole range lies above or below average.</p>
   </section>
   <section>
     <h2>Find a player</h2>
@@ -405,7 +411,7 @@ function viewHome(){
    const simple=()=>Plot.plot({width:W(el),height:170,marginLeft:mlFor(R.map(r=>r.l),8.6),marginRight:90,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,2.1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
      marks:[Plot.barX(R,{y:"l",x:"v",fill:"c",insetTop:6,insetBottom:6}),Plot.text(R,{y:"l",x:"v",text:"w",dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:700,fontSize:14})]});
    const detail=()=>{const d=document.createElement("div");d.innerHTML=`<div class="legend"><span><i style="background:var(--accent)"></i>Built in this project</span><span><i style="background:var(--pir)"></i>Existing formulas</span></div><div class="plot"></div>`;const pe=d.querySelector(".plot");pe.style.width=el.clientWidth+"px";metricsChart(pe,true);pe.style.width="";return d;};
-   twoView(el,simple,detail,document.getElementById("cap-met"),`Longer bar = when a coach plays the five this rating likes, that five really wins its minutes by more.`,
+   twoView(el,simple,detail,document.getElementById("cap-met"),`Longer bar = when a coach plays the five this rating likes, that five really wins its minutes by more. Our rating's lead over PIR is clear; how big the lead is, is less certain.`,
      `Each rating is built only from earlier seasons, then tested on lineups of the same team in the next season (2018–19 to 2025–26, 358,766 possessions). Dot = our best estimate; bar = how sure we are (95%). <a href="#metrics">How the test works →</a><br><b>How to read:</b> Each row is one way of rating players. The dot shows how much more a lineup outscores its opponents, per 100 possessions, for each step up in that rating, compared with other lineups of the same team in the same season. Further right is better. A bar that crosses zero means no clear link.`);}
   const setT=(id,h)=>{const e=document.getElementById(id); if(e) e.innerHTML=h;}, tn=t=>SHORT[t]||t;
   getJ("odds.json").then(B=>{const T=[...B.live.teams].sort((a,b)=>(b.w-a.w)||(a.g-b.g)); const top=T.filter(x=>x.w===T[0].w);
@@ -417,11 +423,11 @@ function viewHome(){
   const hq=document.getElementById("hq"), hr=document.getElementById("hres");
   const show=()=>{const q=deacc(hq.value.trim());
     const list=(q?CORE.players.filter(p=>deacc(p.name).includes(q)):CORE.players.filter(p=>p.core&&p.net>0)).sort((a,b)=>b.poss-a.poss).slice(0,9);
-    hr.innerHTML=(q?"":`<p class="cap" style="grid-column:1/-1">Or start with the players who clearly stand out:</p>`)+list.map(p=>{const t=tier(p);return `<a class="card" href="#p-${p.k}" style="display:block;color:var(--ink);margin:0"><b>${esc(p.name)}</b><br><span class="tag ${t.c}">${t.t}</span><div style="margin-top:6px">${strip(p,160,14)}</div><span class="cap">${esc(p.team)} · ${p.seasons}</span></a>`;}).join("");};
+    hr.innerHTML=(q?"":`<p class="cap" style="grid-column:1/-1">Or start with the players who clearly stand out:</p>`)+list.map(p=>{const t=tier(p);return `<a class="card" href="#p-${p.k}" style="display:block;color:var(--ink);margin:0"><b>${esc(p.name)}</b><br><span class="tag ${t.c}">${t.t}</span><div class="dcol" style="margin-top:6px">${strip(p,160,14)}</div><span class="cap">${esc(p.team)} · ${p.seasons}</span></a>`;}).join("");};
   hq.addEventListener("input",show); show();
   getJ("odds.json").then(B=>{const el=document.getElementById("hb"); if(!el) return; const L=B.live,N=L.n;
     const T=L.teams.map(x=>({t:x.t,w:x.w,g:x.g,p6:x.p.slice(0,6).reduce((a,b)=>a+b,0)/N})).sort((a,b)=>b.p6-a.p6).slice(0,6);
-    el.innerHTML=`<h4>2026–27 · chance of a top-6 finish <span>after round ${L.rmax}</span></h4>`+T.map(o=>`<div class="brow"><div class="chip" style="background:${TCOL[o.t]||"#4a5568"};color:${onCol(TCOL[o.t]||"#4a5568")}">${o.t}</div><div class="btrack"><i style="width:${100*o.p6}%"></i></div><div class="brec">${o.w}–${o.g-o.w}</div><div class="digits">${Math.round(100*o.p6)}%</div></div>`).join("")+`<div class="cap" style="color:#9fb0c6;margin-top:6px">All 20 teams and how this is worked out →</div>`;});
+    el.innerHTML=`<h4>2026–27 · chance of a top-6 finish <span>after round ${L.rmax}</span></h4>`+T.map(o=>`<div class="brow"><div class="chip" style="background:${TCOL[o.t]||"#4a5568"};color:${onCol(TCOL[o.t]||"#4a5568")}">${o.t}</div><div class="btrack"><i style="width:${100*o.p6}%"></i></div><div class="brec">${o.w}–${o.g-o.w}</div><div class="digits">${MODE==="simple"?chW(o.p6):Math.round(100*o.p6)+"%"}</div></div>`).join("")+`<div class="cap" style="color:#9fb0c6;margin-top:6px">All 20 teams and how this is worked out →</div>`;});
 }
 
 function viewPlayers(){
@@ -433,8 +439,8 @@ function viewPlayers(){
    <label>Honors <select id="hf"><option value="">All players</option><option value="any">Any title or award</option><option value="CHAMP">EuroLeague champions</option><option value="MVP">MVPs</option><option value="ALL">All-EuroLeague teams</option><option value="HON">All-Decade, All-25 or Legend</option></select></label>
    <label>Min. possessions <select id="mp"><option value="3000" selected>3,000 (regulars)</option><option value="1000">1,000</option><option value="10000">10,000</option></select></label></div>
   <div class="tablewrap"><table id="tb"><thead><tr>
-   <th class="l" data-k="name"><button>Player</button></th><th class="l" data-k="team"><button>Main team</button></th><th data-k="poss"><button>Poss.</button></th>
-   <th data-k="net" aria-sort="descending"><button>Impact</button></th><th class="l dcol">Range</th><th class="l" data-k="o"><button>Group</button></th><th class="dcol" data-k="pir100"><button>PIR/100</button></th><th class="l">Honors</th></tr></thead><tbody></tbody></table></div>
+   <th class="l" data-k="name"><button>Player</button></th><th class="l mh" data-k="team"><button>Main team</button></th><th data-k="poss"><button>Poss.</button></th>
+   <th data-k="net" aria-sort="descending"><button>Impact</button></th><th class="l dcol">Range</th><th class="l" data-k="o"><button>Group</button></th><th class="dcol" data-k="pir100"><button>PIR/100</button></th><th class="l mh">Honors</th></tr></thead><tbody></tbody></table></div>
   <p class="cap htr"><b>How to read:</b> Impact = points per 100 possessions his team gains with him on the floor, compared with an average regular. In the range bar, the gray line is average (zero) and the colored band shows where his true impact most likely lies; darker = more likely. Group = how sure we are, based on that band. PIR/100 is shown for comparison.</p>
   <button class="more" id="more">Show more</button> <span class="kicker" id="cnt"></span></section>`;
   let sk="net",sd=-1,shown=60,AWD={};
@@ -445,7 +451,7 @@ function viewPlayers(){
     let rows=CORE.players.map(p=>({...p,o:tier(p).o})).filter(p=>p.poss>=mp&&(!q||deacc(p.name).includes(q))&&(tf===""||p.o==+tf)&&hon(p.k));
     rows.sort((a,b)=>{const A=a[sk],B=b[sk];return (typeof A==="string"?A.localeCompare(B):(A-B))*sd;});
     const total=rows.length; rows=rows.slice(0,shown);
-    tb.innerHTML=rows.map(p=>{const t=tier(p);return `<tr><td><a href="#p-${p.k}">${esc(p.name)}</a></td><td class="l">${esc(p.team)}</td><td class="mono">${p.poss.toLocaleString("en")}</td><td class="mono"><b>${fmt(p.net)}</b></td><td class="l dcol">${strip(p)}</td><td class="l"><span class="tag ${t.c}">${t.t}</span></td><td class="mono dcol">${p.pir100.toFixed(1)}</td><td class="l hon">${awardSummary(AWD[p.k],true)}</td></tr>`;}).join("");
+    tb.innerHTML=rows.map(p=>{const t=tier(p);return `<tr><td><a href="#p-${p.k}">${esc(p.name)}</a><span class="ms">${esc(p.team)}</span></td><td class="l mh">${esc(p.team)}</td><td class="mono">${p.poss.toLocaleString("en")}</td><td class="mono"><b>${fmt(p.net)}</b></td><td class="l dcol">${strip(p)}</td><td class="l"><span class="tag ${t.c}">${t.t}</span></td><td class="mono dcol">${p.pir100.toFixed(1)}</td><td class="l hon mh">${awardSummary(AWD[p.k],true)}</td></tr>`;}).join("");
     document.getElementById("cnt").textContent=`Showing ${rows.length} of ${total}`;
     document.getElementById("more").hidden=rows.length>=total;
     app.querySelectorAll("th[data-k]").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sk?(sd>0?"ascending":"descending"):"none"));
@@ -679,12 +685,12 @@ async function viewAbout(){
   const D=[...C.querySelectorAll("details")], by=t=>D.find(d=>(d.querySelector("summary")||{}).textContent===t);
   (by("What this does not claim")||{remove(){}}).remove();
   const det=["Details for statisticians","Ideas that did not help","Others doing similar work","Correction log"].map(by).filter(Boolean);
-  const CH=[["start","In two minutes"],["evidence","The evidence"],["method","The method"],["claims","What this does not claim"],["details","For the details"]];
+  const CH=[["start","In two minutes"],["evidence","The evidence"],["method","The method"],["claims","What this does not claim"],["details","For the details"]]; const SQ=QP.get("sec"), FULL=SQ&&SQ!=="start", dc=FULL?"":" dcol";
   app.innerHTML=`<section style="padding-bottom:0"><div class="kicker">About the rating</div><h2>How Beyond PIR works</h2>
-   <p class="prose">One page, five parts. Start with the first if you are new; the rest is for when you want the evidence and the details.</p>
-   <nav class="s26tabs toc" aria-label="On this page">${CH.map(([k,l],i)=>`<a href="#about~sec:${k}">${i+1}. ${l}</a>`).join("")}</nav></section>
-   <div id="ch-start" class="chapter"></div><div id="ch-evidence" class="chapter"></div><div id="ch-method" class="chapter"></div>
-   <section id="ch-claims" class="chapter"><h2>What this does not claim</h2><div class="prose"><ul>
+   <p class="prose${dc}">One page, five parts. Start with the first if you are new; the rest is for when you want the evidence and the details.</p>
+   <nav class="s26tabs toc${dc}" aria-label="On this page">${CH.map(([k,l],i)=>`<a href="#about~sec:${k}">${i+1}. ${l}</a>`).join("")}</nav></section>
+   <div id="ch-start" class="chapter"></div>${FULL?"":`<section class="scol"><h2>What this does not claim</h2><div class="prose"><ul><li>The ratings cover whole careers, not current form.</li><li>Most players cannot be ranked one by one: only 32 of 615 regulars stand out clearly.</li><li>Nothing here is betting advice.</li></ul></div><div class="card" style="margin-top:14px"><p style="margin:0 0 10px">This is the short version. The evidence, the method and every caveat are in the detailed view.</p><button type="button" class="btn" id="ab-full">Show the full guide</button></div></section>`}<div id="ch-evidence" class="chapter${dc}"></div><div id="ch-method" class="chapter${dc}"></div>
+   <section id="ch-claims" class="chapter${dc}"><h2>What this does not claim</h2><div class="prose"><ul>
     <li>Ratings describe whole careers (2008–09 to 2025–26), not current form, and they are not forecasts. A player who changed late in his career is averaged over all of it.</li>
     <li>It does not rank players one by one: only 32 of 615 regulars stand out clearly. Even a full season leaves a wide range for most players, and players with few possessions are pulled toward average on purpose.</li>
     <li>A single game says very little.</li>
@@ -693,8 +699,8 @@ async function viewAbout(){
     <li>The learned box score gets its weights from lineup scoring, the same kind of outcome it is tested on. The comparison is learned weights against fixed formulas, not equal footing.</li>
     <li>Our intervals were checked by simulation and proved slightly conservative (they contained the true value 99.5% of the time instead of 95%).</li>
     <li>Nothing here is betting advice. All 2026–27 chances, for games and for the standings, are estimates.</li></ul></div></section>
-   <section id="ch-details" class="chapter"><h2>For the details</h2><div class="prose" id="ch-det"></div></section>`;
-  document.getElementById("ch-start").append(A); document.getElementById("ch-evidence").append(B); document.getElementById("ch-method").append(C);
+   <section id="ch-details" class="chapter${dc}"><h2>For the details</h2><div class="prose" id="ch-det"></div></section>`;
+  document.getElementById("ab-full")?.addEventListener("click",()=>{setMode("detailed"); window.scrollTo(0,0);}); document.getElementById("ch-start").append(A); document.getElementById("ch-evidence").append(B); document.getElementById("ch-method").append(C);
   det.forEach(d=>document.getElementById("ch-det").append(d));
   app.querySelectorAll(".chapter").forEach((c,i)=>{if(i) c.style.cssText="border-top:1px solid var(--line);margin-top:28px";});
 }
@@ -1127,7 +1133,7 @@ function viewTeam(s,code){
     if(!r){el2.textContent="No rotation data.";return;}
     const nm=k=>(BYKEY[k]?BYKEY[k].name:k), cells=[]; r.p.forEach(([k,a])=>a.forEach((v,i)=>cells.push({p:nm(k),m:i+1,v})));
     {const st=r.p.slice().sort((a,b)=>b[1][0]-a[1][0]).slice(0,5).map(([k])=>nm(k).split(" ").slice(-1)[0]), e=document.getElementById("rot-h"); if(e) e.textContent=`Usual starting five: ${st.join(", ")}.`;}
-    el2.replaceChildren(Plot.plot({width:W(el2),height:r.p.length*26+60,marginLeft:150,marginBottom:40,style:sty(),
+    el2.replaceChildren(Plot.plot({width:W(el2),height:r.p.length*26+60,marginLeft:Math.max(150,mlFor(r.p.map(([k])=>nm(k)),7.4)),marginBottom:40,style:sty(),
       x:{label:"minute →",ticks:[1,5,10,15,20,25,30,35,40]},y:{domain:r.p.map(([k])=>nm(k)),label:null},
       color:{type:"linear",domain:[0,100],range:[css("--soft"),css("--accent")]},
       marks:[Plot.cell(cells,{x:"m",y:"p",fill:"v",inset:0.5}),Plot.ruleX([10.5,20.5,30.5],{stroke:css("--surface"),strokeWidth:2}),
@@ -1223,8 +1229,8 @@ function viewFT(){
     <li>Ranges: 2,000 bootstrap samples, resampling players (all their seasons together).</li>
     <li>Rule written before the run: "confirmed" if the within-season difference is above zero across its whole 95% range and the season-to-season difference is also positive.</li></ul></details></section>`;
   const el=document.getElementById("ft-c"), nw=W(el)<560;
-  const ftSimple=()=>{const R=[["Fouls drawn",A.M2_rv_per100[0]],["Getting to the line",A.M1_fta_per100[0]],["Shooting accuracy",A.M5_efg[0]],["Three-point %",A.M6[0]]].map(([l,v])=>({l,v,w:nw?(v>=0.65?"a lot":v>=0.3?"somewhat":"barely"):(v>=0.65?"repeats a lot":v>=0.3?"repeats somewhat":"barely repeats")}));
-    return Plot.plot({width:W(el),height:200,marginLeft:mlFor(R.map(r=>r.l),8.6),marginRight:nw?90:150,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
+  const ftSimple=()=>{const vn=W(el)<300, R=[[vn?"Fouls drawn":"Fouls drawn",A.M2_rv_per100[0]],[vn?"Line trips":"Getting to the line",A.M1_fta_per100[0]],[vn?"Accuracy":"Shooting accuracy",A.M5_efg[0]],[vn?"3-pt %":"Three-point %",A.M6[0]]].map(([l,v])=>({l,v,w:nw?(v>=0.65?"a lot":v>=0.3?"somewhat":"barely"):(v>=0.65?"repeats a lot":v>=0.3?"repeats somewhat":"barely repeats")}));
+    return Plot.plot({width:W(el),height:200,marginLeft:Math.min(mlFor(R.map(r=>r.l),8.6),Math.round(W(el)*0.5)),marginRight:nw?(W(el)<300?70:90):150,marginTop:6,marginBottom:10,style:{...sty(),fontSize:"14px"},x:{axis:null,domain:[0,1]},y:{domain:R.map(r=>r.l),label:null,tickSize:0},
       marks:[Plot.barX(R,{y:"l",x:"v",fill:r=>r.v>=0.65?css("--accent"):css("--pir"),insetTop:6,insetBottom:6}),Plot.text(R,{y:"l",x:"v",text:"w",dx:8,textAnchor:"start",fill:css("--ink"),fontWeight:700})]});};
   const M=[["M2_rv_per100","Fouls drawn per 100"],["M1_fta_per100","Free-throw attempts per 100"],["M3_ftpts_per100","Free-throw points per 100"],["M7_shotpts_per100","Points from shots per 100"],["M4_ft_pct","Free-throw %"],["M5_efg","Shooting accuracy (eFG%)"]];
   const rows=[]; M.forEach(([k,l])=>{rows.push({m:l,s:"A",v:A[k][0],lo:A[k][1],hi:A[k][2]});rows.push({m:l,s:"B",v:B[k][0],lo:B[k][1],hi:B[k][2]});});
@@ -1279,7 +1285,7 @@ async function viewLocked(){const Sx=await getJ("season2026.json");
 async function viewTeams26(){const [Sx,B]=await Promise.all([getJ("season2026.json"),getJ("odds.json")]), L=B.live, N=L.n;
   const rows=Sx.teams.map(t=>{const o=L.teams.find(x=>x.t===t.t), p=o?o.p.map(v=>v/N):null; return {...t,name:fixName(t.name),top6:p?p.slice(0,6).reduce((a,b)=>a+b,0):null};}).sort((a,b)=>b.w-a.w||b.mpg-a.mpg);
   app.innerHTML=s26tabs("teams26")+`<section><div class="kicker">Data through round ${Sx.round} (${esc(Sx.last_date)})</div><h2>Teams 2026–27</h2><p class="prose cap">Each team's page has its results with a link to every game, who has played and how much, and its chances.</p>
-   <div class="grid3">${rows.map(t=>`<a class="card door" href="#t26-${t.t}" style="text-decoration:none"><b>${esc(t.name)}</b><span>${t.w}–${t.gp-t.w} · margin ${fmt(t.mpg)} / game${t.top6!=null?` · top 6: ${pc(t.top6)}`:""}</span></a>`).join("")}</div></section>`;}
+   <div class="grid3">${rows.map(t=>`<a class="card door" href="#t26-${t.t}" style="text-decoration:none"><b>${esc(t.name)}</b><span>${t.w}–${t.gp-t.w} · margin ${fmt(t.mpg)} / game${t.top6!=null?` · top 6: ${chS(t.top6)}`:""}</span></a>`).join("")}</div></section>`;}
 async function viewGames26(){const [GI,Sx]=await Promise.all([getJ("g26/index.json"),getJ("season2026.json")]);
   const nmT=t=>SHORT[t]||((Sx.teams.find(x=>x.t===t)||{}).name)||t, full=t=>{const r=Sx.teams.find(x=>x.t===t);return r?fixName(r.name):t;};
   const rs=[...new Set(GI.games.map(g=>g[1]))].sort((a,b)=>b-a), teams=Sx.teams.map(t=>t.t).sort((a,b)=>full(a).localeCompare(full(b)));
@@ -1290,7 +1296,7 @@ async function viewGames26(){const [GI,Sx]=await Promise.all([getJ("g26/index.js
     <label style="white-space:nowrap">or team <select id="gt26" style="max-width:62vw"><option value="">All teams</option>${teams.map(t=>`<option value="${t}">${esc(full(t))}</option>`).join("")}</select></label></div>
    <div class="grid3" id="glist" style="margin-top:6px"></div></section>`;
   if(GI.next&&GI.next.games.length){const nx=GI.next, sec=document.createElement("section");
-    sec.innerHTML=`<div class="kicker">Before tip-off</div><h2>Next: round ${nx.r}</h2><p class="prose cap">Who we expect to win, published before tip-off. Even "7 in 10" means the other team wins about 3 times in 10.</p>
+    sec.innerHTML=`<div class="kicker">Before tip-off</div><h2>Next: round ${nx.r}</h2><p class="prose cap">Who we expect to win, published before tip-off. Even "7 in 10" means the other team wins about 3 times in 10. A model estimate for analysis, not betting advice.</p>
      <div class="grid3">${nx.games.map(([h,a,mu,p])=>{const fh=p>=0.5, pf=fh?p:1-p; return `<div class="card"><div class="cap">Round ${nx.r}</div>
       <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:17px"><span>${fh?"<b>":""}${esc(nmT(h))}${fh?"</b>":""} <span class="cap">home</span></span><span class="mono">${fh?"<b>":""}${MODE==="simple"?(fh?chG(p):""):Math.round(100*p)+"%"}${fh?"</b>":""}</span></div>
       <div style="display:flex;justify-content:space-between;font-size:17px"><span>${!fh?"<b>":""}${esc(nmT(a))}${!fh?"</b>":""}</span><span class="mono">${!fh?"<b>":""}${MODE==="simple"?(!fh?chG(1-p):""):(100-Math.round(100*p))+"%"}${!fh?"</b>":""}</span></div>
@@ -1364,10 +1370,10 @@ async function viewSeason(){
      return h;})()}</p>
    ${minfo("About these numbers",`<p class="prose">Standings with expected wins from the points margin. A forecast for the rest of the regular season was locked before round ${(Sx.r0||13)+1} and will be scored once, after round 38. The chances for the final standings further down use the same frozen player ratings, but they are a separate estimate, updated as games are played, and play no part in that test.</p>`)}
    <div class="card"><div id="c-s26" class="plot"></div><p class="cap htr" id="cap-s26"></p></div>
-   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th class="dcol">Expected W</th><th class="dcol">Wins above expected</th><th>Points margin / game</th></tr></thead><tbody>
-   ${rows.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.gp-t.w}</td><td class="mono dcol" title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</td><td class="mono dcol">${fmt(t.w-Math.round(t.xw),0)}</td><td class="mono">${fmt(t.mpg)}</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Wins above expected = actual minus expected wins (the part the points do not explain; often close games). Margin / game = average points scored minus allowed.</p></section>
+   <div class="tablewrap dcol"><table><thead><tr><th class="l">Team</th><th>W–L</th><th class="dcol">Expected W</th><th class="dcol">Wins above expected</th><th>Points margin / game</th></tr></thead><tbody>
+   ${rows.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.gp-t.w}</td><td class="mono dcol" title="${t.xw.toFixed(1)}">${Math.round(t.xw)}</td><td class="mono dcol">${fmt(t.w-Math.round(t.xw),0)}</td><td class="mono">${fmt(t.mpg)}</td></tr>`).join("")}</tbody></table></div><p class="cap htr dcol"><b>How to read:</b> Wins above expected = actual minus expected wins (the part the points do not explain; often close games). Margin / game = average points scored minus allowed.</p></section>
   <section id="odds"><p class="cap">Loading chances…</p></section>
-  <section id="road"></section>
+  <section id="road" class="dcol"></section>
   <section><div id="lock13"></div><p class="cap" style="margin-top:10px">How the player ratings will be judged at the end of the season: <a href="#locked">the locked test →</a></p></section>`;
   const el=document.getElementById("c-s26");
   twoView(el,()=>{const w=W(el),nar=w<620,lab=t=>nar?t.t:cut(t.name),R=rows.slice().sort((a,b)=>b.w-a.w||b.mpg-a.mpg);
@@ -1392,10 +1398,10 @@ async function oddsSection(box,rows){
    <p class="headline">${(()=>{const sure=T.filter(t=>t.top6>=0.97), race=T.filter(t=>t.top6<0.97&&t.top6>=0.2).sort((a,b)=>b.top6-a.top6).slice(0,5), nm=t=>esc(SHORT[t.t]||t.name);
      return (sure.length?`Almost sure of the top 6: ${sure.map(nm).join(", ")}. `:"")+(race.length?`${sure.length?"Best chances for the other places":"Best chances of a top-6 finish"}: ${race.map(t=>`${nm(t)} (${chW(t.top6)})`).join(", ")}.`:"");})()}</p>
    ${minfo("How these chances are worked out",`<p class="prose">The rest of the regular season is played out ${N.toLocaleString("en")} times. Each game's expected margin comes from the players each team has been using this season (their share of minutes so far) and those players' on-court impact frozen before the season, plus home court. Results already played are kept as they are. Top 6 go straight to the playoffs, 7–10 to the play-in. Ties are broken by head-to-head wins, then head-to-head margin, then overall margin.</p>`)}
-   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th>Top 6</th><th class="dcol">7–10 (play-in)</th><th class="dcol">11th or lower</th><th class="dcol">1st</th><th>${MODE==="simple"?"Likely finish":"Average finish"}</th><th class="dcol" title="Change in the top-6 chance since the previous update">Change since last update</th></tr></thead><tbody>
-   ${T.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.g-t.w}</td><td class="mono"><b>${chS(t.top6)}</b></td><td class="mono dcol">${pc(t.pin)}</td><td class="mono dcol">${pc(t.out)}</td><td class="mono dcol">${pc(t.first)}</td><td class="mono">${MODE==="simple"?ord(Math.round(t.ep)):t.ep.toFixed(1)}</td><td class="mono dcol">${t.d6==null?"—":Math.round(100*t.d6)===0?"=":`<span style="color:${t.d6>0?"var(--up,#1f9d55)":"var(--down)"}">${t.d6>0?"▲":"▼"} ${Math.abs(Math.round(100*t.d6))}</span>`}</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Each row = one team, sorted by average finishing position. "7 in 10" = it happened in 7 of every 10 simulated seasons (the Detailed view shows exact percentages and more columns). The last column shows how the top-6 chance moved since the previous update, in percentage points (it fills in from the second update).</p>
+   <div class="tablewrap"><table><thead><tr><th class="l">Team</th><th>W–L</th><th>Top 6</th><th class="dcol">7–10 (play-in)</th><th class="dcol">11th or lower</th><th class="dcol">1st</th><th class="mhs">${MODE==="simple"?"Likely finish":"Average finish"}</th><th class="dcol" title="Change in the top-6 chance since the previous update">Change since last update</th></tr></thead><tbody>
+   ${T.map(t=>`<tr><td><a href="#t26-${t.t}">${esc(t.name)}</a></td><td class="mono">${t.w}–${t.g-t.w}</td><td class="mono"><b>${chS(t.top6)}</b></td><td class="mono dcol">${pc(t.pin)}</td><td class="mono dcol">${pc(t.out)}</td><td class="mono dcol">${pc(t.first)}</td><td class="mono mhs">${MODE==="simple"?ord(Math.round(t.ep)):t.ep.toFixed(1)}</td><td class="mono dcol">${t.d6==null?"—":Math.round(100*t.d6)===0?"=":`<span style="color:${t.d6>0?"var(--up,#17803f)":"var(--down)"}">${t.d6>0?"▲":"▼"} ${Math.abs(Math.round(100*t.d6))}</span>`}</td></tr>`).join("")}</tbody></table></div><p class="cap htr"><b>How to read:</b> Each row = one team, sorted by average finishing position. "7 in 10" = it happened in 7 of every 10 simulated seasons (the Detailed view shows exact percentages and more columns).<span class="dcol"> The last column shows how the top-6 chance moved since the previous update, in percentage points (it fills in from the second update).</span></p>
    <div class="card" style="margin-top:14px"><h3>Where each team is likely to finish</h3><div id="c-hm" class="plot"></div><p class="cap htr" id="h-hm"></p></div>
-   <div class="card" style="margin-top:14px"><h3>How the top-6 chances moved</h3><p class="headline sm" id="hi-h"></p><div id="c-hi" class="plot"></div></div>
+   <div class="card dcol" style="margin-top:14px"><h3>How the top-6 chances moved</h3><p class="headline sm" id="hi-h"></p><div id="c-hi" class="plot"></div></div>
    ${minfo("Limits",`<p class="prose cap" style="margin-top:6px"><b>Limits.</b> Injuries and signings count only once a player has actually played or stopped playing; nothing is known about the future. Player ratings are frozen and are not updated with this season's games. Game-to-game spread (±${B.sig.toFixed(1)} points) and the uncertainty in each team's strength (±${B.tau.toFixed(1)}) were measured on 2018–19 to 2025–26.</p>`)}
    ${minfo("Has this worked before? How these chances did in past seasons",`<h2 style="margin-top:18px">Has this worked before?</h2>
    <p class="prose">The same method, run after round 13 of six earlier seasons with player ratings from earlier seasons only, then compared with how the season ended (2019–20 was cut short; in 2021–22 the Russian clubs' games were removed). ${B.brier.n} team-seasons.</p>
@@ -1583,7 +1589,7 @@ async function viewTavDia(){
      marks:[Plot.ruleX([0],{stroke:css("--muted"),strokeWidth:2}),Plot.text(["average player"],{x:0,frameAnchor:"bottom",dy:14,fill:css("--muted"),fontSize:12}),Plot.text(["better →"],{x:12,frameAnchor:"bottom",dy:14,textAnchor:"end",fill:css("--muted"),fontSize:12}),
        Plot.ruleY(R,{y:"y",x1:"lo",x2:"hi",stroke:"c",strokeWidth:14,strokeOpacity:.22}),Plot.dot(R,{y:"y",x:"net",r:8,fill:"c",stroke:css("--surface"),strokeWidth:2}),
        Plot.text(R,{y:"y",x:"lo",text:d=>d.name.split(" ").slice(-1)[0],dx:-8,textAnchor:"end",fill:"c",fontWeight:700,fontSize:14})]}),
-    ()=>Plot.plot({width:W(el),height:170,marginLeft:150,marginRight:20,marginBottom:40,style:sty(),x:{domain:[-3,12],grid:true,label:"points per 100 possessions vs average regular →"},y:{domain:R.map(d=>d.name),label:null},
+    ()=>Plot.plot({width:W(el),height:170,marginLeft:W(el)<560?98:150,marginRight:W(el)<560?118:20,marginBottom:40,style:sty(),x:{domain:[-3,12],grid:true,label:W(el)<560?"points per 100 poss. →":"points per 100 possessions vs average regular →"},y:{domain:R.map(d=>d.name),label:null,tickFormat:n=>W(el)<560?String(n).split(" ").slice(-1)[0]:n},
      marks:[Plot.ruleX([0],{stroke:css("--muted")}),Plot.ruleY(R,{y:"name",x1:"lo",x2:"hi",stroke:"c",strokeWidth:6,strokeOpacity:.35}),Plot.dot(R,{y:"name",x:"net",r:6,fill:"c"}),Plot.text(R,{y:"name",x:"hi",text:d=>`${fmt(d.net)} [${fmt(d.lo)}, ${fmt(d.hi)}]`,dx:8,textAnchor:"start",fill:css("--ink"),fontSize:11})]}),
     document.getElementById("td-cap"),`Dot = our best estimate; shaded part = how sure we are. The more the two shaded parts overlap, the less sure we can be who is ahead.`,`On-court impact with 90% range. Ranks among 615 regulars (90% range): ${esc(T.name)} ${T.r5}–${T.r95}, ${esc(D.name)} ${D.r5}–${D.r95}. Chance that Tavares is ahead ≈ ${Math.round(100*pT)}% (normal approximation, independence assumed).`);}
   // offense/defense
@@ -1598,7 +1604,7 @@ async function viewTavDia(){
        Plot.tip(R,Plot.pointerY({fy:"l",y:"w",x:"q",title:r=>`${r.who}\n${r.l}: ${ord(Math.round(r.q))} percentile`}))]}));}
   // arc
   {const el=document.getElementById("td-arc"), A=[...(dT.arc||[]).map(a=>({s:a[0],v:a[1],w:"T"})),...(dD.arc||[]).map(a=>({s:a[0],v:a[1],w:"D"}))];
-   el.replaceChildren(Plot.plot({width:W(el),height:230,marginBottom:36,marginRight:36,marginLeft:64,style:sty(),x:{tickFormat:x=>season(x),ticks:[2008,2011,2014,2017,2020,2023,2025],label:null},y:{grid:true,label:null,ticks:[0],tickFormat:()=>"average"},
+   el.replaceChildren(Plot.plot({width:W(el),height:230,marginBottom:36,marginRight:36,marginLeft:64,style:sty(),x:{tickFormat:x=>W(el)<560?String(x).slice(2)+"–"+String(x+1).slice(2):season(x),ticks:W(el)<560?[2008,2012,2016,2020,2024]:[2008,2011,2014,2017,2020,2023,2025],label:null},y:{grid:true,label:null,ticks:[0],tickFormat:()=>"average"},
      marks:[Plot.ruleY([0],{stroke:css("--muted"),strokeWidth:1.5}),Plot.lineY(A,{x:"s",y:"v",z:"w",stroke:d=>d.w==="T"?col.T:col.D,strokeOpacity:.6}),Plot.dot(A,{x:"s",y:"v",fill:d=>d.w==="T"?col.T:col.D,r:5}),
        Plot.tip(A,Plot.pointerX({x:"s",y:"v",title:d=>`${d.w==="T"?T.name:D.name}, ${season(d.s)}: ${fmt(d.v,2)} per 100`}))]}));}
   getJ("awards.json").then(A=>{const a=document.getElementById("td-aT"), b=document.getElementById("td-aD"); if(a) a.innerHTML=awardSummary(A.p[T.k],false)||"—"; if(b) b.innerHTML=awardSummary(A.p[D.k],false)||"—";});
