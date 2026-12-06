@@ -218,6 +218,10 @@ function tercPlot(el,pts,fa,fb,o){ // split by fa into thirds; show mean of fa (
       Plot.tip(R,Plot.pointer({fx:"g",x:"k",y:"m",title:d=>`${d.g}, ${d.k}: ${f(d.m)}${d.k===o.lb?` [${f(d.lo)}, ${f(d.hi)}]`:""} · ${d.n}`}))]});}
 function tercLegend(a,b){return `<div class="legend"><span><i style="background:var(--accent);opacity:.35"></i>${a}</span><span><i style="background:var(--accent)"></i>${b}</span></div>`;}
 const season=s=>`${s}–${String((s+1)%100).padStart(2,"0")}`;
+const yy=s=>String((s+1)%100).padStart(2,"0");
+function spanLbl(str){const m=String(str).match(/(\d{4})\D+(\d{4})/); if(!m) return String(str); const a=+m[1],b=+m[2]; return a===b?season(a):`${a}–${yy(b)}`;}
+function teamPath(k){const st=DET&&DET[k]&&DET[k].st; if(!st||!st.length) return null; const R=[]; [...st].sort((x,y)=>x[0]-y[0]).forEach(([s,t])=>{const L=R[R.length-1]; if(L&&L.t===t&&s===L.b+1) L.b=s; else R.push({t,a:s,b:s});}); return R.map(r=>`${esc(r.t)} ${r.a===r.b?season(r.a):r.a+"–"+yy(r.b)}`).join(" · ");}
+const teamLine=p=>teamPath(p.k)||`mostly ${esc(p.team)} · ${spanLbl(p.seasons)}`;
 const tname=(s,t)=>(CORE.teamnames[`${s}_${t}`]||t);
 const ord=n=>{const v=n%100;return n+(v>=11&&v<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));};
 const fixName=s=>s.replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase()).replace(/\bFc\b/g,"FC").replace(/\bCsk\b/g,"CSKA").replace(/\bPbc\b/g,"PBC").replace(/\bBc\b/g,"BC").replace(/\b(Tj|Rj|Aj|Cj|Dj|Jj|Pj|Tj|Kj)\b/g,m=>m.toUpperCase()).replace(/\bLdlc Asvel\b/g,"LDLC ASVEL").replace(/\bAsvel\b/g,"ASVEL").replace(/\bAx\b/g,"AX").replace(/\bUcam\b/g,"UCAM").replace(/\bAek\b/g,"AEK").replace(/\bPao\b/g,"PAO").replace(/\bKk\b/g,"KK").replace(/\bBk\b/g,"BK").replace(/\bCb\b/g,"CB").replace(/\bSig\b/g,"SIG");
@@ -524,7 +528,7 @@ function viewHome(){
   const hq=document.getElementById("hq"), hr=document.getElementById("hres");
   const show=()=>{const q=deacc(hq.value.trim());
     const list=(q?CORE.players.filter(p=>deacc(p.name).includes(q)):CORE.players.filter(p=>p.core&&p.net>0)).sort((a,b)=>b.poss-a.poss).slice(0,9);
-    hr.innerHTML=(q?"":`<p class="cap" style="grid-column:1/-1">Or start with the players who clearly stand out:</p>`)+list.map(p=>{const t=tier(p);return `<a class="card" href="#p-${p.k}" style="display:block;color:var(--ink);margin:0"><b>${esc(p.name)}</b><br><span class="tag ${t.c}">${t.t}</span><div class="dcol" style="margin-top:6px">${strip(p,160,14)}</div><span class="cap">${esc(p.team)} · ${p.seasons}</span></a>`;}).join("");};
+    hr.innerHTML=(q?"":`<p class="cap" style="grid-column:1/-1">Or start with the players who clearly stand out:</p>`)+list.map(p=>{const t=tier(p);return `<a class="card" href="#p-${p.k}" style="display:block;color:var(--ink);margin:0"><b>${esc(p.name)}</b><br><span class="tag ${t.c}">${t.t}</span><div class="dcol" style="margin-top:6px">${strip(p,160,14)}</div><span class="cap">mostly ${esc(p.team)} · ${spanLbl(p.seasons)}</span></a>`;}).join("");};
   hq.addEventListener("input",show); show();
   getJ("odds.json").then(B=>{const el=document.getElementById("hb"); if(!el) return; const L=B.live,N=L.n;
     const T=L.teams.map(x=>({t:x.t,w:x.w,g:x.g,p6:x.p.slice(0,6).reduce((a,b)=>a+b,0)/N})).sort((a,b)=>b.p6-a.p6).slice(0,6);
@@ -1003,12 +1007,12 @@ async function viewPlayer(k){
   const OO={}; (d.oo||[]).forEach(([s,tm,on,off,n])=>OO[s+"_"+tm]=[on,off]);
   const ooHtml=d.st.map(([s,tm,n])=>{const o=OO[s+"_"+tm];return `<tr><td>${season(s)}</td><td class="l"><a href="#t-${s}-${tm}">${esc(tname(s,tm))}</a></td><td class="mono">${n.toLocaleString("en")}</td><td class="mono" data-pir="${s}">…</td><td class="mono">${(a=>a?fmt(a[1],2):"—")((d.arc||[]).find(a=>a[0]===s))}</td><td class="mono dcol">${o?fmt(o[0]):"—"}</td><td class="mono dcol">${o?fmt(o[1]):"—"}</td><td class="mono dcol">${o?fmt(o[0]-o[1]):"—"}</td></tr>`;}).join("");
   const repHtml=(d.rep&&d.rep.length)?`<section><h2>Who comes in for him</h2><p class="prose">When he is substituted out, these teammates most often come in (share of all his substitutions, career).</p><div class="sim">${d.rep.map(([k2,sh,n])=>BYKEY[k2]?`<a href="#p-${k2}"><b>${esc(BYKEY[k2].name)}</b><br><span class="cap">${(100*sh).toFixed(0)}% · ${n} times</span></a>`:"").join("")}</div><p class="cap htr"><b>How to read:</b> Teammates who most often replaced him when he was substituted out, and their share of his substitutions.</p></section>`:"";
-  const simHtml=(d.sim&&d.sim.length)?`<section><h2>Plays like</h2><p class="prose">Closest box-score profiles among players with 1,500+ possessions (scoring, usage, shooting, passing, defense, fouls). Similar style, not similar value.</p><div class="sim">${d.sim.map(k2=>BYKEY[k2]?`<a href="#p-${k2}"><b>${esc(BYKEY[k2].name)}</b><br><span class="cap">${esc(BYKEY[k2].team)} · ${BYKEY[k2].seasons}</span><br><span class="tag ${tier(BYKEY[k2]).c}">${tier(BYKEY[k2]).t}</span></a>`:"").join("")}</div><p class="cap htr"><b>How to read:</b> Players with the most similar box-score profile per 100 possessions (13 stats). Similar style, not similar value.</p></section>`:"";
+  const simHtml=(d.sim&&d.sim.length)?`<section><h2>Plays like</h2><p class="prose">Closest box-score profiles among players with 1,500+ possessions (scoring, usage, shooting, passing, defense, fouls). Similar style, not similar value.</p><div class="sim">${d.sim.map(k2=>BYKEY[k2]?`<a href="#p-${k2}"><b>${esc(BYKEY[k2].name)}</b><br><span class="cap">mostly ${esc(BYKEY[k2].team)} · ${spanLbl(BYKEY[k2].seasons)}</span><br><span class="tag ${tier(BYKEY[k2]).c}">${tier(BYKEY[k2]).t}</span></a>`:"").join("")}</div><p class="cap htr"><b>How to read:</b> Players with the most similar box-score profile per 100 possessions (13 stats). Similar style, not similar value.</p></section>`:"";
   const wfB=d.wf.reduce((a,x)=>a+x[0],0), wfP=d.wf.reduce((a,x)=>a+x[1],0);
   app.innerHTML=`<section style="padding-top:18px">
    <a class="back" href="#players">← All players</a>
    <div class="phead"><div class="wood"><span class="wtag">${t.t}</span><div class="big">${p.tier==="main"?fmt(p.net):"—"}</div><h1>${esc(p.name)}</h1><p>${p.tier==="main"?"points per 100 possessions his team adds with him on the floor, compared with an average regular":"too few possessions for a firm on-court rating"}</p><div id="pbadges" class="awrow"></div></div>
-   <div><div class="kicker">${esc(p.team)} · ${p.seasons} · ${p.poss.toLocaleString("en")} possessions on court</div>
+   <div><div class="kicker">${teamLine(p)} · ${p.poss.toLocaleString("en")} possessions on court</div>
    <p class="sentence">${sent}</p>
    <div class="facts">${p.tier==="main"?`<div><b>${fmt(p.off)}</b><span>Offense</span></div><div><b>${fmt(p.def)}</b><span>Defense</span></div><div><b>${p.r5}–${p.r95}</b><span>Rank, 90% range</span></div>`:""}<div><b>${p.pir100.toFixed(1)}</b><span>PIR per 100</span></div></div>
    <p class="back" style="margin-top:14px"><a href="#vs-${k}">Compare with other players →</a></p></div></div>
@@ -1126,7 +1130,7 @@ async function viewCompare(keys){
      ${row("Offense · Defense",j=>`${fmt(F[j].off)} · ${fmt(F[j].def)}`)}
      ${row("Chance above average",j=>F[j].pab==null?"—":`${Math.round(F[j].pab*10)} in 10`)}
      ${row("Possessions",j=>F[j].poss.toLocaleString("en"))}
-     ${row("Main team · seasons",j=>`${esc(F[j].team)} · ${F[j].seasons}`)}
+     ${row("Teams · seasons",j=>teamLine(F[j]))}
      ${row("PIR per 100",j=>F[j].pir100.toFixed(1))}
      ${row("Box-score value, learned weights (vs average, per 100)",j=>tot(j,0))}
      ${row("Same, PIR weights rescaled",j=>tot(j,1))}
