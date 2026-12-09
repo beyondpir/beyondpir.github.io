@@ -172,7 +172,7 @@ html[data-mode="simple"] .brow{grid-template-columns:46px minmax(0,1fr) 44px aut
     <button class="modebtn" id="modeBtn" type="button" title="Simple: short answers and simple charts. Detailed: every number and range."></button>
     <input id="navq" type="search" placeholder="Search…" title="Players, teams and pages" aria-label="Search players, teams and pages" list="plist">
     
-    <datalist id="plist"></datalist>
+    <datalist id="plist"></datalist><datalist id="pplist"></datalist>
   </div>
 </nav>
 <div class="tabbar" aria-label="Sections"><a href="#season" data-hub="season">Season</a><a href="#players26" data-hub="players">Players</a><a href="#teams26" data-hub="teams">Teams</a><a href="#games" data-hub="games">Games</a><button id="tbm" aria-expanded="false">More</button></div>
@@ -241,7 +241,7 @@ function teamPath(k){const st=DET&&DET[k]&&DET[k].st; if(!st||!st.length) return
 const teamLine=p=>teamPath(p.k)||`mostly ${esc(p.team)} · ${spanLbl(p.seasons)}`;
 const tname=(s,t)=>(CORE.teamnames[`${s}_${t}`]||t);
 const ord=n=>{const v=n%100;return n+(v>=11&&v<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));};
-const fixName=s=>s.replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase()).replace(/\bFc\b/g,"FC").replace(/\bCsk\b/g,"CSKA").replace(/\bPbc\b/g,"PBC").replace(/\bBc\b/g,"BC").replace(/\b(Tj|Rj|Aj|Cj|Dj|Jj|Pj|Tj|Kj)\b/g,m=>m.toUpperCase()).replace(/\bLdlc Asvel\b/g,"LDLC ASVEL").replace(/\bAsvel\b/g,"ASVEL").replace(/\bAx\b/g,"AX").replace(/\bUcam\b/g,"UCAM").replace(/\bAek\b/g,"AEK").replace(/\bPao\b/g,"PAO").replace(/\bKk\b/g,"KK").replace(/\bBk\b/g,"BK").replace(/\bCb\b/g,"CB").replace(/\bSig\b/g,"SIG");
+const fixName=s=>s.replace(/\b([A-Z])\.([a-z])\./g,(m,a,b)=>a+"."+b.toUpperCase()+".").replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase()).replace(/\bFc\b/g,"FC").replace(/\bCsk\b/g,"CSKA").replace(/\bPbc\b/g,"PBC").replace(/\bBc\b/g,"BC").replace(/\b(Tj|Rj|Aj|Cj|Dj|Jj|Pj|Tj|Kj)\b/g,m=>m.toUpperCase()).replace(/\bLdlc Asvel\b/g,"LDLC ASVEL").replace(/\bAsvel\b/g,"ASVEL").replace(/\bAx\b/g,"AX").replace(/\bUcam\b/g,"UCAM").replace(/\bAek\b/g,"AEK").replace(/\bPao\b/g,"PAO").replace(/\bKk\b/g,"KK").replace(/\bBk\b/g,"BK").replace(/\bCb\b/g,"CB").replace(/\bSig\b/g,"SIG");
 const deacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
 const onCol=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)},L=0.2126*f(n>>16&255)+0.7152*f(n>>8&255)+0.0722*f(n&255);return (1.05/(L+0.05))>=(L+0.05)/0.0583?"#ffffff":"#0c1726";};
@@ -485,7 +485,7 @@ async function viewRoles(){
   const posN={G:"Guard",F:"Forward",C:"Center"}, cnt=p=>rows.filter(r=>r.pos===p).length;
   app.innerHTML=`<section><div class="kicker">Analysis · descriptive · 615 regulars, 2008–09 to 2025–26</div><h2>A map of player roles</h2>
    <p class="headline">Every regular placed by his box-score style: inside players on the right, ball-handlers at the top.</p>
-   <div class="controls"><label>Find <input id="rl-q" type="search" list="plist" placeholder="Player" style="width:200px"></label></div>
+   <div class="controls"><label>Find <input id="rl-q" type="search" list="pplist" placeholder="Player" style="width:200px"></label></div>
    <div class="card"><div class="legend" id="rl-leg">${ROLE_NAMES.map((n,i)=>`<span title="${esc(ROLE_DESC[i])}"><i style="background:${COLS[i]}"></i>${n}</span>`).join("")}</div><div id="rl-c" class="plot"></div>
     <p class="cap htr"><b>How to read:</b> Players close together have a similar style (13 stats per 100 possessions: scoring, usage, shooting, passing, rebounds, blocks, steals, fouls). Right = more rebounds and blocks, fewer threes and assists. Up = more of the offense runs through him (usage, points, fouls drawn, turnovers). Colors = five style groups found in the data. Style, not value: where a player sits says nothing about how good he is.</p></div>
    <div class="card" style="margin-top:14px"><h3>Positions from the data</h3>
@@ -868,7 +868,7 @@ async function viewExplore(){
    <details id="ex-custom" style="max-width:none"><summary>Or choose your own axes</summary>
     <div class="controls"><label>Across <select id="ex-x">${opt}</select></label><label>Up <select id="ex-y">${opt}</select></label>
     <label>Color <select id="ex-c"><option value="group">Group (on-court impact)</option><option value="impact">On-court impact (shade)</option><option value="era">First season</option><option value="none">None</option></select></label></div></details>
-   <div class="controls"><label>Find <input id="ex-q" type="search" list="plist" placeholder="Highlight a player" style="width:190px"></label>${shareBtn("exshare")}</div>
+   <div class="controls"><label>Find <input id="ex-q" type="search" list="pplist" placeholder="Highlight a player" style="width:190px"></label>${shareBtn("exshare")}</div>
    <div class="card"><p class="headline" id="ex-h"></p><div id="c-ex" class="plot"></div><details class="minfo"><summary>More details</summary><p class="cap" id="ex-note"></p><p class="cap" id="ex-cap"></p><p class="cap htr"><b>How to read:</b> Each dot = one regular. The gray line is the straight-line trend. A pattern describes these 615 careers; it does not show that one thing causes the other.</p></details></div>
    <div class="controls" id="ex-sel"></div></section>`;
   const xs=document.getElementById("ex-x"), ys=document.getElementById("ex-y"), cs=document.getElementById("ex-c"), q=document.getElementById("ex-q");
@@ -1199,7 +1199,7 @@ async function viewPlayer(k){
    <div class="controls"><div class="seg" id="sh-mode" role="group" aria-label="View"><button data-v="shots" aria-pressed="true">Shots</button><button data-v="heat" aria-pressed="false">Heat</button><button data-v="zones" aria-pressed="false">Zones</button></div>
     <label>From <select id="sh-a"></select></label><label>to <select id="sh-b"></select></label><button class="more" id="sh-all" style="margin:0">All seasons</button>
     <div class="seg" id="sh-filt" role="group" aria-label="Shots"><button data-v="all" aria-pressed="true">All</button><button data-v="made" aria-pressed="false">Made</button><button data-v="miss" aria-pressed="false">Missed</button></div>
-    <label>Compare with <input id="sh-vs" type="search" list="plist" placeholder="Another player" style="width:170px"></label><button class="more" id="sh-vsx" style="margin:0" aria-label="Remove comparison">×</button>${shareBtn("shshare")}</div>
+    <label>Compare with <input id="sh-vs" type="search" list="pplist" placeholder="Another player" style="width:170px"></label><button class="more" id="sh-vsx" style="margin:0" aria-label="Remove comparison">×</button>${shareBtn("shshare")}</div>
    <div class="grid2" id="sh-grid"></div><p class="cap htr"><b>How to read:</b> Shots: filled dot = made, ring = missed. Heat: darker = more of his shots came from there. Zones: big number = his percentage from that zone, small = number of shots; color compares him (orange = better than the league, blue = worse) with an average shooter from the same spot. Left and right as drawn, looking at the basket from midcourt.</p></section>
   <section><h2>Game by game</h2><p class="headline sm" id="gm-h"></p>
    <div class="card"><div id="c-gm" class="plot"><p class="cap">Loading…</p></div>${minfo("How to read",`<p class="cap" id="gm-cap"></p><p class="cap">Each dot is one game. Learned box score: points added to the team margin compared with an average player given the same possessions. PIR (Detailed view): the official formula. The line is the average of the last 10 games. A single game says little (see "One honest limit" under Why not PIR).</p>`)}</div></section>
@@ -1272,7 +1272,7 @@ async function viewCompare(keys){
   const P=keys.map(k=>BYKEY[k]), D=keys.map(k=>DET[k]||{}), T=P.map(tier), cols=CORE.prof_cols, ix=c=>cols.indexOf(c);
   const COL=[css("--accent"),css("--box"),css("--hyb"),css("--down")];
   const chips=P.map((p,j)=>`<span class="tag t-ct" style="font-size:13px;padding:5px 10px">${j<4?`<i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COL[j]};margin-right:6px"></i>`:""}<a href="#p-${p.k}">${esc(p.name)}</a> <button data-rm="${p.k}" aria-label="Remove ${esc(p.name)}" style="all:unset;cursor:pointer;margin-left:6px;color:var(--muted)">×</button></span>`).join(" ");
-  const addBox=keys.length<10?`<input id="vadd" type="search" list="plist" placeholder="${keys.length?"Add a player":"Type a player"}" aria-label="Add a player" style="min-width:240px">`:`<span class="cap">Up to 10 players.</span>`;
+  const addBox=keys.length<10?`<input id="vadd" type="search" list="pplist" placeholder="${keys.length?"Add a player":"Type a player"}" aria-label="Add a player" style="min-width:240px">`:`<span class="cap">Up to 10 players.</span>`;
   let body="";
   if(P.length){
     const F=P.slice(0,4), FD=D.slice(0,4), FT=T.slice(0,4);
@@ -1968,7 +1968,7 @@ function lineupBuilder(){
   getJ("lineups.json").then(L=>{
     const top=Object.entries(L).filter(([k])=>k.startsWith(Math.max(...TEAMS.map(t=>t.s))+"_")).flatMap(([k,v])=>v.map(r=>({t:k.split("_")[1],ks:r[0],n:r[1]}))).sort((a,b)=>b.n-a.n);
     const A=top[0], B=top.find(x=>x.t!==A.t)||top[1];
-    const side=(id,lab,ks)=>`<div><b>${lab}</b>${[0,1,2,3,4].map(i=>`<input id="${id}${i}" type="search" list="plist" aria-label="${lab} player ${i+1}" value="${BYKEY[ks[i]]?esc(BYKEY[ks[i]].name):""}" style="display:block;width:100%;margin:6px 0;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)">`).join("")}</div>`;
+    const side=(id,lab,ks)=>`<div><b>${lab}</b>${[0,1,2,3,4].map(i=>`<input id="${id}${i}" type="search" list="pplist" aria-label="${lab} player ${i+1}" value="${BYKEY[ks[i]]?esc(BYKEY[ks[i]].name):""}" style="display:block;width:100%;margin:6px 0;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)">`).join("")}</div>`;
     box.innerHTML=side("la",`Lineup A (${esc(A.t)})`,A.ks)+side("lb",`Lineup B (${esc(B.t)})`,B.ks);
     const calc=()=>{const sum=id=>{let s=0,n=0,miss=[];for(let i=0;i<5;i++){const v=deacc(document.getElementById(id+i).value.trim());if(!v)continue;const p=CORE.players.find(x=>deacc(x.name)===v);if(p){s+=p.net;n++;}else miss.push(document.getElementById(id+i).value);}return {s,n,miss};};
       const a=sum("la"), b=sum("lb"), out=document.getElementById("lu-r");
@@ -2028,7 +2028,7 @@ Promise.all([fetch("data/core.json").then(r=>r.json()),fetch("data/teams.json").
   CORE=c; TEAMS=t; c.players.forEach(p=>BYKEY[p.k]=p);
   const GO={}; HUBS.forEach(([k,t,L])=>L.forEach(([r,l])=>{GO["Page: "+(l==="All questions"?"Analysis":l==="This season"?(r==="players26"?"Players 2026–27":"Teams 2026–27"):l==="Career"?"Players, career":l==="Guide"?"How Beyond PIR works":l)]=r;})); QA.forEach(([q,a,r])=>{GO["Page: "+q]=r;}); GO["Page: Start here"]="about~sec:start"; GO["Page: The method"]="about~sec:method";
   const last={}; t.forEach(x=>{if(!last[x.name]||x.s>last[x.name].s) last[x.name]=x;}); Object.values(last).forEach(x=>{GO["Team: "+x.name]=`t-${x.s}-${x.t}`;});
-  const fill=()=>{document.getElementById("plist").innerHTML=[...Object.keys(GO).filter(k=>k.startsWith("Page: ")),...Object.keys(GO).filter(k=>k.startsWith("Team: ")).sort(),...c.players.filter(p=>p.poss>=1000).map(p=>p.name)].map(v=>`<option value="${esc(v)}">`).join("");};
+  const fill=()=>{document.getElementById("plist").innerHTML=[...Object.keys(GO).filter(k=>k.startsWith("Page: ")),...Object.keys(GO).filter(k=>k.startsWith("Team: ")).sort(),...c.players.filter(p=>p.poss>=1000).map(p=>p.name)].map(v=>`<option value="${esc(v)}">`).join("");document.getElementById("pplist").innerHTML=c.players.filter(p=>p.poss>=1000).map(p=>p.name).sort((a,b)=>a.localeCompare(b)).map(v=>`<option value="${esc(v)}">`).join("");};
   fill(); getJ("season2026.json").then(S=>{S.teams.forEach(x=>{GO["Team: "+fixName(x.name)]="t26-"+x.t;}); fill();}).catch(()=>{});
   [document.getElementById("navq"),document.getElementById("sheetq")].forEach(nq=>nq&&nq.addEventListener("change",()=>{const v=nq.value.trim(); if(GO[v]){location.hash=GO[v];nq.value="";setSheet(false);return;}
     const p=c.players.find(x=>deacc(x.name)===deacc(v));if(p){location.hash="p-"+p.k;nq.value="";setSheet(false);}}));
