@@ -153,6 +153,7 @@ html[data-mode="simple"] .brow{grid-template-columns:46px minmax(0,1fr) 44px aut
 .wood .wtag{display:inline-block;background:var(--woodink);color:#e8b47a;font:600 11.5px var(--mono);padding:4px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
 .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px}.facts b{display:block;font:700 26px var(--display)}.facts span{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:20px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.phead{grid-template-columns:minmax(0,1fr)}.wood .big{font-size:68px}.digits{font-size:21px}}
+.mvpc{display:flex;flex-direction:column}.mvpc>.tablewrap{margin-top:auto}
 </style>
 </head>
 <body>
@@ -241,7 +242,7 @@ function teamPath(k){const st=DET&&DET[k]&&DET[k].st; if(!st||!st.length) return
 const teamLine=p=>teamPath(p.k)||`mostly ${esc(p.team)} · ${spanLbl(p.seasons)}`;
 const tname=(s,t)=>(CORE.teamnames[`${s}_${t}`]||t);
 const ord=n=>{const v=n%100;return n+(v>=11&&v<=13?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));};
-const fixName=s=>s.replace(/\b([A-Z])\.([a-z])\./g,(m,a,b)=>a+"."+b.toUpperCase()+".").replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase()).replace(/\bFc\b/g,"FC").replace(/\bCsk\b/g,"CSKA").replace(/\bPbc\b/g,"PBC").replace(/\bBc\b/g,"BC").replace(/\b(Tj|Rj|Aj|Cj|Dj|Jj|Pj|Tj|Kj)\b/g,m=>m.toUpperCase()).replace(/\bLdlc Asvel\b/g,"LDLC ASVEL").replace(/\bAsvel\b/g,"ASVEL").replace(/\bAx\b/g,"AX").replace(/\bUcam\b/g,"UCAM").replace(/\bAek\b/g,"AEK").replace(/\bPao\b/g,"PAO").replace(/\bKk\b/g,"KK").replace(/\bBk\b/g,"BK").replace(/\bCb\b/g,"CB").replace(/\bSig\b/g,"SIG").replace(/Açik\b/g,"Açık").replace(/\bD'Or\b/g,"D'or");
+const fixName=s=>s.replace(/\b([A-Z])\.([a-z])\./g,(m,a,b)=>a+"."+b.toUpperCase()+".").replace(/\bMc([a-z])/g,(m,c)=>"Mc"+c.toUpperCase()).replace(/\bFc\b/g,"FC").replace(/\bCsk\b/g,"CSKA").replace(/\bPbc\b/g,"PBC").replace(/\bBc\b/g,"BC").replace(/\b(Tj|Rj|Aj|Cj|Dj|Jj|Pj|Tj|Kj)\b/g,m=>m.toUpperCase()).replace(/\bLdlc Asvel\b/g,"LDLC ASVEL").replace(/\bAsvel\b/g,"ASVEL").replace(/\bAx\b/g,"AX").replace(/\bUcam\b/g,"UCAM").replace(/\bAek\b/g,"AEK").replace(/\bPao\b/g,"PAO").replace(/\bKk\b/g,"KK").replace(/\bBk\b/g,"BK").replace(/\bCb\b/g,"CB").replace(/\bSig\b/g,"SIG").replace(/Açik\b/g,"Açık").replace(/\bAs Monaco\b/g,"AS Monaco").replace(/\bEa7\b/g,"EA7").replace(/\bJk\b/g,"JK").replace(/\bTd Systems\b/g,"TD Systems").replace(/\bMt:S\b/g,"mt:s").replace(/\bDi Sardegna\b/g,"di Sardegna").replace(/\bOscar Da Silva\b/g,"Oscar da Silva").replace(/\bIv$/g,"IV").replace(/\bTyty\b/g,"TyTy").replace(/\bD'Or\b/g,"D'or");
 const deacc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
 const onCol=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)},L=0.2126*f(n>>16&255)+0.7152*f(n>>8&255)+0.0722*f(n&255);return (1.05/(L+0.05))>=(L+0.05)/0.0583?"#ffffff":"#0c1726";};
@@ -551,7 +552,8 @@ document.getElementById("modeBtn").addEventListener("click",()=>setMode(MODE==="
 document.querySelectorAll(".sh-mode button").forEach(x=>x.addEventListener("click",()=>setMode(x.dataset.m)));
 paintMode();
 new MutationObserver(hubDecorate).observe(document.getElementById("app"),{childList:true});
-const J={}; const getJ=async f=>J[f]||(J[f]=await (await fetch("data/"+f)).json());
+const fixNames=o=>{if(Array.isArray(o)){if(o.length>=2&&typeof o[0]==="string"&&/^P[0-9A-Z]{3,}$/.test(o[0])&&typeof o[1]==="string"&&!o[1].includes(","))o[1]=fixName(o[1]);o.forEach(fixNames);}else if(o&&typeof o==="object"){for(const k in o){if(k==="name"&&typeof o[k]==="string")o[k]=fixName(o[k]);else fixNames(o[k]);}}return o;};
+const J={}; const getJ=async f=>J[f]||(J[f]=fixNames(await (await fetch("data/"+f)).json()));
 let QP=new URLSearchParams();
 const SHARE_BASE=/claudeusercontent\.com$/.test(location.hostname)?"https://claude.ai/artifact/H6qpxEtYRqdjURrGbFRCQw":location.href.split("#")[0];
 // state in the hash as  #route~key:value~key:value  (the artifact page passes "~" and ":" through, but not "?" or "&")
@@ -1927,10 +1929,10 @@ async function viewMVP(){const [M,Sx]=await Promise.all([getJ("mvp2026.json"),ge
    ${M.snap&&M.voters.length&&M.numbers.length?`<p class="headline">If the vote were today: <b>${esc(M.voters[0][1])}</b>. By our numbers: <b>${esc(M.numbers[0][1])}</b>.</p>`:""}
    <p class="prose">Two lists with two different jobs. The first guesses <b>who the voters would pick</b> if the vote were held today, using what past voters rewarded. The second shows <b>what our numbers say</b>: how many points each player has added so far, by the box-score weights learned from on-court impact. When they disagree, that is the interesting part.</p>
    ${M.snap?`<div class="grid2">
-    <div class="card"><h3>If the vote were held today</h3><p class="cap" style="margin-top:0">Past voters' pattern: PIR per game, plus the team's record.</p>
+    <div class="card mvpc"><h3>If the vote were held today</h3><p class="cap" style="margin-top:0">Past voters' pattern: PIR per game, plus the team's record.</p>
      ${tbl(`<th>#</th><th class="l">Player</th>${th}<th>${nar?"PIR/g":"PIR / game"}</th><th>${nar?"W%":"Team W%"}</th>`,M.voters.map((r,i)=>`<tr><td class="mono">${i+1}</td><td class="l">${pl(r[0],r[1])}${sub(r[2])}</td>${tcell(r[2])}<td class="mono">${r[3].toFixed(1)}</td><td class="mono">${Math.round(100*r[4])}%</td></tr>`).join(""))}</div>
-    <div class="card"><h3>By our numbers</h3><p class="cap" style="margin-top:0">Points added above an average regular, so far (learned box-score weights, pulled toward zero as on the Players page).</p>
-     ${tbl(`<th>#</th><th class="l">Player</th>${th}<th>${nar?"Points":"Points added"}</th><th>${nar?"/100":"Per 100 poss."}</th>`,M.numbers.map((r,i)=>`<tr><td class="mono">${i+1}</td><td class="l">${pl(r[0],r[1])}${sub(r[2])}</td>${tcell(r[2])}<td class="mono"><b>${fmt(r[3],1)}</b></td><td class="mono">${fmt(r[4],1)}</td></tr>`).join(""))}</div></div>
+    <div class="card mvpc"><h3>By our numbers</h3><p class="cap" style="margin-top:0">Points added above an average regular, so far (learned box-score weights, pulled toward zero as on the Players page).</p>
+     ${tbl(`<th>#</th><th class="l">Player</th>${th}<th>${nar?"Points":"Points added"}</th><th>${nar?"/100":"Per 100"}</th>`,M.numbers.map((r,i)=>`<tr><td class="mono">${i+1}</td><td class="l">${pl(r[0],r[1])}${sub(r[2])}</td>${tcell(r[2])}<td class="mono"><b>${fmt(r[3],1)}</b></td><td class="mono">${fmt(r[4],1)}</td></tr>`).join(""))}</div></div>
    <p class="cap htr"><b>How to read:</b> Players who have played at least 60% of their team's games and been on court for at least 40% of its possessions in those games (${M.n_eligible} players). Left: an order, not a probability: months before the vote, nobody knows who will win. Right: a description of this season so far, not a forecast of the vote and not a verdict on who is "best". Points added = (rating per 100 possessions) × possessions / 100, with the rating pulled toward zero: rating × possessions / (possessions + 547), the same number as on the Players page.</p>`
    :`<p class="prose cap">The ladder starts once a third of the regular season has been played.</p>`}
    ${minfo("Has this worked before?",`<div class="card" style="margin-top:8px"><h3>Has this worked before?</h3>
